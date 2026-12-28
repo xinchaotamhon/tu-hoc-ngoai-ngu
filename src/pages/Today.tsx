@@ -482,7 +482,7 @@ export function Today({ privateAvailable = false, syncCode, openSettingsDefault 
               <ol className="almanac-guide-list">
                 <li><strong>Mục tiêu mỗi ngày:</strong> hoàn thành lượt từ mới và từ đến hạn ngay trên trang Tiến độ (mặc định 10 từ mới/ngày, đổi được trong Cài đặt).</li>
                 <li><strong>Học theo lịch FSRS:</strong> bấm <em>Bắt đầu học &amp; ôn</em> để luyện 4 dạng (Nhìn từ, Nhìn tranh, Nghe, Đánh vần); ứng dụng tự hẹn ôn đúng lúc sắp quên.</li>
-                <li><strong>Tự luyện sâu ở Học và làm:</strong> nghe → gõ ẩn chữ → xem Nghĩa &amp; IPA → chọn Từ loại (1/3), Ngữ pháp (1/3), gõ tuần tự V1–V2–V3 và chỉnh nhịp nhớ 6 giờ – 30 ngày (bấm nút <em>Hướng dẫn</em> trong tab để xem từng vùng).</li>
+                <li><strong>Tự luyện sâu ở Học và làm:</strong> nghe → gõ ẩn chữ → xem Nghĩa &amp; IPA → chọn Từ loại (1/3), Ngữ pháp (1/3), gõ tuần tự V1–V2–V3 và chỉnh nhịp nhớ 6 giờ – 30 ngày (bấm nút tròn <em>?</em> ở góc dưới bên phải để xem từng vùng).</li>
                 <li><strong>Lưu offline &amp; đồng bộ:</strong> dữ liệu nằm ngay trên trình duyệt, không cần tài khoản; mở mục <em>Cài đặt học tập · Sao lưu &amp; Đồng bộ</em> bên dưới để xuất tệp JSON hoặc chuyển sang thiết bị khác.</li>
               </ol>
             </div>

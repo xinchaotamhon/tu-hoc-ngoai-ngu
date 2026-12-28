@@ -295,8 +295,9 @@ try {
   const verbNum = parseInt(verbCountText.replace(/[^0-9]/g, ""), 10);
   check("POS filter Động từ (V) narrows strictly to 1,353 primary verbs", verbUrl.includes("pos=v") && verbUrl.includes("mode=daily") && verbNum === 1353, `${verbUrl} | ${verbCountText}`);
   // Clicking a card at 1280px opens modal WordSheet directly (no right-hand .wb-pane sidebar)
+  // Allow 60s because rapid filter switches queue ~149 eager thumb/*.webp ahead of entries/<n>.json on HTTP/1.1 vite preview (~32.9s measured on HDD).
   await navPage.locator(".tile").first().click();
-  await navPage.waitForSelector(".sheet .headword", { timeout: 10_000 });
+  await navPage.waitForSelector(".sheet .headword", { timeout: 60_000 });
   const sidebarCount = await navPage.locator(".wb-pane").count();
   await navPage.keyboard.press("Escape");
   await navPage.waitForTimeout(150);
@@ -711,9 +712,21 @@ try {
   );
 
   // Verify outer POS badges are hidden, irregular verbs require sequential V1 -> V2 -> V3 before passing,
+  // auto-pronounce V2/V3 on step advance and expose clickable V1/V2/V3 audio chips on finish,
   // IPA is clearly legible, and optional POS quiz omits the redundant "Bỏ qua" button.
   await navPage.goto(`${url}/#/atlas?q=swim`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await navPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await navPage.evaluate(() => {
+    const w = window;
+    w.__spokenTexts = [];
+    if (w.speechSynthesis && !w.__origSpeak) {
+      w.__origSpeak = w.speechSynthesis.speak.bind(w.speechSynthesis);
+      w.speechSynthesis.speak = (u) => {
+        if (u && typeof u.text === "string") w.__spokenTexts.push(u.text);
+        if (u && typeof u.onend === "function") setTimeout(() => u.onend(new Event("end")), 10);
+      };
+    }
+  });
   const outerPosCount = await navPage.locator(".tile-pos-badges, .row-pos-badges").count();
   await navPage.locator(".tile-typing-btn").first().click();
   await navPage.waitForSelector("input.tile-typing-input", { timeout: 15_000 });
@@ -721,12 +734,24 @@ try {
   await navPage.waitForTimeout(200);
   const afterV1Done = await navPage.locator(".tile-typing-done").count();
   const activeAfterV1 = ((await navPage.locator(".tile-irreg-step.is-active").first().textContent()) || "").trim();
+  const v2AudioKind = await navPage.locator(".tile-typing-audio-btn").first().getAttribute("data-audio-kind");
   await navPage.locator("input.tile-typing-input").first().fill("swam");
   await navPage.waitForTimeout(200);
   const afterV2Done = await navPage.locator(".tile-typing-done").count();
   const activeAfterV2 = ((await navPage.locator(".tile-irreg-step.is-active").first().textContent()) || "").trim();
+  const v3AudioKind = await navPage.locator(".tile-typing-audio-btn").first().getAttribute("data-audio-kind");
   await navPage.locator("input.tile-typing-input").first().fill("swum");
   await navPage.waitForTimeout(350);
+  const spokenOnAdvance = await navPage.evaluate(() => [...(window.__spokenTexts || [])]);
+  const irregChipCount = await navPage.locator(".tile-irreg-audio-chip").count();
+  await navPage.evaluate(() => { window.__spokenTexts = []; });
+  if (irregChipCount === 3) {
+    await navPage.locator('.tile-irreg-audio-chip[data-audio-kind="irreg-v2"]').first().click();
+    await navPage.waitForTimeout(80);
+    await navPage.locator('.tile-irreg-audio-chip[data-audio-kind="irreg-v3"]').first().click();
+    await navPage.waitForTimeout(80);
+  }
+  const spokenOnChips = await navPage.evaluate(() => [...(window.__spokenTexts || [])]);
   const doneMeaningText = ((await navPage.locator(".tile-done-zh").first().textContent()) || "").trim();
   const doneIpaInfo = await navPage.evaluate(() => {
     const el = document.querySelector(".tile-done-ipa");
@@ -755,12 +780,19 @@ try {
   }
   grammarOkText = ((await navPage.locator(".tile-grammar-ok").first().textContent()) || "").trim();
   check(
-    "Atlas irregular verbs require sequential V1->V2->V3, show 3-option POS & 3-option random grammar quiz",
+    "Atlas irregular verbs require sequential V1->V2->V3, pronounce V2/V3 on advance and chips, show 3-option POS & 3-option random grammar quiz",
     outerPosCount === 0 &&
     afterV1Done === 0 &&
     activeAfterV1.startsWith("V2") &&
+    v2AudioKind === "irreg-v2" &&
     afterV2Done === 0 &&
     activeAfterV2.startsWith("V3") &&
+    v3AudioKind === "irreg-v3" &&
+    spokenOnAdvance.some((t) => t.includes("swam")) &&
+    spokenOnAdvance.some((t) => t.includes("swum")) &&
+    irregChipCount === 3 &&
+    spokenOnChips.includes("swam") &&
+    spokenOnChips.includes("swum") &&
     doneMeaningText.length > 0 &&
     !/^(v|n|adj|adv)\.\s/i.test(doneMeaningText) &&
     Boolean(doneIpaInfo && doneIpaInfo.text.length > 0 && doneIpaInfo.fontSize >= 13) &&
@@ -775,7 +807,7 @@ try {
     posOkText.includes("Từ loại") &&
     grammarOkText.includes("Ngữ pháp") &&
     navErrors.length === 0,
-    JSON.stringify({ outerPosCount, afterV1Done, activeAfterV1, afterV2Done, activeAfterV2, doneIpaInfo, posChoicesCount, grammarPromptText, grammarChoicesCount, posSkipCount, dupIrregInputs, irregSummaryText, posOkText, grammarOkText, errs: navErrors }),
+    JSON.stringify({ outerPosCount, afterV1Done, activeAfterV1, v2AudioKind, afterV2Done, activeAfterV2, v3AudioKind, spokenOnAdvance, irregChipCount, spokenOnChips, doneIpaInfo, posChoicesCount, grammarPromptText, grammarChoicesCount, posSkipCount, dupIrregInputs, irregSummaryText, posOkText, grammarOkText, errs: navErrors }),
   );
 
   // Verify multi-row virtual grid typing card never stretches to full .vgrid height
@@ -883,7 +915,78 @@ try {
     JSON.stringify(posTooltips),
   );
 
-  await navPage.locator(".atlas-tour-btn").click();
+  // Verify Cách học controls replace old status buttons, audio icon toggle works, and floating ? FAB opens tour
+  await navPage.locator('.atlas-study-way button', { hasText: "Nhìn hình để nhớ" }).click();
+  await navPage.waitForTimeout(80);
+  const visualState = await navPage.evaluate(() => {
+    const btns = [...document.querySelectorAll(".atlas-study-way button")].map((b) => b.textContent?.trim());
+    const oldStatus = [...document.querySelectorAll('[data-tour="atlas-toolbar"] button')]
+      .map((b) => b.textContent?.trim())
+      .filter((t) => ["Chưa học", "Đang học", "Đã thuộc", "Đã lưu"].includes(t || ""));
+    const toolIcons = [...document.querySelectorAll('[aria-label="Công cụ học tập"] button')];
+    return {
+      btns,
+      oldStatus,
+      toolCount: toolIcons.length,
+      artMuted: toolIcons[2]?.classList.contains("is-on"),
+      audioMuted: toolIcons[3]?.classList.contains("is-on"),
+    };
+  });
+  await navPage.locator('.atlas-study-way button', { hasText: "Nghe để nhớ" }).click();
+  await navPage.waitForTimeout(80);
+  const audioState = await navPage.evaluate(() => {
+    const toolIcons = [...document.querySelectorAll('[aria-label="Công cụ học tập"] button')];
+    return {
+      artMuted: toolIcons[2]?.classList.contains("is-on"),
+      audioMuted: toolIcons[3]?.classList.contains("is-on"),
+      veils: document.querySelectorAll(".illo-veil").length,
+    };
+  });
+  await navPage.locator('.atlas-study-way button', { hasText: "Nhìn nghĩa để nhớ" }).click();
+  await navPage.waitForTimeout(80);
+  const meaningState = await navPage.evaluate(() => {
+    const toolIcons = [...document.querySelectorAll('[aria-label="Công cụ học tập"] button')];
+    return {
+      artMuted: toolIcons[2]?.classList.contains("is-on"),
+      audioMuted: toolIcons[3]?.classList.contains("is-on"),
+      meaningCues: document.querySelectorAll(".tile-zh.is-meaning-cue").length,
+      maskedWords: document.querySelectorAll(".tile-word.is-masked").length,
+    };
+  });
+  await navPage.locator('.atlas-study-way button', { hasText: "Mặc định" }).click();
+  await navPage.waitForTimeout(80);
+  check(
+    "Cách học filters replace old status tabs and sync with eye/image/audio toggles",
+    visualState.btns.join("|") === "Mặc định|Nhìn hình để nhớ|Nghe để nhớ|Nhìn nghĩa để nhớ" &&
+    visualState.oldStatus.length === 0 &&
+    visualState.toolCount === 4 &&
+    visualState.artMuted === false &&
+    visualState.audioMuted === true &&
+    audioState.artMuted === true &&
+    audioState.audioMuted === false &&
+    audioState.veils > 0 &&
+    meaningState.artMuted === true &&
+    meaningState.audioMuted === true &&
+    meaningState.meaningCues > 0 &&
+    meaningState.maskedWords > 0,
+    JSON.stringify({ visualState, audioState, meaningState }),
+  );
+
+  const fabMeta = await navPage.evaluate(() => {
+    const fab = document.querySelector(".atlas-tour-fab");
+    if (!fab) return null;
+    const cs = getComputedStyle(fab);
+    const r = fab.getBoundingClientRect();
+    return {
+      headerHasOldBtn: document.querySelectorAll(".atlas-head .atlas-tour-btn").length,
+      parentTag: fab.parentElement?.tagName,
+      pos: cs.position,
+      radius: cs.borderRadius,
+      text: fab.textContent?.trim(),
+      nearBottomRight: r.right >= window.innerWidth - 40 && r.bottom >= window.innerHeight - 40 && r.right <= window.innerWidth && r.bottom <= window.innerHeight,
+    };
+  });
+  await navPage.locator(".atlas-tour-fab").click();
   await navPage.waitForSelector('.tour-layer[role="dialog"]', { timeout: 10_000 });
   const tour1 = await navPage.evaluate(() => {
     const c = document.querySelector(".tour-card");
@@ -902,9 +1005,22 @@ try {
   await navPage.waitForTimeout(150);
   const tourClosed = (await navPage.locator(".tour-layer").count()) === 0;
   check(
-    "Atlas guided spotlight tour opens, advances steps, fits viewport, and closes on Esc",
-    Boolean(tour1.step?.startsWith("Bước 1/") && tour1.hasSpot && tour1.inBounds && tour2Step?.startsWith("Bước 2/") && tourClosed),
-    JSON.stringify({ tour1, tour2Step, tourClosed }),
+    "Circular bottom-right ? FAB opens Atlas guided spotlight tour, advances steps, fits viewport, and closes on Esc",
+    Boolean(
+      fabMeta &&
+      fabMeta.headerHasOldBtn === 0 &&
+      fabMeta.parentTag === "BODY" &&
+      fabMeta.pos === "fixed" &&
+      fabMeta.radius === "50%" &&
+      fabMeta.text === "?" &&
+      fabMeta.nearBottomRight &&
+      tour1.step?.startsWith("Bước 1/") &&
+      tour1.hasSpot &&
+      tour1.inBounds &&
+      tour2Step?.startsWith("Bước 2/") &&
+      tourClosed,
+    ),
+    JSON.stringify({ fabMeta, tour1, tour2Step, tourClosed }),
   );
 
   // Verify legacy #/arena and #/about hashes fall back cleanly to Today instead of crashing

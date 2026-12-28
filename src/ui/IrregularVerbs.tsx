@@ -7,10 +7,10 @@ import {
   IRREGULAR_VERBS,
   countIrregularPatterns,
   filterIrregularVerbs,
-  primaryVerbForm,
   type IrregularPatternFilter,
 } from "../lib/irregularVerbs";
 import { openWord } from "../lib/router";
+import { verbSpokenText } from "../lib/studyAudio";
 import { useStore } from "../store/store";
 import { Speak } from "./Speak";
 
@@ -153,7 +153,7 @@ export function IrregularVerbsView() {
           {filtered.map((verb) => {
             const atlasRef = atlas.byId.get(verb.v1) ?? atlasByWord.get(verb.v1);
             const isRevealed = !recallMode || Boolean(revealedMap[verb.v1]);
-            const triadText = `${verb.v1}, ${primaryVerbForm(verb.v2)}, ${primaryVerbForm(verb.v3)}`;
+            const triadText = `${verbSpokenText(verb.v1, 0)}, ${verbSpokenText(verb.v2, 1)}, ${verbSpokenText(verb.v3, 2)}`;
 
             return (
               <article key={verb.v1} className="irreg-row">
@@ -182,8 +182,17 @@ export function IrregularVerbsView() {
                 <div className="irreg-cell irreg-cell-form">
                   <span className="irreg-mobile-col">V2</span>
                   {isRevealed ? (
-                    <span className="irreg-form" lang="en">
-                      {verb.v2}
+                    <span className="irreg-form-wrap">
+                      <span className="irreg-form" lang="en">
+                        {verb.v2}
+                      </span>
+                      <Speak
+                        url={null}
+                        text={verbSpokenText(verb.v2, 1)}
+                        accent={accent}
+                        size="sm"
+                        className="irreg-form-speak"
+                      />
                     </span>
                   ) : (
                     <span className="irreg-masked" aria-label="V2 đang ẩn">
@@ -195,8 +204,17 @@ export function IrregularVerbsView() {
                 <div className="irreg-cell irreg-cell-form">
                   <span className="irreg-mobile-col">V3</span>
                   {isRevealed ? (
-                    <span className="irreg-form" lang="en">
-                      {verb.v3}
+                    <span className="irreg-form-wrap">
+                      <span className="irreg-form" lang="en">
+                        {verb.v3}
+                      </span>
+                      <Speak
+                        url={null}
+                        text={verbSpokenText(verb.v3, 2)}
+                        accent={accent}
+                        size="sm"
+                        className="irreg-form-speak"
+                      />
                     </span>
                   ) : (
                     <span className="irreg-masked" aria-label="V3 đang ẩn">

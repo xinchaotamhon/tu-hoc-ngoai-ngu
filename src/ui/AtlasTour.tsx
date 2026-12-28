@@ -24,14 +24,14 @@ const ALL_TOUR_STEPS: readonly AtlasTourStep[] = [
   {
     id: "toolbar",
     selector: '[data-tour="atlas-toolbar"]',
-    title: "Trạng thái & công cụ nhớ",
-    body: "Lọc thẻ đến hạn ôn, ẩn thẻ đã xong, trộn ngẫu nhiên, ẩn/hiện chữ, che tranh (chạm mở 1 giây) hoặc đổi giữa lưới ảnh và danh sách.",
+    title: "Cách học & công cụ nhớ",
+    body: "Chọn cách học (Nhìn hình để nhớ, Nghe để nhớ, Nhìn nghĩa để nhớ), lọc đến hạn ôn, ẩn thẻ đã xong, trộn ngẫu nhiên, ẩn/hiện chữ, che tranh, tắt/bật âm thanh tự động hoặc đổi lưới/danh sách.",
   },
   {
     id: "card",
     selector: '[data-tour="atlas-grid"] .tile, [data-tour="atlas-grid"] .row',
     title: "Nghe → Gõ → Quiz → V1–V2–V3",
-    body: "Bấm «Học» (hoặc «Ôn tập» với thẻ đã học) để nghe phát âm và gõ ẩn chữ; bấm loa để nghe không lộ chữ hoặc con mắt để xem 1 giây. Gõ đúng sẽ hiện Nghĩa + IPA, chọn Từ loại 1/3, Ngữ pháp 1/3, và gõ V1 → V2 → V3 với động từ bất quy tắc.",
+    body: "Bấm «Học» (hoặc «Ôn tập» với thẻ đã học) để nghe phát âm và gõ ẩn chữ; bấm loa để nghe không lộ chữ hoặc con mắt để xem 1 giây. Gõ đúng sẽ hiện Nghĩa + IPA, chọn Từ loại 1/3, Ngữ pháp 1/3, và gõ/nghe phát âm đầy đủ V1 → V2 → V3 với động từ bất quy tắc.",
   },
   {
     id: "memory",

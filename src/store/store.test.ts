@@ -53,12 +53,16 @@ test("defaults theme to light and sanitizes goalMode and dailyMinutes cleanly", 
   assert.equal(defaultSettings.theme, "light");
   assert.equal(defaultSettings.goalMode, "words");
   assert.equal(defaultSettings.dailyMinutes, 30);
+  assert.equal(defaultSettings.hideAudio, false);
 
   const legacy = sanitizeSettings({ accent: "us", dailyNew: 15 });
   assert.equal(legacy.theme, "light");
   assert.equal(legacy.goalMode, "words");
   assert.equal(legacy.dailyMinutes, 30);
   assert.equal(legacy.accent, "us");
+  assert.equal(legacy.hideAudio, false);
+  assert.equal(sanitizeSettings({ hideAudio: true }).hideAudio, true);
+  assert.equal(sanitizeSettings({ hideAudio: "yes" }).hideAudio, false);
 
   const darkSaved = sanitizeSettings({ theme: "dark", goalMode: "time", dailyMinutes: 45.4 });
   assert.equal(darkSaved.theme, "dark");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Atlas, WordRef } from "../atlas/types";
 import { MEDIA } from "../atlas/types";
-import { resolveStudyAudio } from "./studyAudio";
+import { resolveStudyAudio, resolveVerbFormAudio, verbSpokenText } from "./studyAudio";
 
 const SAMPLE_WORD: WordRef = {
   id: "wind",
@@ -77,4 +77,37 @@ test("ielts mode resolves to IELTS sentence audio (ex2) with sentence text fallb
     accent: "uk",
     kind: "ex2",
   });
+});
+
+test("resolveVerbFormAudio uses recorded word audio for V1 and accurate TTS text for V2/V3", () => {
+  const swimWord: WordRef = {
+    ...SAMPLE_WORD,
+    id: "swim",
+    word: "swim",
+    zh: "v. bơi",
+    pos: ["v."],
+  };
+  const swimIrreg = { v1: "swim", v2: "swam", v3: "swum" };
+  assert.deepEqual(resolveVerbFormAudio(FAKE_ATLAS, swimWord, swimIrreg, 0, "uk"), {
+    url: "/atlas/audio/uk/swim.mp3",
+    text: "swim",
+    accent: "uk",
+    kind: "word",
+  });
+  assert.deepEqual(resolveVerbFormAudio(FAKE_ATLAS, swimWord, swimIrreg, 1, "uk"), {
+    url: null,
+    text: "swam",
+    accent: "uk",
+    kind: "irreg-v2",
+  });
+  assert.deepEqual(resolveVerbFormAudio(FAKE_ATLAS, swimWord, swimIrreg, 2, "us"), {
+    url: null,
+    text: "swum",
+    accent: "us",
+    kind: "irreg-v3",
+  });
+  assert.equal(verbSpokenText("was / were", 1), "was, were");
+  assert.equal(verbSpokenText("read", 0), "read");
+  assert.equal(verbSpokenText("read", 1), "red");
+  assert.equal(verbSpokenText("read", 2), "red");
 });

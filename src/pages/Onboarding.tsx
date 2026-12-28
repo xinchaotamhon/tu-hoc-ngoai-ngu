@@ -23,7 +23,7 @@ export function Onboarding() {
         id: "nav-atlas",
         selector: '.topnav a[href="#/atlas"], .tabbar a[href="#/atlas"]',
         title: "Tab Học và làm",
-        body: "Nơi luyện toàn bộ từ vựng, câu Hàng ngày, ngữ cảnh IELTS, 17 mẫu ngữ pháp và bảng động từ bất quy tắc V1–V2–V3. Vào tab này bấm nút «Hướng dẫn» để xem chi tiết từng vùng thẻ.",
+        body: "Nơi luyện toàn bộ từ vựng, câu Hàng ngày, ngữ cảnh IELTS, 17 mẫu ngữ pháp và bảng động từ bất quy tắc V1–V2–V3. Vào tab này bấm nút tròn «?» ở góc dưới bên phải để xem chi tiết từng vùng thẻ.",
       },
       {
         id: "today-goal",

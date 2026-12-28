@@ -87,6 +87,8 @@ export interface Settings {
   sayConsent: boolean;
   /** Hide every illustration, so a card can be recalled with no picture as a cue. */
   hideArt: boolean;
+  /** Mute automatic pronunciation cues on cards, so a card can be recalled silently. */
+  hideAudio: boolean;
 }
 
 export const defaultSettings: Settings = {
@@ -105,6 +107,7 @@ export const defaultSettings: Settings = {
   ambience: "stars",
   ambienceVolume: 0.45,
   hideArt: false,
+  hideAudio: false,
   sayConsent: false,
 };
 
@@ -226,6 +229,7 @@ export function sanitizeSettings(v: unknown): Settings {
   if (["off", "stars", "rain", "sea", "forest", "fire", "voyage", "cafe"].includes(v.ambience as string)) s.ambience = v.ambience as Settings["ambience"];
   if (num(v.ambienceVolume, 0, 1)) s.ambienceVolume = v.ambienceVolume as number;
   if (typeof v.hideArt === "boolean") s.hideArt = v.hideArt;
+  if (typeof v.hideAudio === "boolean") s.hideAudio = v.hideAudio;
   if (typeof v.sayConsent === "boolean") s.sayConsent = v.sayConsent;
   return s;
 }

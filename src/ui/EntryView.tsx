@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { play } from "../lib/audio";
+import { lookupCardIrregularVerb } from "../lib/pos";
+import { verbSpokenText } from "../lib/studyAudio";
 import { splitHighlight, splitPair } from "../lib/text";
 import {
   CARD_STAGE_LABELS,
@@ -65,6 +67,7 @@ export function Pronounce({ entry, refw }: { entry: Entry; refw: WordRef | Entry
 export function EntryView({ entry, mode = "detail" }: { entry: Entry; mode?: "detail" | "intro" }) {
   const atlas = useAtlas();
   const ref = atlas.byId.get(entry.id);
+  const irreg = ref ? lookupCardIrregularVerb(ref) : undefined;
   const card = useStore((s) => s.progress.cards[entry.id]);
   const atlasMem = useStore((s) => s.progress.atlasMemory[entry.id]);
   const saved = useStore((s) => s.progress.bookmarks.includes(entry.id));
@@ -125,6 +128,31 @@ export function EntryView({ entry, mode = "detail" }: { entry: Entry; mode?: "de
           {entry.w}
         </h2>
         <Pronounce entry={entry} refw={ref ?? entry} />
+        {irreg && (
+          <div className="entry-irreg-pron" aria-label="Phát âm động từ bất quy tắc V1 V2 V3">
+            <Speak
+              url={atlas.audio(ref ?? entry, accent)}
+              text={irreg.v1}
+              accent={accent}
+              size="sm"
+              label={<span><em>V1</em> {irreg.v1}</span>}
+            />
+            <Speak
+              url={null}
+              text={verbSpokenText(irreg.v2, 1)}
+              accent={accent}
+              size="sm"
+              label={<span><em>V2</em> {irreg.v2}</span>}
+            />
+            <Speak
+              url={null}
+              text={verbSpokenText(irreg.v3, 2)}
+              accent={accent}
+              size="sm"
+              label={<span><em>V3</em> {irreg.v3}</span>}
+            />
+          </div>
+        )}
 
         <ol className="senses">
           {entry.senses.map((s, i) => (
