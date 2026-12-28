@@ -462,7 +462,7 @@ function Summary({ session }: { session: ActiveSession }) {
             </li>
           ))}
         </ul>
-        <p className="summary-note">Thuật toán FSRS đã lên lịch ôn tiếp theo. Đồng chí có thể ôn thêm từ vựng và câu ngữ pháp trong Học và làm.</p>
+        <p className="summary-note">Đã hoàn thành lượt học hôm nay. Đồng chí có thể ôn thêm từ vựng và câu ngữ pháp trong Học và làm.</p>
         <div className="summary-actions">
           <button className="btn btn-terra" onClick={openAtlas}>
             Ôn thẻ trong Học và làm <ArrowRight size={18} />

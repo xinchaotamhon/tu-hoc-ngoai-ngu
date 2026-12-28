@@ -8,8 +8,8 @@
  *
  *   1. opening the card shows length and punctuation only, never a letter of the target;
  *   2. a wrong keystroke shows the learner's own letter, not the expected one;
- *   3. finishing the sentence does NOT paint the answer across the card;
- *   4. "Xem câu" / "Đáp án" is the one deliberate way to print the target;
+ *   3. finishing shows the typed target directly without redundant "Đúng N ký tự." / "Xem từ" / "Xem câu" chrome;
+ *   4. "Đáp án" stays available before finishing as the explicit reveal path;
  *   5. nothing the card draws is outside the card, and the "Chính xác" tick is visible.
  *
  * Usage: node scripts/ui-check.mjs [--url <url>] [--browser chrome|msedge] [--quiet]
@@ -60,9 +60,6 @@ const maskedOnly = (promptText, target) => {
 
 /** The element that visually holds the card: a grid tile or a list row. */
 const CARD = ".tile, .row";
-
-const cardText = (page) =>
-  page.evaluate((sel) => document.querySelector(sel)?.textContent ?? "", CARD);
 
 async function newIsolatedContext(browser, viewport) {
   const context = await browser.newContext({ viewport });
@@ -167,8 +164,11 @@ async function typingChecks(page, pageErrors, { target, forbiddenHint, expectGra
   });
   await page.locator("input.tile-typing-input, input.row-typing-input").first().fill(target);
   await page.waitForTimeout(400);
-  const text = await cardText(page);
-  check(`${label}: finishing does not print the target on the card`, !text.includes(target), text.replace(/\s+/g, " ").slice(0, 60));
+  const shown = await promptText(page);
+  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  check(`${label}: finishing shows target directly without redundant done-line`, norm(shown) === norm(target), JSON.stringify(shown?.slice(0, 40)));
+  const redundantDoneLine = await page.locator(".tile-typing-done-line, .row-typing-done-line, .tile-typing-reveal, .row-typing-reveal").count();
+  check(`${label}: hides "Đúng N ký tự" and "Xem từ/Xem câu" after finishing`, redundantDoneLine === 0, `count=${redundantDoneLine}`);
   check(`${label}: finishing announces itself`, (await tickInside(page)) === true);
   check(`${label}: the tick is not clipped`, await page.locator(".tile-typing-done, .row-typing-done").first().isVisible());
   if (expectGrammar) {
@@ -201,14 +201,6 @@ async function typingChecks(page, pageErrors, { target, forbiddenHint, expectGra
       JSON.stringify(audioClip),
     );
   }
-
-  // The explicit route still prints it.
-  const reveal = page.locator(".tile-typing-reveal, .row-typing-reveal").first();
-  await reveal.click();
-  await page.waitForTimeout(300);
-  const shown = await promptText(page);
-  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
-  check(`${label}: "Xem câu" prints the target on request`, norm(shown) === norm(target), JSON.stringify(shown?.slice(0, 30)));
 
   check(`${label}: no page errors`, pageErrors.length === 0, pageErrors.slice(0, 2).join(" | "));
 }
@@ -1037,6 +1029,7 @@ try {
   const todayAttrs = await navPage.evaluate(() => {
     const el = document.querySelector(".goal-today-summary");
     const main = document.querySelector("main#main");
+    const cta = document.querySelector(".almanac-cta-main");
     if (!el || !main) return null;
     const raw = el.getAttribute("data-word-atlas-today");
     return {
@@ -1044,8 +1037,15 @@ try {
       mainHasAttr: Boolean(main.getAttribute("data-word-atlas-today")),
       ariaLabel: el.getAttribute("aria-label") || "",
       text: (el.textContent || "").trim(),
+      ctaText: (cta?.textContent || "").trim(),
+      todayHasFsrs: (main.textContent || "").includes("FSRS"),
     };
   });
+  check(
+    "Today main CTA reads Học từ mới without FSRS jargon",
+    Boolean(todayAttrs && todayAttrs.ctaText === "Học từ mới" && todayAttrs.todayHasFsrs === false),
+    JSON.stringify({ ctaText: todayAttrs?.ctaText, todayHasFsrs: todayAttrs?.todayHasFsrs }),
+  );
   check(
     "Home exposes non-secret data-word-atlas-today JSON and syncs Atlas passes to streak",
     Boolean(

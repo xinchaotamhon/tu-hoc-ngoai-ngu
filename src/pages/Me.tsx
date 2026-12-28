@@ -130,7 +130,7 @@ export function SettingsAndSync({ privateAvailable, syncCode, embedded = true }:
       return;
     }
     if (r.addedCards > 0 || r.addedAtlas > 0) {
-      toast(`Đã gộp thêm ${r.addedCards} từ FSRS và ${r.addedAtlas} thẻ Học và làm (tổng ${r.cards} từ)`, "ok");
+      toast(`Đã gộp thêm ${r.addedCards} từ mới và ${r.addedAtlas} thẻ Học và làm (tổng ${r.cards} từ)`, "ok");
     } else if (r.changed) {
       toast(`Đã cập nhật và đồng bộ dữ liệu (${r.cards} từ)`, "ok");
     } else {
@@ -214,7 +214,7 @@ export function SettingsAndSync({ privateAvailable, syncCode, embedded = true }:
       onComplete(result) {
         receiverRef.current = null;
         setRelayBusy("idle");
-        const msg = `Đã nhận và gộp xong (${result.cards} từ, thêm ${result.addedCards} từ FSRS & ${result.addedAtlas} thẻ Học và làm).`;
+        const msg = `Đã nhận và gộp xong (${result.cards} từ, thêm ${result.addedCards} từ mới & ${result.addedAtlas} thẻ Học và làm).`;
         setRelayMessage(msg);
         toast(msg, "ok");
       },
@@ -249,7 +249,7 @@ export function SettingsAndSync({ privateAvailable, syncCode, embedded = true }:
       {!embedded && (
         <header className="page-head">
           <h1 className="display">Cài đặt &amp; Đồng bộ</h1>
-          <p className="lede">Theo dõi tiến độ FSRS, tùy chỉnh mục tiêu ngày và đồng bộ dữ liệu học tập an toàn.</p>
+          <p className="lede">Theo dõi tiến độ học, tùy chỉnh mục tiêu ngày và đồng bộ dữ liệu học tập an toàn.</p>
         </header>
       )}
 
@@ -314,7 +314,7 @@ export function SettingsAndSync({ privateAvailable, syncCode, embedded = true }:
 
         <section className="panel settings">
           <h2 className="panel-title">Cài đặt học tập</h2>
-          <Field label="Từ mới mỗi ngày" hint="Ôn tập không giới hạn, thuật toán FSRS sắp xếp thẻ sắp quên.">
+          <Field label="Từ mới mỗi ngày" hint="Đặt số từ mới gợi ý mỗi ngày; phần ôn lặp lại nằm trong Học và làm.">
             <div className="segmented">
               {[5, 10, 15, 20, 30].map((n) => (
                 <button key={n} type="button" className={settings.dailyNew === n ? "is-on" : ""} onClick={() => set({ dailyNew: n })}>

@@ -29,7 +29,7 @@ export function Onboarding() {
         id: "today-goal",
         selector: ".almanac-tally-band",
         title: "Bắt đầu học & ôn hằng ngày",
-        body: "Bấm «Bắt đầu học & ôn» để luyện theo lịch FSRS (mặc định 10 từ mới/ngày — đổi được trong Cài đặt), hoặc bấm «Mở Học và làm» để tự chọn từ, câu và ngữ pháp.",
+        body: "Bấm «Học từ mới» để luyện từ vựng mới (mặc định 10 từ/ngày — đổi được trong Cài đặt), hoặc mở «Học và làm» để tự chọn từ, câu, ngữ pháp và ôn lặp lại.",
       },
       {
         id: "atlas-modes",

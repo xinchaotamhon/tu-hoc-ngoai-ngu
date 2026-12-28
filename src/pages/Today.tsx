@@ -234,10 +234,10 @@ export function Today({ privateAvailable = false, syncCode, openSettingsDefault 
   const viWeekday = VI_WEEKDAYS[todayDate.getDay()];
 
   const goalNote = active
-    ? `Đang dở ${active.steps.length - active.index} bước FSRS đã lưu, bấm để tiếp tục ngay.`
+    ? `Đang dở ${active.steps.length - active.index} bước đã lưu, bấm để tiếp tục ngay.`
     : total > 0
       ? `Ôn ${plan.due.length} · Mới ${plan.fresh.length} hôm nay.`
-      : "Đã xong lượt FSRS hôm nay. Đồng chí có thể ôn thẻ trong Học và làm hoặc học thêm từ mới.";
+      : "Đã xong lượt học từ mới hôm nay. Đồng chí có thể ôn thẻ trong Học và làm hoặc học thêm từ mới.";
 
   const activeHoverTip = useMemo(() => {
     if (!hoveredDay) return "";
@@ -367,7 +367,7 @@ export function Today({ privateAvailable = false, syncCode, openSettingsDefault 
               <div className="goal-actions almanac-actions">
                 {active || total > 0 ? (
                   <button type="button" className="btn btn-primary btn-xl almanac-cta-main" onClick={() => start()}>
-                    <span>{active ? "Tiếp tục học FSRS" : "Bắt đầu học & ôn"}</span>
+                    <span>Học từ mới</span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 ) : (
@@ -481,7 +481,7 @@ export function Today({ privateAvailable = false, syncCode, openSettingsDefault 
             <div className="almanac-settings-body">
               <ol className="almanac-guide-list">
                 <li><strong>Mục tiêu mỗi ngày:</strong> hoàn thành lượt từ mới và từ đến hạn ngay trên trang Tiến độ (mặc định 10 từ mới/ngày, đổi được trong Cài đặt).</li>
-                <li><strong>Học theo lịch FSRS:</strong> bấm <em>Bắt đầu học &amp; ôn</em> để luyện 4 dạng (Nhìn từ, Nhìn tranh, Nghe, Đánh vần); ứng dụng tự hẹn ôn đúng lúc sắp quên.</li>
+                <li><strong>Học từ mới mỗi ngày:</strong> bấm <em>Học từ mới</em> để luyện 4 dạng (Nhìn từ, Nhìn tranh, Nghe, Đánh vần); khi cần ôn lặp lại theo mốc 6 giờ – 30 ngày thì mở <em>Học và làm</em>.</li>
                 <li><strong>Tự luyện sâu ở Học và làm:</strong> nghe → gõ ẩn chữ → xem Nghĩa &amp; IPA → chọn Từ loại (1/3), Ngữ pháp (1/3), gõ tuần tự V1–V2–V3 và chỉnh nhịp nhớ 6 giờ – 30 ngày (bấm nút tròn <em>?</em> ở góc dưới bên phải để xem từng vùng).</li>
                 <li><strong>Lưu offline &amp; đồng bộ:</strong> dữ liệu nằm ngay trên trình duyệt, không cần tài khoản; mở mục <em>Cài đặt học tập · Sao lưu &amp; Đồng bộ</em> bên dưới để xuất tệp JSON hoặc chuyển sang thiết bị khác.</li>
               </ol>

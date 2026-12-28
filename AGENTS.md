@@ -7,7 +7,7 @@ Tài liệu ngắn gọn cho các phiên làm việc tại kho mã nguồn **T�
 - **Mục tiêu:** Học 7.298 từ vựng IELTS & câu ví dụ Hàng ngày/IELTS qua tranh minh họa, phát âm UK/US, luyện gõ trực tiếp trên thẻ, mục tiêu ngày theo số từ/thời gian, và FSRS Spaced Repetition — chạy hoàn toàn trên trình duyệt (local-first, offline, không API key chia sẻ).
 - **Nhận nhớ trước, lộ sau (Active Recall):**
   - Mặc định ẩn từ/nghĩa; bấm con mắt hé lộ đúng **1.000 ms** kèm phát âm UK; bấm loa chỉ hé phiên âm IPA mà không lộ chính tả.
-  - **Luyện gõ không được in đáp án:** `promptCells(target, typed, revealed)` (`src/lib/typing.ts`) chỉ hiện chữ đúng khi gõ đúng, in chữ người học vừa gõ (màu đỏ) khi sai, che `·` phần chưa gõ; gõ xong cũng không vẽ lại cả câu cho tới khi bấm `Xem câu` / `Xem từ`.
+  - **Luyện gõ không được in đáp án trước khi gõ xong:** `promptCells(target, typed, revealed)` (`src/lib/typing.ts`) chỉ hiện chữ đúng khi gõ đúng, in chữ người học vừa gõ (màu đỏ) khi sai, che `·` phần chưa gõ; sau khi gõ đúng toàn bộ (`isSuccess`) sẽ hiển thị luôn từ/câu hoàn chỉnh tại chỗ (không chèn dòng thừa `Đúng N ký tự.` / `Xem từ` / `Xem câu`).
   - Giữ trạng thái che hình (`Settings.hideArt`) độc lập với che chữ.
 - **Bẫy layout:** mọi `Sheet` phải render qua `createPortal(..., document.body)` vì `transform` của `.page` phá `position: fixed`. Khi kiểm thử, so `getBoundingClientRect()` với `innerHeight` / đáy thẻ (không tin `isVisible()` đơn thuần).
 - **Đồng bộ & phiên bản:** Không dùng quy tắc cache-busting `?v=N` cũ làm nguồn chuẩn; kiểm tra phát hành qua `version.json` (`buildId`) và tài nguyên hash trong `dist/assets/`.

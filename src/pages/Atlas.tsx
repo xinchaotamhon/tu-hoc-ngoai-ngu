@@ -1708,7 +1708,6 @@ function useInlineTyping({
     typedValue,
     isSuccess,
     answerShown,
-    setAnswerShown,
     typingError,
     grammarSolved,
     grammarWrong,
@@ -1794,7 +1793,6 @@ function VirtualGrid({
     typedValue,
     isSuccess,
     answerShown,
-    setAnswerShown,
     typingError,
     grammarSolved,
     grammarWrong,
@@ -2113,42 +2111,17 @@ function VirtualGrid({
                   {typingError}
                 </div>
               )}
-              {isSuccess && !answerShown ? (
-                <div className="tile-typing-done-line">
-                  <span>{wIrreg ? "Đủ 3 dạng V1–V2–V3." : `Đúng ${Array.from(clean(target)).length} ký tự.`}</span>
-                  <span
-                    className="tile-typing-reveal"
-                    role="button"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setAnswerShown(true);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.stopPropagation();
-                        setAnswerShown(true);
-                      }
-                    }}
-                    title="Xem lại câu vừa gõ"
-                    aria-label="Xem lại câu vừa gõ"
-                  >
-                    {isSentence ? "Xem câu" : "Xem từ"}
+              <div
+                ref={typingPromptRef}
+                className={`tile-typing-prompt ${answerShown || isSuccess ? "is-answer" : ""}`}
+                lang="en"
+              >
+                {promptCells(isSuccess ? target : promptTarget, typedValue, answerShown || isSuccess).map((cell, k) => (
+                  <span key={k} className={cell.cls}>
+                    {cell.ch}
                   </span>
-                </div>
-              ) : (
-                <div
-                  ref={typingPromptRef}
-                  className={`tile-typing-prompt ${answerShown ? "is-answer" : ""}`}
-                  lang="en"
-                >
-                  {promptCells(isSuccess ? target : promptTarget, typedValue, answerShown).map((cell, k) => (
-                    <span key={k} className={cell.cls}>
-                      {cell.ch}
-                    </span>
-                  ))}
-                </div>
-              )}
+                ))}
+              </div>
               {isSuccess && (
                 <TypingFollowup
                   wordRef={w}
@@ -2452,7 +2425,6 @@ function VirtualList({
     typedValue,
     isSuccess,
     answerShown,
-    setAnswerShown,
     typingError,
     grammarSolved,
     grammarWrong,
@@ -2676,36 +2648,17 @@ function VirtualList({
                   </span>
                 )}
               </div>
-              {isSuccess && !answerShown ? (
-                <div className="row-typing-done-line">
-                  <span>{wIrreg ? "Đủ 3 dạng V1–V2–V3." : `Đúng ${Array.from(clean(target)).length} ký tự.`}</span>
-                  <span
-                    className="row-typing-reveal"
-                    role="button"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setAnswerShown(true);
-                    }}
-                    title="Xem lại câu vừa gõ"
-                    aria-label="Xem lại câu vừa gõ"
-                  >
-                    {isSentence ? "Xem câu" : "Xem từ"}
+              <div
+                ref={typingPromptRef}
+                className={`row-typing-prompt ${answerShown || isSuccess ? "is-answer" : ""}`}
+                lang="en"
+              >
+                {promptCells(isSuccess ? target : promptTarget, typedValue, answerShown || isSuccess).map((cell, k) => (
+                  <span key={k} className={cell.cls}>
+                    {cell.ch}
                   </span>
-                </div>
-              ) : (
-                <div
-                  ref={typingPromptRef}
-                  className={`row-typing-prompt ${answerShown ? "is-answer" : ""}`}
-                  lang="en"
-                >
-                  {promptCells(isSuccess ? target : promptTarget, typedValue, answerShown).map((cell, k) => (
-                    <span key={k} className={cell.cls}>
-                      {cell.ch}
-                    </span>
-                  ))}
-                </div>
-              )}
+                ))}
+              </div>
               {!isSuccess && (
                 <input
                   ref={typingInputRef}
