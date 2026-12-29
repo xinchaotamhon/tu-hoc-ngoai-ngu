@@ -6,13 +6,6 @@
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gia_Dinh_Bao.jpg"
   },
-  "bridge": {
-    "eventId": "VN-1915-01-01",
-    "date": "1915",
-    "caption": "Cầu Long Biên bắc qua sông Hồng tại Hà Nội (ảnh tư liệu năm 1915).",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HanoiLongBienBridge.jpg"
-  },
   "crowd": {
     "eventId": "VN-1945-08-17",
     "date": "17/08/1945",
@@ -36,8 +29,8 @@
   },
   "pull": {
     "eventId": "VN-1954-01-15",
-    "date": "01–02/1954",
-    "caption": "Bộ đội kéo pháo vượt dốc chuẩn bị Chiến dịch Điện Biên Phủ (01–02/1954).",
+    "date": "16–25/01/1954",
+    "caption": "Bộ đội kéo pháo vào trận địa chuẩn bị Chiến dịch Điện Biên Phủ (16–25/01/1954; từ 26/01/1954 bắt đầu kéo pháo ra).",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artillery_in_Dien_Bien_Phu.jpg"
   },

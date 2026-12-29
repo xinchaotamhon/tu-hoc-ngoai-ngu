@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -23,6 +24,20 @@ from PIL import Image, ImageEnhance, ImageOps
 SHADOW_RGB = np.array([34, 25, 19], dtype=np.float32)
 MID_RGB = np.array([138, 114, 88], dtype=np.float32)
 PAPER_LIGHT_RGB = np.array([250, 243, 225], dtype=np.float32)  # matches #faf3e1 / #efe3c6 cards
+
+# Strict day-level precision gate: DD/MM/YYYY or DD–DD/MM/YYYY or DD/MM–DD/MM/YYYY or DD/MM/YYYY–DD/MM/YYYY.
+# Rejects bare years ("1915") and bare months ("02/1973", "01–02/1954") per Leaf 1 rule.
+EXACT_DAY_OR_RANGE_RX = re.compile(
+    r"^(?:\d{2}/\d{2}/\d{4}"
+    r"|\d{2}[–-]\d{2}/\d{2}/\d{4}"
+    r"|\d{2}/\d{2}[–-]\d{2}/\d{2}/\d{4}"
+    r"|\d{2}/\d{2}/\d{4}[–-]\d{2}/\d{2}/\d{4})$"
+)
+
+
+def validate_exact_day_label(label: str) -> bool:
+    """Return True iff label specifies an exact calendar day or exact day-to-day range."""
+    return bool(EXACT_DAY_OR_RANGE_RX.match(label.strip()))
 
 
 def crop_square(im: Image.Image, crop: tuple[float, float, float, float] | None, size: int) -> Image.Image:
@@ -91,7 +106,8 @@ def main() -> int:
     ap.add_argument("--input", required=True, type=pathlib.Path)
     ap.add_argument("--word-id", required=True)
     ap.add_argument("--event-id", required=True)
-    ap.add_argument("--date", required=True, help="ISO date YYYY or YYYY-MM or YYYY-MM-DD for chronological sorting")
+    ap.add_argument("--date", required=True, help="Exact ISO date YYYY-MM-DD (or day-range label via --date-display)")
+    ap.add_argument("--date-display", default="", help="Strict DD/MM/YYYY or DD-DD/MM/YYYY label shown on card")
     ap.add_argument("--location", required=True)
     ap.add_argument("--caption", required=True)
     ap.add_argument("--source-url", required=True)
@@ -107,6 +123,16 @@ def main() -> int:
     if not src.is_file():
         print(f"ERROR: missing input file {src}", file=sys.stderr)
         return 1
+
+    # Structural exact-day guard: block bare years / bare months before writing anything
+    display_date = args.date_display.strip()
+    if display_date:
+        if not validate_exact_day_label(display_date):
+            print(f"DATE_TOO_BROAD: '{display_date}' must be exact DD/MM/YYYY or day range", file=sys.stderr)
+            return 2
+    elif not re.match(r"^\d{4}-\d{2}-\d{2}$", args.date.strip()):
+        print(f"DATE_TOO_BROAD: '{args.date}' must be exact YYYY-MM-DD (or pass exact --date-display)", file=sys.stderr)
+        return 2
 
     src_sha = sha256_file(src)
     crop = parse_crop(args.crop)
