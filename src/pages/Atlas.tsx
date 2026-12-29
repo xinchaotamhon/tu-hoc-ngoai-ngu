@@ -1,5 +1,6 @@
-import { ArrowRightLeft, BookMarked, BookOpen, Coffee, Eye, EyeOff, GraduationCap, Grid3x3, Image as ImageIcon, ImageOff, List, Search, Shuffle, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRightLeft, BookMarked, BookOpen, Coffee, Eye, EyeOff, GraduationCap, Grid3x3, Image as ImageIcon, ImageOff, List, Search, Shuffle, Volume2, VolumeX, X, Zap } from "lucide-react";
 import { clean, firstMismatchChar, promptCells, same, typingDelta } from "../lib/typing";
+import { buildQuickReviewQueue, sanitizeThinkSeconds, THINK_SECONDS_OPTIONS, type ThinkSeconds } from "../lib/quickReview";
 import { cue } from "../lib/sound";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -35,11 +36,13 @@ import {
   requiresGrammarOnReview,
 } from "../store/cardMemory";
 import { missAtlasCard, passAtlasCard, setAtlasCardStage, store, useStore } from "../store/store";
+import { dayKey } from "../store/progressSync";
 import { AtlasTour } from "../ui/AtlasTour";
 import { GrammarReference } from "../ui/GrammarReference";
 import { Illustration } from "../ui/Illustration";
 import { IrregularVerbsView } from "../ui/IrregularVerbs";
 import { searchAtlas } from "../ui/Palette";
+import { QuickReview } from "../ui/QuickReview";
 import { Speak } from "../ui/Speak";
 import { toast } from "../ui/Toast";
 
@@ -192,6 +195,8 @@ export function AtlasPage({
   const atlas = useAtlas();
   const cards = useStore((s) => s.progress.cards);
   const atlasMemory = useStore((s) => s.progress.atlasMemory);
+  const todayNewCount = useStore((s) => s.progress.days[dayKey()]?.n ?? 0);
+  const accent = useStore((s) => s.settings.accent);
   const [q, setQ] = useState(route.q ?? "");
   const [dueOnly, setDueOnly] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
@@ -267,6 +272,36 @@ export function AtlasPage({
   const pos = route.pos;
   const grammar = route.grammar;
   const [tourOpen, setTourOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickSeconds, setQuickSeconds] = useState<ThinkSeconds>(() => {
+    try {
+      return sanitizeThinkSeconds(localStorage.getItem("word-atlas:quick-sec"));
+    } catch {
+      return 5;
+    }
+  });
+  const [quickQueue, setQuickQueue] = useState<WordRef[]>([]);
+  const updateQuickSeconds = (sec: ThinkSeconds) => {
+    setQuickSeconds(sec);
+    try {
+      localStorage.setItem("word-atlas:quick-sec", String(sec));
+    } catch {
+      /* optional */
+    }
+  };
+  const openQuickReview = () => {
+    if (studyMode !== "word" && !sentences) {
+      toast("Đang tải câu mẫu, vui lòng chờ giây lát...", "info");
+      return;
+    }
+    const nextQueue = buildQuickReviewQueue(list, atlasMemory, Date.now());
+    if (nextQueue.length === 0) {
+      toast("Chưa có thẻ phù hợp để ôn tập nhanh.", "info");
+      return;
+    }
+    setQuickQueue(nextQueue);
+    setQuickOpen(true);
+  };
   const atlasSection = resolveAtlasSection(route.view);
   const studyMode: StudyMode =
     route.mode === "ielts" && !grammar
@@ -683,6 +718,32 @@ export function AtlasPage({
                 </button>
               ))}
             </div>
+            <div className="atlas-quick-group" role="group" aria-label="Ôn tập nhanh dạng dây chuyền">
+              <button
+                type="button"
+                className="btn-quick-review"
+                onClick={openQuickReview}
+                disabled={list.length === 0}
+                title="Mở hàng đợi tự chạy: hết thời gian chưa gõ sẽ tự đẩy thẻ xuống cuối (không phạt mốc nhớ)"
+              >
+                <Zap size={14} aria-hidden="true" />
+                <span>Ôn tập nhanh</span>
+              </button>
+              <div className="quick-speed-inline" role="group" aria-label="Thời gian nghĩ">
+                {THINK_SECONDS_OPTIONS.map((sec) => (
+                  <button
+                    key={sec}
+                    type="button"
+                    className={quickSeconds === sec ? "is-on" : ""}
+                    aria-pressed={quickSeconds === sec}
+                    onClick={() => updateQuickSeconds(sec)}
+                    title={`Nghĩ tối đa ${sec} giây trước khi gõ ký tự đầu tiên`}
+                  >
+                    {sec}s
+                  </button>
+                ))}
+              </div>
+            </div>
             <span className="result-count">
               {grammar && !dailyGrammarIndex
                 ? "Đang lọc ngữ pháp..."
@@ -817,6 +878,24 @@ export function AtlasPage({
         document.body,
       )}
       {tourOpen && <AtlasTour onClose={() => setTourOpen(false)} />}
+      {quickOpen && (
+        <QuickReview
+          atlas={atlas}
+          initialQueue={quickQueue}
+          studyMode={studyMode}
+          sentences={sentences}
+          accent={accent}
+          hideArt={hideArt}
+          hideAudio={hideAudio}
+          meaningCue={meaningCue}
+          thinkSeconds={quickSeconds}
+          onChangeThinkSeconds={updateQuickSeconds}
+          onPassCard={handlePassCard}
+          onMissCard={handleMissCard}
+          onClose={() => setQuickOpen(false)}
+          todayNewCount={todayNewCount}
+        />
+      )}
     </div>
   );
 }

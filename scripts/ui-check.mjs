@@ -1015,6 +1015,40 @@ try {
     JSON.stringify({ fabMeta, tour1, tour2Step, tourClosed }),
   );
 
+  // Verify "Ôn tập nhanh" conveyor (3s/5s/7s): timeout requeues without penalty, first keystroke pauses timer, exact typing advances, Esc closes
+  await navPage.locator('.quick-speed-inline button', { hasText: "3s" }).click();
+  await navPage.locator(".btn-quick-review").click();
+  await navPage.waitForSelector(".quick-review-root", { timeout: 10_000 });
+  const qrWord1 = (await navPage.locator(".quick-review-root").getAttribute("data-current-word")) || "";
+  await navPage.waitForTimeout(3400);
+  const qrWordAfterTimeout = (await navPage.locator(".quick-review-root").getAttribute("data-current-word")) || "";
+  const qrCountsText = ((await navPage.locator(".quick-review-counts").textContent()) || "").trim();
+  const firstChar = qrWordAfterTimeout.slice(0, 1);
+  if (firstChar) {
+    await navPage.locator(".quick-input").fill(firstChar);
+    await navPage.waitForTimeout(150);
+  }
+  const qrTimerWhileTyping = ((await navPage.locator(".quick-timer-label").textContent()) || "").trim();
+  await navPage.locator(".quick-input").fill(qrWordAfterTimeout);
+  await navPage.waitForTimeout(850);
+  const qrCountsAfterPass = ((await navPage.locator(".quick-review-counts").textContent()) || "").trim();
+  await navPage.keyboard.press("Escape");
+  await navPage.waitForTimeout(150);
+  const qrClosed = (await navPage.locator(".quick-review-root").count()) === 0;
+  check(
+    "Ôn tập nhanh conveyor requeues on 3s timeout, pauses while typing, advances on pass, and closes on Esc",
+    Boolean(
+      qrWord1 &&
+      qrWordAfterTimeout &&
+      qrWord1 !== qrWordAfterTimeout &&
+      qrCountsText.includes("Đẩy lại 1") &&
+      qrTimerWhileTyping.includes("Đang gõ") &&
+      qrCountsAfterPass.includes("Xong 1/") &&
+      qrClosed,
+    ),
+    JSON.stringify({ qrWord1, qrWordAfterTimeout, qrCountsText, qrTimerWhileTyping, qrCountsAfterPass, qrClosed }),
+  );
+
   // Verify legacy #/arena and #/about hashes fall back cleanly to Today instead of crashing
   await navPage.goto(`${url}/#/about`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await navPage.waitForSelector(".today-head", { timeout: 30_000 });
