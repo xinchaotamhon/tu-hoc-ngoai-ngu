@@ -1,0 +1,72 @@
+{
+  "newspaper": {
+    "eventId": "VN-1866-01-15",
+    "date": "15/01/1866",
+    "caption": "Gia Định Báo — tờ báo chữ Quốc ngữ đầu tiên ra mắt tại Sài Gòn ngày 15/01/1866.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gia_Dinh_Bao.jpg"
+  },
+  "bridge": {
+    "eventId": "VN-1915-01-01",
+    "date": "1915",
+    "caption": "Cầu Long Biên bắc qua sông Hồng tại Hà Nội (ảnh tư liệu năm 1915).",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HanoiLongBienBridge.jpg"
+  },
+  "crowd": {
+    "eventId": "VN-1945-08-17",
+    "date": "17/08/1945",
+    "caption": "Biển người dự cuộc mít tinh trước Nhà hát Lớn Hà Nội ngày 17/08/1945.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rencontre_au_Grand_Op%C3%A9ra_de_Hano%C3%AF_le_17_ao%C3%BBt_1945.jpg"
+  },
+  "declare": {
+    "eventId": "VN-1945-09-02",
+    "date": "02/09/1945",
+    "caption": "Đồng chí Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình ngày 02/09/1945.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9sident_Ho-chi-Minh_lit_la_Proclamation-d%27ind%C3%A9pendance_sur_la_place_Ba-dinh_le_2nd_Sep_1945.jpg"
+  },
+  "airplane": {
+    "eventId": "VN-1954-01-10",
+    "date": "10/01/1954",
+    "caption": "Máy bay F8F1 tại sân bay Mường Thanh (Điện Biên Phủ) ngày 10/01/1954.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A1c_m%C3%A1y_bay_chi%E1%BA%BFn_%C4%91%E1%BA%A5u_Bearcats_F8F1_t%E1%BB%AB_s%C3%A2n_bay_M%C6%B0%E1%BB%9Dng_Thanh_%C4%91i_%C4%91%C3%A1nh_ph%C3%A1_%C4%91%C6%B0%E1%BB%9Dng_41.jpg"
+  },
+  "pull": {
+    "eventId": "VN-1954-01-15",
+    "date": "01–02/1954",
+    "caption": "Bộ đội kéo pháo vượt dốc chuẩn bị Chiến dịch Điện Biên Phủ (01–02/1954).",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artillery_in_Dien_Bien_Phu.jpg"
+  },
+  "conference": {
+    "eventId": "VN-1954-07-21",
+    "date": "21/07/1954",
+    "caption": "Phiên bế mạc Hội nghị Genève về Đông Dương ngày 21/07/1954.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1stIndochinaWar003.jpg"
+  },
+  "bouquet": {
+    "eventId": "VN-1957-08-01",
+    "date": "01/08/1957",
+    "caption": "Đồng chí Hồ Chí Minh nhận bó hoa hòa bình tại Lidice ngày 01/08/1957.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Ho_Chi_Minh_in_1957"
+  },
+  "treaty": {
+    "eventId": "VN-1973-01-27",
+    "date": "27/01/1973",
+    "caption": "Lễ ký kết Hiệp định Paris chấm dứt chiến tranh, lập lại hòa bình ngày 27/01/1973.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam_peace_agreement_signing,_27580141,_new.jpg"
+  },
+  "helicopter": {
+    "eventId": "VN-1975-04-29",
+    "date": "29/04/1975",
+    "caption": "Máy bay trực thăng CH-53 hạ cánh tại Sài Gòn ngày 29/04/1975.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CH-53_landing_at_Defense_Attach%C3%A9_Office_compound,_Operation_Frequent_Wind.jpg"
+  }
+}

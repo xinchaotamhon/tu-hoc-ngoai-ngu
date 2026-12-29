@@ -3448,6 +3448,16 @@ body::before {
   color: var(--ink-2);
 }
 
+.history-caption-reveal {
+  margin: 6px 0 8px;
+  padding: 6px 9px;
+  border-left: 2px solid var(--cinnabar, #9b2219);
+  background: var(--paper-2, rgba(155, 34, 25, 0.05));
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .quick-review-body {
   display: flex;
   flex-direction: column;

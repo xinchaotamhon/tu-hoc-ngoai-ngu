@@ -86,7 +86,7 @@ def allowed(rel: Path) -> bool:
             return len(inner) == 2 and rel.suffix in {".webp", ".jpg"}
         if inner[0] == "atlas":
             sub = inner[1:]
-            if sub in {("index.json",), ("sentences-daily.json",), ("sentences-ielts.json",)}:
+            if sub in {("index.json",), ("sentences-daily.json",), ("sentences-ielts.json",), ("history-events.json",)}:
                 return True
             if len(sub) == 2 and sub[0] == "entries":
                 return re.fullmatch(r"\d+\.json", sub[1]) is not None

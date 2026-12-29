@@ -16,6 +16,7 @@ import { clean, firstMismatchChar, promptCells, same } from "../lib/typing";
 import { CARD_STAGE_LABELS, type CardMemory } from "../store/cardMemory";
 import { dayKey } from "../store/progressSync";
 import { Illustration } from "./Illustration";
+import { HistoryCaptionReveal } from "./HistoryCaptionReveal";
 import { MilestoneBanner } from "./MilestoneBanner";
 
 function formatTimerLabel(
@@ -365,6 +366,8 @@ export function QuickReview({
                     {errorText}
                   </div>
                 )}
+
+                {cardDone && <HistoryCaptionReveal wordId={current.id} />}
 
                 <input
                   ref={inputRef}

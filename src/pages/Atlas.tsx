@@ -42,6 +42,7 @@ import { GrammarReference } from "../ui/GrammarReference";
 import { Illustration } from "../ui/Illustration";
 import { IrregularVerbsView } from "../ui/IrregularVerbs";
 import { searchAtlas } from "../ui/Palette";
+import { HistoryCaptionReveal } from "../ui/HistoryCaptionReveal";
 import { MilestoneBanner, playMilestoneAudio } from "../ui/MilestoneBanner";
 import { QuickReview } from "../ui/QuickReview";
 import { Speak } from "../ui/Speak";
@@ -1221,6 +1222,7 @@ function TypingFollowup({
         )}
         {meaningDisplay && <span className="tile-done-zh">{meaningDisplay}</span>}
       </div>
+      <HistoryCaptionReveal wordId={wordRef.id} />
 
       {hasPos && (
         <div className="tile-pos-quiz">
