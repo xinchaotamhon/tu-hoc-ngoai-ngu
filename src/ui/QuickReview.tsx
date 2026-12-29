@@ -6,7 +6,6 @@ import { play } from "../lib/audio";
 import {
   advanceOnPass,
   requeueCurrent,
-  shouldTriggerMilestone,
   stripLeadingPos,
   THINK_SECONDS_OPTIONS,
   type ThinkSeconds,
@@ -17,13 +16,7 @@ import { clean, firstMismatchChar, promptCells, same } from "../lib/typing";
 import { CARD_STAGE_LABELS, type CardMemory } from "../store/cardMemory";
 import { dayKey } from "../store/progressSync";
 import { Illustration } from "./Illustration";
-
-const MILESTONE_AUDIO_PATH = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/audio/bac-ho-10-chu.mp3`;
-
-const MILESTONE_QUOTE = {
-  text: "“Một ngày 10 chữ, mười ngày 100 chữ, một tháng là 300 chữ, một năm là… khá rồi đấy. Có chí thôi, làm được.”",
-  src: "Bản ghi âm tư liệu — VTV (vtv.vn, 19/05/2020, mã 438996, 0:00–0:14)",
-} as const;
+import { MilestoneBanner } from "./MilestoneBanner";
 
 function formatTimerLabel(
   cardDone: boolean,
@@ -53,7 +46,8 @@ export function QuickReview({
   onPassCard,
   onMissCard,
   onClose,
-  todayNewCount,
+  milestone,
+  onDismissMilestone,
 }: {
   atlas: Atlas;
   initialQueue: readonly WordRef[];
@@ -68,7 +62,8 @@ export function QuickReview({
   onPassCard: (id: string) => CardMemory;
   onMissCard: (id: string) => { memory: CardMemory; demoted: boolean };
   onClose: () => void;
-  todayNewCount: number;
+  milestone: number | null;
+  onDismissMilestone: () => void;
 }) {
   const [queue, setQueue] = useState<WordRef[]>(() => [...initialQueue]);
   const [passedCount, setPassedCount] = useState(0);
@@ -80,15 +75,6 @@ export function QuickReview({
   const [cardDone, setCardDone] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => thinkSeconds * 1000);
-  const [milestone, setMilestone] = useState<number | null>(null);
-  const [prevNewCount, setPrevNewCount] = useState(todayNewCount);
-
-  if (todayNewCount !== prevNewCount) {
-    setPrevNewCount(todayNewCount);
-    if (shouldTriggerMilestone(prevNewCount, todayNewCount, 10)) {
-      setMilestone(todayNewCount);
-    }
-  }
 
   const inputRef = useRef<HTMLInputElement>(null);
   const advanceTimerRef = useRef<number | null>(null);
@@ -139,12 +125,6 @@ export function QuickReview({
       document.documentElement.classList.remove("is-locked");
     };
   }, [onClose]);
-
-  useEffect(() => {
-    if (milestone !== null && !hideAudio) {
-      void play(MILESTONE_AUDIO_PATH, MILESTONE_QUOTE.text, "uk");
-    }
-  }, [milestone, hideAudio]);
 
   // External audio + focus side effects only when front card changes
   useEffect(() => {
@@ -316,25 +296,7 @@ export function QuickReview({
         </div>
 
         {milestone !== null && (
-          <div className="quick-milestone" role="status">
-            <div className="quick-milestone-head">
-              <strong>Mốc {milestone} từ mới hôm nay</strong>
-              <div className="quick-milestone-actions">
-                <button
-                  type="button"
-                  className="quick-link-btn"
-                  onClick={() => void play(MILESTONE_AUDIO_PATH, MILESTONE_QUOTE.text, "uk")}
-                >
-                  Nghe lại
-                </button>
-                <button type="button" className="quick-link-btn" onClick={() => setMilestone(null)}>
-                  Ẩn
-                </button>
-              </div>
-            </div>
-            <blockquote className="quick-milestone-quote">{MILESTONE_QUOTE.text}</blockquote>
-            <p className="quick-milestone-src">{MILESTONE_QUOTE.src}</p>
-          </div>
+          <MilestoneBanner milestone={milestone} onDismiss={onDismissMilestone} />
         )}
 
         {!current ? (

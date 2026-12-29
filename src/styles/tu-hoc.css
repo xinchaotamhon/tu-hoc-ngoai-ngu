@@ -3399,6 +3399,12 @@ body::before {
   transition: width 180ms ease;
 }
 
+.atlas-milestone-wrap {
+  max-width: 1120px;
+  margin: 0 auto 12px;
+  padding: 0 16px;
+}
+
 .quick-milestone {
   margin-top: 12px;
   padding: 12px 14px;

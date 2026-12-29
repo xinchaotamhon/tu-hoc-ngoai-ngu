@@ -1,6 +1,6 @@
 import { ArrowRightLeft, BookMarked, BookOpen, Coffee, Eye, EyeOff, GraduationCap, Grid3x3, Image as ImageIcon, ImageOff, List, Search, Shuffle, Volume2, VolumeX, X, Zap } from "lucide-react";
 import { clean, firstMismatchChar, promptCells, same, typingDelta } from "../lib/typing";
-import { buildQuickReviewQueue, sanitizeThinkSeconds, THINK_SECONDS_OPTIONS, type ThinkSeconds } from "../lib/quickReview";
+import { buildQuickReviewQueue, sanitizeThinkSeconds, shouldTriggerMilestone, THINK_SECONDS_OPTIONS, type ThinkSeconds } from "../lib/quickReview";
 import { cue } from "../lib/sound";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -42,6 +42,7 @@ import { GrammarReference } from "../ui/GrammarReference";
 import { Illustration } from "../ui/Illustration";
 import { IrregularVerbsView } from "../ui/IrregularVerbs";
 import { searchAtlas } from "../ui/Palette";
+import { MilestoneBanner, playMilestoneAudio } from "../ui/MilestoneBanner";
 import { QuickReview } from "../ui/QuickReview";
 import { Speak } from "../ui/Speak";
 import { toast } from "../ui/Toast";
@@ -196,6 +197,14 @@ export function AtlasPage({
   const cards = useStore((s) => s.progress.cards);
   const atlasMemory = useStore((s) => s.progress.atlasMemory);
   const todayNewCount = useStore((s) => s.progress.days[dayKey()]?.n ?? 0);
+  const [milestone, setMilestone] = useState<number | null>(null);
+  const [prevNewCount, setPrevNewCount] = useState(todayNewCount);
+  if (todayNewCount !== prevNewCount) {
+    setPrevNewCount(todayNewCount);
+    if (shouldTriggerMilestone(prevNewCount, todayNewCount, 10)) {
+      setMilestone(todayNewCount);
+    }
+  }
   const accent = useStore((s) => s.settings.accent);
   const [q, setQ] = useState(route.q ?? "");
   const [dueOnly, setDueOnly] = useState(false);
@@ -231,6 +240,15 @@ export function AtlasPage({
   // Picture-free and audio-free drilling, remembered per device.
   const hideArt = useStore((s) => s.settings.hideArt);
   const hideAudio = useStore((s) => s.settings.hideAudio);
+
+  // Auto-play Uncle Ho's archival 10-word milestone clip after the 10th word finishes pronouncing.
+  useEffect(() => {
+    if (milestone === null || hideAudio) return;
+    const t = window.setTimeout(() => {
+      void playMilestoneAudio();
+    }, 700);
+    return () => window.clearTimeout(t);
+  }, [milestone, hideAudio]);
 
   const activeStudyWay: StudyWay | null =
     hideWords && !hideArt && !hideAudio && !meaningCue
@@ -862,6 +880,12 @@ export function AtlasPage({
         </div>
       )}
 
+      {!quickOpen && milestone !== null && (
+        <div className="atlas-milestone-wrap">
+          <MilestoneBanner milestone={milestone} onDismiss={() => setMilestone(null)} />
+        </div>
+      )}
+
       <div className="wb-shell">
         <div className="wb-main" data-tour="atlas-grid">{contentBody}</div>
       </div>
@@ -893,7 +917,8 @@ export function AtlasPage({
           onPassCard={handlePassCard}
           onMissCard={handleMissCard}
           onClose={() => setQuickOpen(false)}
-          todayNewCount={todayNewCount}
+          milestone={milestone}
+          onDismissMilestone={() => setMilestone(null)}
         />
       )}
     </div>
