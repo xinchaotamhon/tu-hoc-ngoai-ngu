@@ -80,6 +80,8 @@ def allowed(rel: Path) -> bool:
             return inner[0] in {"favicon.svg", "manifest.webmanifest", "icon-512.png", "robots.txt", "sw.js"}
         if inner[0] == "sfx":
             return len(inner) == 2 and rel.suffix == ".mp3"
+        if inner[0] == "audio":
+            return len(inner) == 2 and rel.suffix == ".mp3"
         if inner[0] == "brand":
             return len(inner) == 2 and rel.suffix in {".webp", ".jpg"}
         if inner[0] == "atlas":

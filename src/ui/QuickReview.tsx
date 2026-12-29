@@ -18,9 +18,11 @@ import { CARD_STAGE_LABELS, type CardMemory } from "../store/cardMemory";
 import { dayKey } from "../store/progressSync";
 import { Illustration } from "./Illustration";
 
+const MILESTONE_AUDIO_PATH = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/audio/bac-ho-10-chu.mp3`;
+
 const MILESTONE_QUOTE = {
-  text: "“Một ngày 10 chữ, mười ngày 100 chữ, một tháng là 300 chữ, một năm là cũng thạo kha khá rồi đấy. Mà chỉ có chí thôi là làm được.”",
-  src: "Lời kể về phương pháp tự học ngoại ngữ của Bác Hồ",
+  text: "“Một ngày 10 chữ, mười ngày 100 chữ, một tháng là 300 chữ, một năm là… khá rồi đấy. Có chí thôi, làm được.”",
+  src: "Bản ghi âm tư liệu — VTV (vtv.vn, 19/05/2020, mã 438996, 0:00–0:14)",
 } as const;
 
 function formatTimerLabel(
@@ -140,7 +142,7 @@ export function QuickReview({
 
   useEffect(() => {
     if (milestone !== null && !hideAudio) {
-      void cue("streak");
+      void play(MILESTONE_AUDIO_PATH, MILESTONE_QUOTE.text, "uk");
     }
   }, [milestone, hideAudio]);
 
@@ -317,9 +319,18 @@ export function QuickReview({
           <div className="quick-milestone" role="status">
             <div className="quick-milestone-head">
               <strong>Mốc {milestone} từ mới hôm nay</strong>
-              <button type="button" className="quick-link-btn" onClick={() => setMilestone(null)}>
-                Ẩn
-              </button>
+              <div className="quick-milestone-actions">
+                <button
+                  type="button"
+                  className="quick-link-btn"
+                  onClick={() => void play(MILESTONE_AUDIO_PATH, MILESTONE_QUOTE.text, "uk")}
+                >
+                  Nghe lại
+                </button>
+                <button type="button" className="quick-link-btn" onClick={() => setMilestone(null)}>
+                  Ẩn
+                </button>
+              </div>
             </div>
             <blockquote className="quick-milestone-quote">{MILESTONE_QUOTE.text}</blockquote>
             <p className="quick-milestone-src">{MILESTONE_QUOTE.src}</p>

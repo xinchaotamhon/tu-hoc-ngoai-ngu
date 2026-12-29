@@ -3414,6 +3414,12 @@ body::before {
   font-size: 13px;
 }
 
+.quick-milestone-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .quick-link-btn {
   border: 0;
   background: transparent;
