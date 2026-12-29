@@ -1,6 +1,6 @@
-# Third-Party Notices — Tự học Tiếng Anh · Word Atlas (`tu_hoc_tieng_anh`)
+# Third-Party Notices — Tự học Ngoại ngữ · Word Atlas (`tu_hoc_ngoai_ngu`)
 
-Tự học Tiếng Anh · Word Atlas (`tu_hoc_tieng_anh`) code and UI design are licensed under the **MIT License** (see [LICENSE](LICENSE)), built on upstream [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas) (MIT). Dataset entries, illustrations, and recordings carry [Creative Commons Attribution 4.0 International (CC BY 4.0)](CONTENT_LICENSE.md).
+Tự học Ngoại ngữ · Word Atlas (`tu_hoc_ngoai_ngu`) code and UI design are licensed under the **MIT License** (see [LICENSE](LICENSE)), built on upstream [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas) (MIT). Dataset entries, illustrations, and recordings carry [Creative Commons Attribution 4.0 International (CC BY 4.0)](CONTENT_LICENSE.md).
 
 ## Bundled Runtime Assets & Key Dependencies
 

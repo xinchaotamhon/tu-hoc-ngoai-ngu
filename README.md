@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://xinchaotamhon.github.io/word-atlas_VietNam/"><img src="docs/assets/cover-v2.jpg" alt="Word Atlas (Bản đồ từ vựng) — Mỗi từ một bức tranh, thắp sáng IELTS" width="100%"></a>
+<a href="https://xinchaotamhon.github.io/tu-hoc-ngoai-ngu/"><img src="docs/assets/cover-v2.jpg" alt="Word Atlas (Bản đồ từ vựng) — Mỗi từ một bức tranh, thắp sáng IELTS" width="100%"></a>
 
 # Tự học Tiếng Anh · Word Atlas (IELTS & Giao tiếp Offline)
 
@@ -8,7 +8,7 @@
 
 7.298 mục từ IELTS · Tranh minh họa & 24.722 cụm collocation · Phát âm Anh/Mỹ · Đặt câu theo 17 khung ngữ pháp (xem từ mới, tự nhớ từ cũ) · Mục tiêu theo số từ hoặc thời gian · FSRS & Đấu trường 2 người
 
-[![Trải nghiệm trực tuyến](https://img.shields.io/badge/Trải_nghiệm-Word_Atlas_Online-10B981?style=flat-square&logo=githubpages)](https://xinchaotamhon.github.io/word-atlas_VietNam/)
+[![Trải nghiệm trực tuyến](https://img.shields.io/badge/Trải_nghiệm-Word_Atlas_Online-10B981?style=flat-square&logo=githubpages)](https://xinchaotamhon.github.io/tu-hoc-ngoai-ngu/)
 [![Mã nguồn: MIT](https://img.shields.io/badge/Code-MIT-17283B?style=flat-square)](LICENSE)
 [![Dữ liệu: CC BY 4.0](https://img.shields.io/badge/Dataset-CC_BY_4.0-AD5038?style=flat-square)](CONTENT_LICENSE.md)
 [![Dự án gốc: designfuchen/word-atlas](https://img.shields.io/badge/Upstream-word--atlas-17283B?style=flat-square&logo=github)](https://github.com/designfuchen/word-atlas)
@@ -31,7 +31,7 @@ Word Atlas là ứng dụng học từ vựng IELTS đột phá lấy hình ản
 
 Dưới đây là bảng tổng hợp các điểm cải tiến và tính năng mới được bổ sung so với repository gốc `designfuchen/word-atlas`:
 
-| Tiêu chí so sánh | Bản gốc tác giả (`designfuchen/word-atlas`) | Bản cải tiến Tiếng Việt (`xinchaotamhon/word-atlas_VietNam`) |
+| Tiêu chí so sánh | Bản gốc tác giả (`designfuchen/word-atlas`) | Bản cải tiến Tiếng Việt (`xinchaotamhon/tu-hoc-ngoai-ngu`) |
 | :--- | :--- | :--- |
 | **Ngôn ngữ giao diện (UI)** | 100% Tiếng Trung (menu, nút bấm, hướng dẫn, cài đặt, phím tắt). | **100% Tiếng Việt** tự nhiên, chỉn chu trên toàn bộ các trang (`Hôm nay`, `Từ điển`, `Luyện tập`, `Cá nhân`, `Giới thiệu`, `Cài đặt`). |
 | **Phương pháp học Active Recall (Flashcard)** | Luôn hiện sẵn chữ từ vựng và nghĩa tiếng Trung, dễ gây học thụ động. | **Mặc định ẩn từ vựng & nghĩa (Flashcard Mode):** Chỉ hiện tranh minh họa để người học nhìn hình tự suy ngẫm; trang bị **nút con mắt 👁️ hé lộ đồng thời từ vựng, phiên âm quốc tế UK và nghĩa trong đúng 1 giây** kèm phát âm chuẩn UK rồi tự tắt để kích thích não bộ truy hồi trí nhớ dài hạn. |
@@ -65,7 +65,7 @@ Dưới đây là bảng tổng hợp các điểm cải tiến và tính năng 
 
 ## 🚀 Hướng dẫn cài đặt & Khởi chạy (Dành cho người mới)
 
-Ứng dụng chạy hoàn toàn offline trên máy tính cá nhân hoặc có thể trải nghiệm trực tiếp tại [GitHub Pages](https://xinchaotamhon.github.io/word-atlas_VietNam/).
+Ứng dụng chạy hoàn toàn offline trên máy tính cá nhân hoặc có thể trải nghiệm trực tiếp tại [GitHub Pages](https://xinchaotamhon.github.io/tu-hoc-ngoai-ngu/).
 
 ### Bước 1: Chuẩn bị môi trường
 
@@ -79,8 +79,8 @@ Hãy đảm bảo máy tính của bạn đã cài đặt:
 Mở Terminal / PowerShell hoặc Command Prompt và chạy lệnh:
 
 ```bash
-git clone https://github.com/xinchaotamhon/word-atlas_VietNam.git
-cd word-atlas_VietNam
+git clone https://github.com/xinchaotamhon/tu-hoc-ngoai-ngu.git
+cd tu-hoc-ngoai-ngu
 ```
 
 *(Nếu không quen dùng Git, bạn có thể nhấn nút xanh **Code** -> **Download ZIP** ở góc trên trang GitHub này rồi giải nén thư mục).*

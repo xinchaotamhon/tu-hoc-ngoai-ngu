@@ -39,7 +39,7 @@ jobs:
       - name: Build dự án với đường dẫn con của GitHub Pages
         run: pnpm run build
         env:
-          ATLAS_BASE: /word-atlas_VietNam/
+          ATLAS_BASE: /tu-hoc-ngoai-ngu/
 
       - name: Upload artifact thư mục dist
         uses: actions/upload-pages-artifact@v3
