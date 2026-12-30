@@ -1,8 +1,10 @@
 export interface HistoryEventNote {
   eventId: string;
   date: string;
+  short?: string;
   caption: string;
   why?: string;
+  sourceNote?: string;
   license: string;
   sourceUrl: string;
 }

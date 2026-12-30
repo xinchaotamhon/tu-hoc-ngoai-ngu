@@ -109,8 +109,10 @@ def main() -> int:
     ap.add_argument("--date", required=True, help="Exact ISO date YYYY-MM-DD (or day-range label via --date-display)")
     ap.add_argument("--date-display", default="", help="Strict DD/MM/YYYY or DD-DD/MM/YYYY label shown on card")
     ap.add_argument("--location", required=True)
+    ap.add_argument("--short", required=True, help="Compact <=95-char summary (event + cause, no repeated date)")
     ap.add_argument("--caption", required=True, help="Factual description of what event is shown")
     ap.add_argument("--why", required=True, help="Verified factual reason why the event occurred (no speculation)")
+    ap.add_argument("--source-note", default="", help="Optional archival clarification (e.g. DPLA/NARA ID)")
     ap.add_argument("--source-url", required=True)
     ap.add_argument("--license", required=True)
     ap.add_argument("--crop", default=None, help="Optional normalized x0,y0,x1,y1")
@@ -125,9 +127,12 @@ def main() -> int:
         print(f"ERROR: missing input file {src}", file=sys.stderr)
         return 1
 
-    # Structural exact-day + factual reason guards: block incomplete entries before writing anything
-    if not args.caption.strip() or not args.why.strip():
-        print("MISSING_FACT: both --caption (event) and --why (verified cause) are required", file=sys.stderr)
+    # Structural exact-day + compact + factual reason guards: block bloated/incomplete entries
+    if not args.short.strip() or not args.caption.strip() or not args.why.strip():
+        print("MISSING_FACT: --short, --caption, and --why are all required", file=sys.stderr)
+        return 2
+    if len(args.short.strip()) > 95:
+        print(f"SHORT_TOO_LONG: '{args.short.strip()}' ({len(args.short.strip())} > 95 chars)", file=sys.stderr)
         return 2
     display_date = args.date_display.strip()
     if display_date:
@@ -184,8 +189,10 @@ def main() -> int:
         "date_iso": args.date,
         "word_id": args.word_id,
         "location": args.location,
+        "short_vi": args.short.strip(),
         "caption_vi": args.caption,
         "why_vi": args.why,
+        "source_note": args.source_note.strip(),
         "source_url": args.source_url,
         "license": args.license,
         "style": "EN-ART-M4-sepia-35mm",

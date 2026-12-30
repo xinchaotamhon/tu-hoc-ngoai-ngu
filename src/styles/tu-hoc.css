@@ -3449,16 +3449,42 @@ body::before {
 }
 
 .history-caption-reveal {
+  margin: 6px 0 8px;
+  padding: 5px 8px;
+  border-left: 2px solid var(--cinnabar, #9b2219);
+  background: var(--paper-2, rgba(155, 34, 25, 0.05));
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.history-caption-summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.history-caption-summary::-webkit-details-marker {
+  display: none;
+}
+
+.history-caption-toggle {
+  color: var(--cinnabar, #9b2219);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-caption-reveal[open] .when-closed,
+.history-caption-reveal:not([open]) .when-open {
+  display: none;
+}
+
+.history-caption-detail {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  margin: 6px 0 8px;
-  padding: 6px 9px;
-  border-left: 2px solid var(--cinnabar, #9b2219);
-  background: var(--paper-2, rgba(155, 34, 25, 0.05));
-  font-size: 12px;
-  line-height: 1.42;
-  color: var(--ink);
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line, rgba(30, 25, 19, 0.22));
 }
 
 .history-caption-line {
@@ -3467,6 +3493,16 @@ body::before {
 
 .history-caption-why {
   color: var(--ink-2);
+}
+
+.history-caption-meta {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.history-caption-meta a {
+  color: var(--cinnabar, #9b2219);
+  text-decoration: underline;
 }
 
 .quick-review-body {

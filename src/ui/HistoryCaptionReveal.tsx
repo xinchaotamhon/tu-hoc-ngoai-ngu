@@ -16,16 +16,42 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
   }, [wordId]);
 
   if (!note) return null;
+  const safeUrl = note.sourceUrl.startsWith("https://") ? note.sourceUrl : null;
   return (
-    <div className="history-caption-reveal">
-      <p className="history-caption-line">
-        <strong>{note.date} · Sự kiện:</strong> {note.caption}
-      </p>
-      {note.why && (
-        <p className="history-caption-line history-caption-why">
-          <strong>Vì sao diễn ra:</strong> {note.why}
+    <details
+      className="history-caption-reveal"
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
+    >
+      <summary className="history-caption-summary">
+        <strong>{note.date}</strong> · {note.short || note.caption}{" "}
+        <span className="history-caption-toggle">
+          <span className="when-closed">Chi tiết ▾</span>
+          <span className="when-open">Thu gọn ▴</span>
+        </span>
+      </summary>
+      <div className="history-caption-detail">
+        <p className="history-caption-line">
+          <strong>Sự kiện:</strong> {note.caption}
         </p>
-      )}
-    </div>
+        {note.why && (
+          <p className="history-caption-line history-caption-why">
+            <strong>Vì sao diễn ra:</strong> {note.why}
+          </p>
+        )}
+        <p className="history-caption-line history-caption-meta">
+          {note.sourceNote ? `${note.sourceNote} · ` : ""}
+          {note.license}
+          {safeUrl && (
+            <>
+              {" · "}
+              <a href={safeUrl} target="_blank" rel="noreferrer noopener">
+                Nguồn ↗
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    </details>
   );
 }

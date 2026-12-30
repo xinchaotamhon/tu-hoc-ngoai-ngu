@@ -1132,6 +1132,59 @@ try {
   });
   check("Custom music tab adds track and fits 390px viewport", !!popFit && popFit.left >= 0 && popFit.right <= popFit.vw + 1 && ambErrors.length === 0, JSON.stringify(popFit));
   await ambCtx.close();
+
+  // Verify Option A history reveal stays compact by default, expands cleanly on click, and links over HTTPS
+  const histCtx = await newIsolatedContext(browser, { width: 390, height: 844 });
+  const histPage = await histCtx.newPage();
+  const histErrors = [];
+  histPage.on("pageerror", (e) => histErrors.push(e.message));
+  await histPage.goto(`${url}/#/atlas?q=salute`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await histPage.waitForSelector(".tile, .onboard-tour", { timeout: 60_000 });
+  if (await histPage.locator(".onboard-tour").count()) await histPage.locator(".onboard-tour .tour-skip").click();
+  await histPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await histPage.locator(".tile-typing-btn").first().click();
+  await histPage.waitForSelector("input.tile-typing-input", { timeout: 20_000 });
+  await histPage.locator("input.tile-typing-input").first().fill("salute");
+  await histPage.waitForSelector(".history-caption-reveal", { timeout: 10_000 });
+  const histMetrics = await histPage.evaluate(() => {
+    const det = document.querySelector(".history-caption-reveal");
+    const card = document.querySelector(".tile");
+    if (!det || !card) return null;
+    const sum = det.querySelector("summary");
+    const dr = det.getBoundingClientRect();
+    const cr = card.getBoundingClientRect();
+    return {
+      initiallyOpen: det.hasAttribute("open"),
+      collapsedH: Math.round(dr.height),
+      overflowRight: Math.round(dr.right - cr.right),
+      summaryText: (sum?.textContent || "").replace(/\s+/g, " ").trim(),
+    };
+  });
+  await histPage.locator(".history-caption-reveal summary").click();
+  const histExpanded = await histPage.evaluate(() => {
+    const det = document.querySelector(".history-caption-reveal");
+    const a = det?.querySelector("a");
+    return {
+      open: Boolean(det?.hasAttribute("open")),
+      hasWhy: Boolean(det?.textContent?.includes("Vì sao diễn ra:")),
+      href: a?.getAttribute("href") || "",
+    };
+  });
+  check(
+    "History event reveal starts compact (<=96px), fits 390px card, expands to Event + Why + HTTPS source",
+    Boolean(
+      histMetrics &&
+      !histMetrics.initiallyOpen &&
+      histMetrics.collapsedH <= 96 &&
+      histMetrics.overflowRight <= 1 &&
+      histExpanded.open &&
+      histExpanded.hasWhy &&
+      histExpanded.href.startsWith("https://") &&
+      histErrors.length === 0,
+    ),
+    JSON.stringify({ histMetrics, histExpanded, histErrors }),
+  );
+  await histCtx.close();
 } finally {
   await browser.close();
   server?.kill();
