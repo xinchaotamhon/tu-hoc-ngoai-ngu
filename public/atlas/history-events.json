@@ -188,5 +188,185 @@
     "sourceNote": "U.S. Navy / Maine Maritime Museum",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacobs-Saigon.jpg"
+  },
+  "rally": {
+    "eventId": "VN-1945-08-20",
+    "date": "20/08/1945",
+    "short": "Mít tinh thành lập chính quyền cách mạng tại Thái Nguyên.",
+    "caption": "Lễ mít tinh đông đảo quần chúng thành lập chính quyền cách mạng tỉnh Thái Nguyên.",
+    "why": "Hưởng ứng Tổng khởi nghĩa Cách mạng Tháng Tám, nhân dân và lực lượng Giải phóng quân giành chính quyền tại tỉnh lỵ Thái Nguyên.",
+    "sourceNote": "Thư viện Nguyễn Văn Hưởng",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%E1%BB%85_m%C3%ADt_tinh_th%C3%A0nh_l%E1%BA%ADp_Ch%C3%ADnh_quy%E1%BB%81n_c%C3%A1ch_m%E1%BA%A1ng_t%E1%BB%89nh_Th%C3%A1i_Nguy%C3%AAn_ng%C3%A0y_20-8-1945.png"
+  },
+  "parade": {
+    "eventId": "VN-1945-08-26",
+    "date": "26/08/1945",
+    "short": "Đồng chí Võ Nguyên Giáp duyệt đội Giải phóng quân tại Hà Nội.",
+    "caption": "Đồng chí Võ Nguyên Giáp duyệt đội ngũ Giải phóng quân Việt Nam trong cuộc diễu hành tại Hà Nội.",
+    "why": "Sau thắng lợi khởi nghĩa Hà Nội (19/08/1945), đây là cuộc ra mắt công khai đầu tiên của lực lượng vũ trang cách mạng giữa Thủ đô.",
+    "sourceNote": "Ảnh tư liệu Việt Nam (1945)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Viet_Minh_during_August_Revolution.jpg"
+  },
+  "cathedral": {
+    "eventId": "VN-1945-11-02",
+    "date": "02/11/1945",
+    "short": "Đồng chí Hồ Chí Minh dự lễ tại Nhà thờ Lớn Hà Nội.",
+    "caption": "Đồng chí Hồ Chí Minh và Bộ trưởng Nguyễn Mạnh Hà dự lễ cầu nguyện cho các chiến sĩ trận vong tại Nhà thờ Lớn Hà Nội.",
+    "why": "Buổi lễ thể hiện tinh thần đại đoàn kết toàn dân tộc (lương–giáo cùng chung sức bảo vệ nền độc lập non trẻ năm 1945).",
+    "sourceNote": "Bộ ảnh tư liệu Philippe Devillers / Hà Nội 1945–1946",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Cathedral_1945_November.jpg"
+  },
+  "banner": {
+    "eventId": "VN-1945-11-05",
+    "date": "05/11/1945",
+    "short": "Biểu ngữ \"Quyết dành độc lập\" tại Nhà hát Lớn Hà Nội.",
+    "caption": "Đông đảo đại biểu dưới biểu ngữ \"QUYẾT DÀNH ĐỘC-LẬP\" tại Nhà hát Lớn Hà Nội trong Ngày Kháng chiến.",
+    "why": "Tổ chức nhằm ủng hộ đồng bào Nam Bộ đang kháng chiến chống thực dân Pháp tái xâm lược (từ 23/09/1945).",
+    "sourceNote": "Tư liệu Thông tấn xã Việt Nam / VietnamPlus",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngay_khang_chien,_HN_Nov_45.jpg"
+  },
+  "exhibition": {
+    "eventId": "VN-1946-02-09",
+    "date": "09/02/1946",
+    "short": "Khai mạc triển lãm tư liệu lịch sử và văn hóa tại Hà Nội.",
+    "caption": "Đồng chí Hồ Chí Minh dự lễ khai mạc triển lãm tư liệu lịch sử và văn hóa Việt Nam tại Bảo tàng (nay là Bảo tàng Lịch sử Quốc gia).",
+    "why": "Hoạt động nhằm gìn giữ di sản văn hóa dân tộc và bồi đắp ý thức độc lập ngay trong năm đầu nước Việt Nam Dân chủ Cộng hòa.",
+    "sourceNote": "Bảo tàng Lịch sử Quốc gia",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Ho_Chi_Minh_attended_the_opening_ceremony_of_the_exhibition_of_Vietnamese_historical_and_cultural_documents_held_at_the_National_Museum_(1946-02-09).jpg"
+  },
+  "parliament": {
+    "eventId": "VN-1946-03-02",
+    "date": "02/03/1946",
+    "short": "Các đại biểu dự kỳ họp đầu tiên Quốc hội khóa I.",
+    "caption": "Toàn thể đại biểu dự kỳ họp đầu tiên của Quốc hội nước Việt Nam Dân chủ Cộng hòa khóa I tại Nhà hát Lớn Hà Nội.",
+    "why": "Sau cuộc Tổng tuyển cử toàn quốc đầu tiên (06/01/1946), Quốc hội khóa I nhóm họp để thành lập Chính phủ Liên hiệp Kháng chiến hợp hiến.",
+    "sourceNote": "Cổng thông tin Quốc hội Việt Nam (quochoi.vn)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qu%E1%BB%91c_h%E1%BB%99i_VNDCCH_kh%C3%B3a_I.jpg"
+  },
+  "sign": {
+    "eventId": "VN-1946-03-06",
+    "date": "06/03/1946",
+    "short": "Lễ ký Hiệp định Sơ bộ Việt–Pháp tại 38 Lý Thái Tổ, Hà Nội.",
+    "caption": "Đồng chí Hồ Chí Minh (trái) và Thứ trưởng Hoàng Minh Giám đọc văn bản tại lễ ký Hiệp định Sơ bộ Việt–Pháp (cùng Jean Sainteny, Léon Pignon, Louis Caput).",
+    "why": "Sách lược \"hòa để tiến\" giúp công nhận Việt Nam là quốc gia tự do, gạt 20 vạn quân Tưởng khỏi miền Bắc và tranh thủ thời gian chuẩn bị lực lượng.",
+    "sourceNote": "Báo Thế giới và Việt Nam / Lưu trữ Quốc gia",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho%E2%80%93Sainteny_agreement,_March_6,_1946.jpg"
+  },
+  "toast": {
+    "eventId": "VN-1946-03-18",
+    "date": "18–19/03/1946",
+    "short": "Nâng ly ngoại giao giữa đồng chí Hồ Chí Minh và tướng Leclerc.",
+    "caption": "Đồng chí Hồ Chí Minh nâng ly cùng tướng Pháp Leclerc tại Hà Nội, có mặt Ủy viên Jean Sainteny.",
+    "why": "Hoạt động ngoại giao diễn ra sau Hiệp định Sơ bộ 06/03/1946 khi phái đoàn quân sự Pháp vào miền Bắc thay thế quân Tưởng.",
+    "sourceNote": "Images Défense / ECPAD TERRE 11097",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Leclerc_et_le_pr%C3%A9sident_Ho_Chi_Minh_portent_un_toast_%C3%A0_l%27amiti%C3%A9_franco-vietnamienne_suite_au_retour_des_troupes_fran%C3%A7aises_%C3%A0_Hano%C3%AF.jpg"
+  },
+  "desert": {
+    "eventId": "VN-1946-06-08",
+    "date": "08/06/1946",
+    "short": "Đồng chí Hồ Chí Minh dừng chân ở sa mạc Ai Cập sang Pháp.",
+    "caption": "Đồng chí Hồ Chí Minh đứng bên đoàn lạc đà tại sa mạc Ai Cập trên hành trình sang thăm Pháp.",
+    "why": "Chuyến bay đường dài sang Pháp dự đối thoại ngoại giao (song song Hội nghị Fontainebleau) năm 1946 phải quá cảnh qua Trung Đông và Bắc Phi.",
+    "sourceNote": "Bảo tàng Lịch sử Quốc gia",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A7_t%E1%BB%8Bch_H%E1%BB%93_Ch%C3%AD_Minh_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_sang_Ph%C3%A1p,_t%E1%BA%A1i_sa_m%E1%BA%A1c_Ai_C%E1%BA%ADp,_ng%C3%A0y_8_th%C3%A1ng_6_n%C4%83m_1946.jpg"
+  },
+  "welcome": {
+    "eventId": "VN-1946-06-22",
+    "date": "22/06/1946",
+    "short": "Thanh niên Việt kiều đón đồng chí Hồ Chí Minh ở Paris.",
+    "caption": "Thanh niên Việt kiều giăng biểu ngữ chào mừng đồng chí Hồ Chí Minh tại sân bay Le Bourget, Paris.",
+    "why": "Đón Chủ tịch nước Việt Nam Dân chủ Cộng hòa sang thăm chính thức Pháp mùa hè 1946 theo lời mời của Chính phủ Pháp.",
+    "sourceNote": "Bảo tàng Lịch sử Quốc gia",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thanh_ni%C3%AAn_Vi%E1%BB%87t_ki%E1%BB%81u_%E1%BB%9F_Ph%C3%A1p_%C4%91%C3%B3n_Ch%E1%BB%A7_t%E1%BB%8Bch_H%E1%BB%93_Ch%C3%AD_Minh_%E1%BB%9F_s%C3%A2n_bay_Le_Bourget,_Paris_ng%C3%A0y_22_th%C3%A1ng_6_n%C4%83m_1946.jpg"
+  },
+  "meeting": {
+    "eventId": "VN-1948-05-20",
+    "date": "20/05/1948",
+    "short": "Hội nghị cán bộ Trung ương lần thứ tư tại Việt Bắc.",
+    "caption": "Các đồng chí Phạm Văn Đồng, Võ Nguyên Giáp, Tôn Đức Thắng, Nguyễn Lương Bằng dự Hội nghị cán bộ Trung ương lần IV.",
+    "why": "Khai mạc 20/05/1948 tại chiến khu Việt Bắc để bàn kế hoạch quân sự mùa hè, kinh tế–văn hóa và củng cố Mặt trận Việt Minh–Liên Việt.",
+    "sourceNote": "Bảo tàng Lịch sử Quốc gia (MNHV)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:4%C3%A8_Conf%C3%A9rence_centrale_des_cadres,_%C3%A0_Viet_Bac,_le_20_mai_1948.jpg"
+  },
+  "flag": {
+    "eventId": "VN-1954-05-07",
+    "date": "07/05/1954",
+    "short": "Phất cờ chiến thắng trên nóc hầm tướng De Castries.",
+    "caption": "Chiến sĩ Quân đội Nhân dân Việt Nam phất lá cờ \"Quyết chiến – Quyết thắng\" trên nóc hầm chỉ huy Pháp tại Điện Biên Phủ.",
+    "why": "Lúc 17h30 ngày 07/05/1954, chiến dịch Điện Biên Phủ toàn thắng, đánh dấu sự sụp đổ của tập đoàn cứ điểm Pháp và mở đường cho Hội nghị Genève.",
+    "sourceNote": "Ảnh lịch sử Triệu Đại (bản scan 1981)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vittoria_a_Dien_Bien_Phu.jpg"
+  },
+  "sailor": {
+    "eventId": "VN-1957-07-27",
+    "date": "27/07/1957",
+    "short": "Đồng chí Hồ Chí Minh chụp cùng thủy thủ tại Stralsund.",
+    "caption": "Đồng chí Hồ Chí Minh ngồi giữa các thủy thủ hải quân CHDC Đức trên tàu tại thành phố cảng Stralsund.",
+    "why": "Trong chuyến thăm cấp nhà nước tới CHDC Đức (25/07–01/08/1957), đồng chí thăm xưởng đóng tàu Stralsund và đảo Riems.",
+    "sourceNote": "Bundesarchiv Bild 183-48579-0009 (Peter Heinz Junge)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-48579-0009,_Stralsund,_Ho_Chi_Minh_mit_Matrosen_der_NVA.jpg"
+  },
+  "factory": {
+    "eventId": "VN-1959-08-05",
+    "date": "05/08/1959",
+    "short": "Đồng chí Hồ Chí Minh thăm nhà máy lọc dầu Lan Châu.",
+    "caption": "Đồng chí Hồ Chí Minh vẫy mũ chào công nhân tại khu tháp nhà máy lọc dầu Lan Châu.",
+    "why": "Nằm trong chuyến thăm trao đổi kinh nghiệm xây dựng công nghiệp và năng lượng năm 1959.",
+    "sourceNote": "Ảnh tư liệu lịch sử (05/08/1959)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1959%E5%B9%B48%E6%9C%885%E6%97%A5%EF%BC%8C%E8%83%A1%E5%BF%97%E6%98%8E%E5%8F%82%E8%A7%82%E5%85%B0%E5%B7%9E%E7%82%BC%E6%B2%B9%E5%8E%82.jpg"
+  },
+  "read": {
+    "eventId": "VN-1960-07-07",
+    "date": "07/07/1960",
+    "short": "Hai nữ học viên Việt Nam đọc văn bản tại lễ trao thưởng.",
+    "caption": "Hai nữ học viên Việt Nam cùng đọc tài liệu trong lễ tuyên dương các tập thể học việc xuất sắc tại Rostock (CHDC Đức).",
+    "why": "Tổ chức trong khuôn khổ Tuần lễ Biển Baltic (Ostseewoche) tôn vinh 33 tập thể lao động trẻ và thực tập sinh quốc tế.",
+    "sourceNote": "Bundesarchiv Bild 183-74620-0006 (Brüggemann)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-74620-0006,_Rostock,_Auszubildende_aus_Vietnam.jpg"
+  },
+  "hug": {
+    "eventId": "VN-1970-07-07",
+    "date": "07/07/1970",
+    "short": "Nữ sinh Việt Nam ôm đón đoàn Quốc hội ta tại Berlin.",
+    "caption": "Một nữ lưu học sinh Việt Nam ôm chào đón đồng chí Hoàng Văn Hoan (Phó Chủ tịch Ủy ban Thường vụ Quốc hội VNDCCH) tại Berlin.",
+    "why": "Đoàn đại biểu Quốc hội nước Việt Nam Dân chủ Cộng hòa sang thăm hữu nghị chính thức CHDC Đức tháng 07/1970.",
+    "sourceNote": "Bundesarchiv Bild 183-J0707-0022-001 (Schaar)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J0707-0022-001,_Berlin,_Delegation_aus_Vietnam,_Begr%C3%BC%C3%9Fung.jpg"
+  },
+  "mechanic": {
+    "eventId": "VN-1983-04-15",
+    "date": "15/04/1983",
+    "short": "Học viên Việt Nam thực hành hàn cơ khí tại Oschersleben.",
+    "caption": "Thanh niên Việt Nam Trần Văn Đông (23 tuổi, phải) đeo kính bảo hộ thực hành hàn cùng giảng viên Norbert Hoppe tại xí nghiệp cơ khí nông nghiệp Halle.",
+    "why": "Thuộc chương trình đào tạo nghề thợ cơ khí động cơ nông nghiệp giữa Việt Nam và CHDC Đức thập niên 1980.",
+    "sourceNote": "Bundesarchiv Bild 183-1983-0415-011 (Lehmann)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1983-0415-011,_Oschersleben,_Auszubildener_aus_Vietnam_im_KfL.jpg"
+  },
+  "machine": {
+    "eventId": "VN-1985-07-16",
+    "date": "16/07/1985",
+    "short": "Nữ học viên Việt Nam vận hành máy dệt tại nhà máy Plauen.",
+    "caption": "Chị Nguyễn Thị cùng nhóm nữ học viên Việt Nam thực hành đứng máy dệt tại nhà máy Vowetex Plauen (CHDC Đức).",
+    "why": "Chương trình hợp tác đào tạo thợ dệt tay nghề cao giữa hai nước; chị nhiều lần được vinh danh là thợ dệt giỏi nhất tổ.",
+    "sourceNote": "Bundesarchiv Bild 183-1985-0716-003 (Thieme)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1985-0716-003,_Plauen,_Auszubildende_aus_Vietnam.jpg"
   }
 }
