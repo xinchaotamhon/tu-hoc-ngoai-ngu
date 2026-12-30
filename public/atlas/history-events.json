@@ -168,5 +168,205 @@
     "sourceNote": "U.S. Marines 050516-m-3509k-007 (Dirck Halstead)",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:CH-53_landing_at_Defense_Attach%C3%A9_Office_compound,_Operation_Frequent_Wind.jpg"
+  },
+  "walk": {
+    "eventId": "VN-1957-07-28",
+    "date": "28/07/1957",
+    "short": "Đồng chí Hồ Chí Minh đi bộ thăm trại hè thiếu nhi tại Đức.",
+    "caption": "Đồng chí Hồ Chí Minh đi cùng các em đội viên thiếu nhi gần Berlin trong chuyến thăm CHDC Đức.",
+    "why": "Nằm trong lịch trình chuyến thăm cấp nhà nước tới CHDC Đức (25/07–01/08/1957); ngày 28/07 đồng chí thăm hợp tác xã Tempelfelde và trại hè thiếu nhi.",
+    "sourceNote": "Bundesarchiv Bild 183-48550-0036 (Horst Sturm)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-48550-0036,_Besuch_Ho_Chi_Minhs_bei_Pionieren,_bei_Berlin.jpg"
+  },
+  "sit": {
+    "eventId": "VN-1957-07-29",
+    "date": "29/07/1957",
+    "short": "Đồng chí Hồ Chí Minh ngồi cùng học sinh Việt Nam ở Moritzburg.",
+    "caption": "Đồng chí Hồ Chí Minh ngồi trò chuyện cùng các em thiếu nhi Việt Nam đang học tập tại Moritzburg, gần Dresden (CHDC Đức).",
+    "why": "Chiều 29/07/1957 trong chuyến thăm Dresden, đồng chí tới thăm nhóm học sinh Việt Nam sang học tập và sinh sống tại Moritzburg.",
+    "sourceNote": "Bundesarchiv Bild 183-48550-0040 (Peter Heinz Junge)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-48550-0040,_Dresden,_Besuch_Ho_Chi_Minhs.jpg"
+  },
+  "build": {
+    "eventId": "VN-1962-10-19",
+    "date": "19/10/1962",
+    "short": "Lực lượng dân vệ dựng hàng rào thép gai bảo vệ sở chỉ huy.",
+    "caption": "Các thành viên lực lượng dân vệ Việt Nam dựng hàng rào thép gai quanh trụ sở phòng thủ dân sự.",
+    "why": "Theo hồ sơ lưu trữ NARA (111-CCV-447-CC21898), công trình nhằm tăng cường phòng vệ tại trụ sở dân sự thời điểm năm 1962.",
+    "sourceNote": "NARA 111-CCV-447-CC21898 (Robert C. Ambrose)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnamese_Civil_Guardsmen_constructing_barbed_wire_fence_around_civil_defense_headquarters.jpg"
+  },
+  "eat": {
+    "eventId": "VN-1966-01-23",
+    "date": "23/01/1966",
+    "short": "Mẹ con nông dân Tuy Hòa ăn khẩu phần dã chiến (Chiến dịch Van Buren).",
+    "caption": "Một phụ nữ nông dân Việt Nam cùng con trai ăn khẩu phần ăn dã chiến do binh sĩ Sư đoàn Dù 101 Mỹ phát.",
+    "why": "Trong Chiến dịch Van Buren (15/01–25/02/1966) nhằm kiểm soát vụ lúa tại thung lũng Tuy Hòa (Phú Yên), binh sĩ Mỹ tiếp xúc và phát lương thực cho người dân địa phương.",
+    "sourceNote": "NARA 111-CCV-449-CC33192 (Robert C. Lafoon)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NARA_111-CCV-449-CC33192_Vietnamese_civilians_eating_C_rations_Operation_Van_Buren_1966.jpg"
+  },
+  "drink": {
+    "eventId": "VN-1966-02-27",
+    "date": "27/02/1966",
+    "short": "Cho người bị bắt uống nước từ bi-đông trong Chiến dịch Harrison.",
+    "caption": "Binh sĩ thuộc Sư đoàn Dù 101 Mỹ nghiêng bi-đông cho một người nghi thuộc Mặt trận Dân tộc Giải phóng uống nước gần Tuy Hòa.",
+    "why": "Diễn ra trong Chiến dịch Harrison (26/02–25/03/1966) tại tỉnh Phú Yên, khi đội trinh sát tầm xa Mỹ bắt giữ người nghi vấn.",
+    "sourceNote": "NARA 111-CCV-361-CC33839 (Robert C. Lafoon)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C_Company,_502nd_Infantry_soldier_gives_water_to_a_VC_prisoner.jpg"
+  },
+  "climb": {
+    "eventId": "VN-1967-01-08",
+    "date": "08/01/1967",
+    "short": "Công binh leo thang dây từ trực thăng CH-47 (Chiến dịch Cedar Falls).",
+    "caption": "Binh sĩ Trung đội 3, Đại đội C, Tiểu đoàn Công binh 1 Mỹ leo thang dây từ trực thăng CH-47 Chinook xuống rừng.",
+    "why": "Thuộc Chiến dịch Cedar Falls ngày mở màn 08/01/1967, công binh đổ bộ bằng thang dây để dọn bãi đáp trực thăng.",
+    "sourceNote": "Hồ sơ Quân đội Mỹ (Operation Cedar Falls)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Members_of_the_3rd_Platoon,_C_Company,_1st_Engineer_Battalion_climb_down_a_ladder_from_a_CH-47.jpg"
+  },
+  "smile": {
+    "eventId": "VN-1967-01-23",
+    "date": "23/01/1967",
+    "short": "Chân dung đồng chí Hồ Chí Minh mỉm cười trong ảnh tư liệu ANEFO.",
+    "caption": "Chân dung đồng chí Hồ Chí Minh mỉm cười cầm văn bản trong bộ ảnh của hãng thông tấn Hà Lan ANEFO.",
+    "why": "Lưu giữ tại Kho Lưu trữ Quốc gia Hà Lan (bộ sưu tập ANEFO 1945–1989) phản ánh tư liệu báo chí quốc tế về Việt Nam thập niên 1960.",
+    "sourceNote": "Nationaal Archief / ANEFO 2.24.01.04-920-0083 (ngày hồ sơ 23/01/1967)",
+    "license": "CC BY-SA 3.0 nl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_Anefo.jpg"
+  },
+  "rescue": {
+    "eventId": "VN-1967-11-04",
+    "date": "04/11/1967",
+    "short": "Trực thăng tải thương UH-1 giải cứu thương binh khỏi rừng.",
+    "caption": "Trực thăng cứu thương UH-1 (dấu chữ thập đỏ) hạ cánh đón thương binh trong chiến dịch ở vùng rừng.",
+    "why": "Theo hồ sơ Bảo tàng Chiến tranh Úc (AWM C290046), trực thăng tải thương \"dustoff\" sơ tán gấp binh sĩ bị thương ra khỏi khu vực giao tranh.",
+    "sourceNote": "Australian War Memorial C290046",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loading_a_casualty_onto_a_U.S._UH-1_dustoff.jpg"
+  },
+  "give": {
+    "eventId": "VN-1968-01-06",
+    "date": "06/01/1968",
+    "short": "Phát quần áo tặng trẻ em trong chương trình dân vận tại làng.",
+    "caption": "Binh sĩ Đơn vị Dân vận Úc số 1 trao quần áo cho trẻ em và người dân tại một ngôi làng miền Nam.",
+    "why": "Thuộc hoạt động dân vận (Civil Affairs) của lực lượng Úc nhằm hỗ trợ vật dụng cho cư dân vùng nông thôn.",
+    "sourceNote": "Australian War Memorial C290149",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1st_Australian_Civil_Affairs_Unit_soldier_distributes_clothing_to_children.jpg"
+  },
+  "treat": {
+    "eventId": "VN-1968-02-16",
+    "date": "16/02/1968",
+    "short": "Bác sĩ Úc khám điều trị người dân Hòa Long (Chiến dịch Oakley).",
+    "caption": "Bác sĩ David Bradford (Lực lượng Đặc nhiệm Úc số 1) khám điều trị cho người dân Việt Nam tại Hòa Long.",
+    "why": "Song song đợt kiểm tra tại Hòa Long trong Chiến dịch Oakley, tổ y tế MED-CAP khám cho khoảng 70 bệnh nhân địa phương.",
+    "sourceNote": "NARA 111-CCV-68-CC47559 (Dennis J. Kurpius)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Australian_doctor_treats_Vietnamese_civilian_in_Hoa_Long.jpg"
+  },
+  "cut": {
+    "eventId": "VN-1968-08-14",
+    "date": "14/08/1968",
+    "short": "Cắt tóc dã chiến cách Quảng Trị 14 km về phía Nam.",
+    "caption": "Binh nhất Jose Barajas (kiêm thợ cắt tóc đại đội) cắt tóc cho đồng đội tại khu rừng phía Nam Quảng Trị.",
+    "why": "Thực hiện ngay trên trận địa trong Chiến dịch Jeb Stuart III của Sư đoàn Kỵ binh 1 Mỹ.",
+    "sourceNote": "NARA 111-CCV-364-CC50787 (Hector Robertin)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Company_A,_1st_Battalion,_12th_Cavalry_soldier_receives_a_haircut_in_the_Hai_Lang_forest.jpg"
+  },
+  "fold": {
+    "eventId": "VN-1970-02-09",
+    "date": "09/02/1970",
+    "short": "Hai binh sĩ gấp quốc kỳ Mỹ sau lễ hạ cờ tại căn cứ Apollo.",
+    "caption": "Tổ nghi lễ hoàn tất việc gấp quốc kỳ Mỹ tại căn cứ hỏa lực Apollo, cách Lai Khê khoảng 16 km về đông bắc.",
+    "why": "Nghi thức hạ và gấp cờ cuối ngày theo điều lệnh quân sự tại căn cứ của Sư đoàn Bộ binh 1 Mỹ.",
+    "sourceNote": "NARA 111-CCV-226-CC65074 (SP4 Vehring)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Men_of_the_flag_detail_finish_folding_the_U.S._flag_at_Firebase_Apollo.jpg"
+  },
+  "write": {
+    "eventId": "VN-1970-05-22",
+    "date": "22/05/1970",
+    "short": "Người lính tranh thủ giờ nghỉ viết thư về gia đình trong hầm.",
+    "caption": "Binh nhất Jack E. Currence (Tiểu đoàn 2, Trung đoàn 47 Mỹ) ngồi dưới hầm mái tôn viết thư về nhà.",
+    "why": "Tranh thủ thời gian nghỉ giữa các đợt hành quân để giữ liên lạc thư tín với gia đình.",
+    "sourceNote": "NARA 111-CCV-452-CC66566 (Wayne A. Wayas)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2nd_Battalion,_47th_Infantry_(Mech)_soldier_writes_a_letter.jpg"
+  },
+  "crawl": {
+    "eventId": "VN-1970-08-24",
+    "date": "24/08/1970",
+    "short": "Học viên Cảnh sát dã chiến bò qua rào thép gai lúc huấn luyện.",
+    "caption": "Các học viên Cảnh sát dã chiến bò qua chướng ngại vật thép gai trên thao trường xâm nhập.",
+    "why": "Bài tập thực hành vượt chướng ngại vật thấp trong khóa huấn luyện của Lực lượng Cảnh sát dã chiến Quốc gia.",
+    "sourceNote": "NARA 111-CCV-450-CC74411 (C. D. Turner)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Police_Field_Force_trainees_crawl_through_a_barbed_wire_obstacle.jpg"
+  },
+  "march": {
+    "eventId": "VN-1971-06-19",
+    "date": "19/06/1971",
+    "short": "Đoàn quân duyệt binh trên đại lộ Sài Gòn dịp Ngày Quân lực.",
+    "caption": "Đơn vị quân đội Úc và các lực lượng đồng minh duyệt binh tại trung tâm Sài Gòn nhân Ngày Quân lực 19/06.",
+    "why": "Lễ duyệt binh thường niên tổ chức tại trung tâm Sài Gòn trước Dinh Độc Lập với sự tham gia của nhiều nước đồng minh.",
+    "sourceNote": "Australian War Memorial C36769 (William James Cunneen)",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Australian_Army_unit_at_Armed_Forces_Day_event_in_Saigon.jpg"
+  },
+  "hug": {
+    "eventId": "VN-1972-02-25",
+    "date": "25–26/02/1972",
+    "short": "Trần Văn Chơn ôm Đô đốc Mỹ Elmo Zumwalt trong chuyến thăm Sài Gòn.",
+    "caption": "Tư lệnh Hải quân Việt Nam Cộng hòa Trần Văn Chơn ôm Đô đốc Mỹ Elmo R. Zumwalt Jr. khi đón tiếp.",
+    "why": "Ảnh lưu niệm trao tặng nhân chuyến thăm chính thức Việt Nam Cộng hòa từ 25–26/02/1972 của Tư lệnh Hải quân Mỹ.",
+    "sourceNote": "Texas Tech Vietnam Archive VA020445",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tran_Van_Chon_Va020445.jpg"
+  },
+  "dig": {
+    "eventId": "VN-1972-04-10",
+    "date": "10/04/1972",
+    "short": "Lính QLVNCH đào công sự phòng ngự gần bờ sông Đông Hà.",
+    "caption": "Một binh sĩ Quân lực Việt Nam Cộng hòa cầm xẻng đào hố cá nhân đất đỏ gần sông Đông Hà (Quảng Trị).",
+    "why": "Đào công sự phòng thủ cá nhân tại khu vực tuyến sông Đông Hà tháng 04/1972 trong chiến sự Quảng Trị.",
+    "sourceNote": "NARA 111-CCV-319-CC81758 (Michael F. Laley)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ARVN_soldier_digs_out_a_foxhole_near_the_Dong_Ha_River.jpg"
+  },
+  "sing": {
+    "eventId": "VN-1973-05-24",
+    "date": "24/05/1973",
+    "short": "Hát chung trên sân khấu tiệc đón cựu tù binh Mỹ tại Nhà Trắng.",
+    "caption": "Tổng thống Mỹ Richard Nixon và nhạc sĩ Irving Berlin hát cùng các nghệ sĩ tại bữa tiệc Nhà Trắng.",
+    "why": "Tiệc chiêu đãi lớn nhất lịch sử Nhà Trắng (~1.300 khách) dành cho các cựu tù binh Mỹ trở về sau Hiệp định Paris (Chiến dịch Homecoming).",
+    "sourceNote": "White House Photo Office / NARA",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_Sings_%22God_Bless_America%22_with_Composer_Irving_Berlin_during_the_Vietnam_POW_Dinner_at_the_White_House_-_DPLA_-_5848837ece6db5c86bfe9024351eb0e5.jpg"
+  },
+  "hold": {
+    "eventId": "VN-1975-04-05",
+    "date": "05/04/1975",
+    "short": "Tổng thống Mỹ Gerald Ford bế em bé Việt Nam tại sân bay San Francisco.",
+    "caption": "Tổng thống Mỹ Gerald R. Ford bế một em bé sơ tán Việt Nam trên xe buýt tại sân bay San Francisco.",
+    "why": "Trong Chiến dịch Babylift (04/1975), chuyến bay thuê bao Clipper 1742 hạ cánh xuống San Francisco sau vụ rơi máy bay C-5A ngày 04/04.",
+    "sourceNote": "U.S. National Archives (NARA)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Gerald_R._Ford_Holding_a_Refugee_Baby_on_an_Evacuation_Bus_at_San_Francisco_International_Airport_Following_the_Arrival_of_an_Operation_Babylift_Plane_from_South_Vietnam_-_NARA_-_23869153.jpg"
+  },
+  "push": {
+    "eventId": "VN-1975-04-29B",
+    "date": "29/04/1975",
+    "short": "Thủy thủ tàu USS Kirk đẩy trực thăng Huey xuống biển để lấy bãi đáp.",
+    "caption": "Hạm trưởng Paul Jacobs cùng thủy thủ tàu USS Kirk (DE-1087) đẩy trực thăng UH-1 xuống Biển Đông.",
+    "why": "Trong Chiến dịch Frequent Wind, nhiều trực thăng hạ cánh liên tiếp lên boong nhỏ của USS Kirk nên phải đẩy máy bay cũ xuống biển nhường chỗ.",
+    "sourceNote": "U.S. Navy / Maine Maritime Museum",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacobs-Saigon.jpg"
   }
 }
