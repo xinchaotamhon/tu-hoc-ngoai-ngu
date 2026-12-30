@@ -113,6 +113,17 @@ def main() -> int:
     ap.add_argument("--caption", required=True, help="Factual description of what event is shown")
     ap.add_argument("--why", required=True, help="Verified factual reason why the event occurred (no speculation)")
     ap.add_argument("--source-note", default="", help="Optional archival clarification (e.g. DPLA/NARA ID)")
+    ap.add_argument(
+        "--scope",
+        required=True,
+        choices=("vn_primary", "vn_event_foreign"),
+        help="Subject rule: vn_primary (Vietnamese subject) or vn_event_foreign (foreign military tied to a major VN event)",
+    )
+    ap.add_argument(
+        "--vn-event-reason",
+        default="",
+        help="Required when --scope vn_event_foreign: name the major Vietnamese historical event justifying foreign subject",
+    )
     ap.add_argument("--source-url", required=True)
     ap.add_argument("--license", required=True)
     ap.add_argument("--crop", default=None, help="Optional normalized x0,y0,x1,y1")
@@ -133,6 +144,12 @@ def main() -> int:
         return 2
     if len(args.short.strip()) > 95:
         print(f"SHORT_TOO_LONG: '{args.short.strip()}' ({len(args.short.strip())} > 95 chars)", file=sys.stderr)
+        return 2
+    if args.scope == "vn_event_foreign" and len(args.vn_event_reason.strip()) < 12:
+        print(
+            "NON_VN_UNJUSTIFIED: --scope vn_event_foreign requires --vn-event-reason naming a major Vietnamese event",
+            file=sys.stderr,
+        )
         return 2
     display_date = args.date_display.strip()
     if display_date:
@@ -193,6 +210,8 @@ def main() -> int:
         "caption_vi": args.caption,
         "why_vi": args.why,
         "source_note": args.source_note.strip(),
+        "subject_scope": args.scope,
+        "vn_event_reason": args.vn_event_reason.strip(),
         "source_url": args.source_url,
         "license": args.license,
         "style": "EN-ART-M4-sepia-35mm",

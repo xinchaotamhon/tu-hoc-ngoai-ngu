@@ -1138,13 +1138,13 @@ try {
   const histPage = await histCtx.newPage();
   const histErrors = [];
   histPage.on("pageerror", (e) => histErrors.push(e.message));
-  await histPage.goto(`${url}/#/atlas?q=salute`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await histPage.goto(`${url}/#/atlas?q=declare`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await histPage.waitForSelector(".tile, .onboard-tour", { timeout: 60_000 });
   if (await histPage.locator(".onboard-tour").count()) await histPage.locator(".onboard-tour .tour-skip").click();
   await histPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
   await histPage.locator(".tile-typing-btn").first().click();
   await histPage.waitForSelector("input.tile-typing-input", { timeout: 20_000 });
-  await histPage.locator("input.tile-typing-input").first().fill("salute");
+  await histPage.locator("input.tile-typing-input").first().fill("declare");
   await histPage.waitForSelector(".history-caption-reveal", { timeout: 10_000 });
   const histMetrics = await histPage.evaluate(() => {
     const det = document.querySelector(".history-caption-reveal");
