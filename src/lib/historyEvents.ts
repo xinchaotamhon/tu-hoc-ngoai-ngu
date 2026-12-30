@@ -2,6 +2,7 @@ export interface HistoryEventNote {
   eventId: string;
   date: string;
   caption: string;
+  why?: string;
   license: string;
   sourceUrl: string;
 }

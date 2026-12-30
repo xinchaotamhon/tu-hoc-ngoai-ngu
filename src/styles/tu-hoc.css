@@ -3449,13 +3449,24 @@ body::before {
 }
 
 .history-caption-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   margin: 6px 0 8px;
   padding: 6px 9px;
   border-left: 2px solid var(--cinnabar, #9b2219);
   background: var(--paper-2, rgba(155, 34, 25, 0.05));
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--ink);
+}
+
+.history-caption-line {
+  margin: 0;
+}
+
+.history-caption-why {
+  color: var(--ink-2);
 }
 
 .quick-review-body {

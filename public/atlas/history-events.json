@@ -2,63 +2,136 @@
   "newspaper": {
     "eventId": "VN-1866-01-15",
     "date": "15/01/1866",
-    "caption": "Gia Định Báo — tờ báo chữ Quốc ngữ đầu tiên ra mắt tại Sài Gòn ngày 15/01/1866.",
+    "caption": "Trang nhất tờ Gia Định Báo (số tháng 01/1866), do Huỳnh Tịnh Của (bút danh Paulus Của) làm chủ bút.",
+    "why": "Sau khi chiếm các tỉnh Nam Kỳ, chính quyền Pháp lập Gia Định Báo (số đầu 15/04/1865) làm công báo chữ Quốc ngữ để đăng văn bản hành chính và truyền tin bằng chữ Latinh dễ in ấn.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gia_Dinh_Bao.jpg"
+  },
+  "shoot": {
+    "eventId": "VN-1945-08-16",
+    "date": "16/08/1945",
+    "caption": "Thành viên Nhóm Con Nai (OSS Deer Team, Mỹ) hướng dẫn chiến sĩ Việt Minh tập ngắm súng carbine M-1 ngày 16/08/1945.",
+    "why": "Trong Thế chiến II, Mỹ cử Nhóm Con Nai phối hợp với Việt Minh chống phát xít Nhật tại căn cứ Tân Trào, huấn luyện sử dụng vũ khí nhẹ ngay trước khi Nhật đầu hàng.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1945_Aug_16_Deer_Team_train_Vietminh.png"
   },
   "crowd": {
     "eventId": "VN-1945-08-17",
     "date": "17/08/1945",
-    "caption": "Biển người dự cuộc mít tinh trước Nhà hát Lớn Hà Nội ngày 17/08/1945.",
+    "caption": "Đông đảo quần chúng dự cuộc mít tinh trước Nhà hát Lớn Hà Nội ngày 17/08/1945.",
+    "why": "Tổng hội viên chức của chính phủ Trần Trọng Kim tổ chức mít tinh sau khi Nhật bại trận; Việt Minh và Đảng Dân chủ (gồm đồng chí Nguyễn Khoa Diệu Hồng) đã giành diễn đàn, biến thành tuần hành ủng hộ Tổng khởi nghĩa.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rencontre_au_Grand_Op%C3%A9ra_de_Hano%C3%AF_le_17_ao%C3%BBt_1945.jpg"
   },
   "declare": {
     "eventId": "VN-1945-09-02",
     "date": "02/09/1945",
-    "caption": "Đồng chí Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình ngày 02/09/1945.",
+    "caption": "Đồng chí Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình, Hà Nội ngày 02/09/1945.",
+    "why": "Sau thắng lợi của Cách mạng Tháng Tám giành chính quyền trên cả nước, Chính phủ lâm thời ra mắt quốc dân và tuyên bố thành lập nước Việt Nam Dân chủ Cộng hòa.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9sident_Ho-chi-Minh_lit_la_Proclamation-d%27ind%C3%A9pendance_sur_la_place_Ba-dinh_le_2nd_Sep_1945.jpg"
+  },
+  "speak": {
+    "eventId": "VN-1946-07-15",
+    "date": "15/07/1946",
+    "caption": "Đồng chí Hồ Chí Minh phát biểu trước hơn 2.000 kiều bào tại Nhà Tương tế (Palais des Mutualités), Paris ngày 15/07/1946.",
+    "why": "Chuyến thăm diễn ra song song Hội nghị Fontainebleau đàm phán về quan hệ Việt–Pháp và độc lập, thống nhất của Việt Nam; cuộc gặp nhằm động viên kiều bào đoàn kết hướng về Tổ quốc.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A7_t%E1%BB%8Bch_H%E1%BB%93_Ch%C3%AD_Minh_n%C3%B3i_chuy%E1%BB%87n_v%E1%BB%9Bi_ki%E1%BB%81u_b%C3%A0o_ta_t%E1%BA%A1i_cu%E1%BB%99c_m%C3%ADt_tinh_t%E1%BB%95_ch%E1%BB%A9c_t%E1%BA%A1i_Palais_des_Mutualites_ng%C3%A0y_15_th%C3%A1ng_7_n%C4%83m_1946.jpg"
   },
   "airplane": {
     "eventId": "VN-1954-01-10",
     "date": "10/01/1954",
-    "caption": "Máy bay F8F1 tại sân bay Mường Thanh (Điện Biên Phủ) ngày 10/01/1954.",
+    "caption": "Máy bay chiến đấu Grumman F8F-1B Bearcat của Không quân Pháp (phi đội GC 1/22 Saintonge) tại sân bay Mường Thanh, Điện Biên Phủ ngày 10/01/1954.",
+    "why": "Quân Pháp xây tập đoàn cứ điểm và sân bay Mường Thanh để tiếp tế đường không và xuất kích đánh phá các tuyến đường tiếp vận (như Đường 4/41) trong Chiến dịch Điện Biên Phủ.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A1c_m%C3%A1y_bay_chi%E1%BA%BFn_%C4%91%E1%BA%A5u_Bearcats_F8F1_t%E1%BB%AB_s%C3%A2n_bay_M%C6%B0%E1%BB%9Dng_Thanh_%C4%91i_%C4%91%C3%A1nh_ph%C3%A1_%C4%91%C6%B0%E1%BB%9Dng_41.jpg"
   },
   "pull": {
-    "eventId": "VN-1954-01-15",
+    "eventId": "VN-1954-01-16",
     "date": "16–25/01/1954",
-    "caption": "Bộ đội kéo pháo vào trận địa chuẩn bị Chiến dịch Điện Biên Phủ (16–25/01/1954; từ 26/01/1954 bắt đầu kéo pháo ra).",
+    "caption": "Bộ đội ta dùng sức người kéo pháo vào trận địa chuẩn bị Chiến dịch Điện Biên Phủ (16–25/01/1954).",
+    "why": "Theo phương châm ban đầu \"đánh nhanh, thắng nhanh\", ta phải kéo pháo bí mật qua đèo dốc vào chiếm lĩnh trận địa; đến 26/01/1954, đồng chí Võ Nguyên Giáp đổi sang \"đánh chắc, tiến chắc\" nên ra lệnh kéo pháo ra.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artillery_in_Dien_Bien_Phu.jpg"
   },
   "conference": {
     "eventId": "VN-1954-07-21",
     "date": "21/07/1954",
-    "caption": "Phiên bế mạc Hội nghị Genève về Đông Dương ngày 21/07/1954.",
+    "caption": "Phiên họp toàn thể cuối cùng về Đông Dương của Hội nghị Genève tại Cung Quốc Liên ngày 21/07/1954.",
+    "why": "Sau thất bại của Pháp tại Điện Biên Phủ (07/05/1954), các bên họp tại Genève nhằm đàm phán chấm dứt chiến tranh Đông Dương và ký hiệp định đình chiến.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1stIndochinaWar003.jpg"
   },
   "bouquet": {
-    "eventId": "VN-1957-08-01",
-    "date": "01/08/1957",
-    "caption": "Đồng chí Hồ Chí Minh nhận bó hoa hòa bình tại Lidice ngày 01/08/1957.",
+    "eventId": "VN-1957-07-18",
+    "date": "18/07/1957",
+    "caption": "Chủ tịch hội đồng xã Lidice (Tiệp Khắc) đồng chí L. Prošková trao bó hoa hồng từ Vườn Hữu nghị và Hòa bình cho đồng chí Hồ Chí Minh ngày 18/07/1957.",
+    "why": "Trong chuyến thăm hữu nghị Tiệp Khắc (17–20/07/1957), đồng chí Hồ Chí Minh viếng làng Lidice — nơi từng bị phát xít Đức hủy diệt trong Thế chiến II — vì thông điệp hòa bình. Ảnh đăng báo Hlas revoluce số 01/08/1957.",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Ho_Chi_Minh_in_1957"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:P%C5%99edsedkyn%C4%9B_MNV_v_Lidic%C3%ADch_L._Pro%C5%A1kov%C3%A1_odevzd%C3%A1v%C3%A1_presidentu_Ho_%C4%8Ci_Minovi_kytici_r%C5%AF%C5%BE%C3%AD_ze_Sadu_p%C5%99%C3%A1telstv%C3%AD_a_m%C3%ADru_(Hlas_revoluce,_1.8._1957).png"
+  },
+  "greet": {
+    "eventId": "VN-1957-07-25",
+    "date": "25/07/1957",
+    "caption": "Đồng chí Hồ Chí Minh bắt tay chào đồng chí Wilhelm Pieck (Chủ tịch Cộng hòa Dân chủ Đức) tại Berlin ngày 25/07/1957.",
+    "why": "Theo lời mời của đồng chí Wilhelm Pieck, đồng chí Hồ Chí Minh dẫn đầu đoàn đại biểu Việt Nam thăm hữu nghị chính thức Cộng hòa Dân chủ Đức (25/07–01/08/1957) nhằm củng cố quan hệ ngoại giao giữa hai nước.",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-48539-0002,_Berlin,_Besuch_Ho_Chi_Minh_bei_Wilhelm_Pieck.jpg"
+  },
+  "stand": {
+    "eventId": "VN-1968-09-25",
+    "date": "25/09/1968",
+    "caption": "Hàng nữ y tá Bệnh viện dã chiến Sư đoàn Mãnh Hổ (Hàn Quốc) đứng nghiêm trong buổi lễ ngày 25/09/1968.",
+    "why": "Theo hồ sơ lưu trữ NARA (111-CCV-534-CC51541), buổi lễ được tổ chức để kỷ niệm 3 năm lực lượng quân đội Hàn Quốc có mặt tham chiến tại Việt Nam.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiger_Division_nurses,_September_1968.jpg"
   },
   "treaty": {
     "eventId": "VN-1973-01-27",
     "date": "27/01/1973",
-    "caption": "Lễ ký kết Hiệp định Paris chấm dứt chiến tranh, lập lại hòa bình ngày 27/01/1973.",
+    "caption": "Ngoại trưởng Mỹ William Rogers ký Hiệp định Paris tại Khách sạn Majestic (Paris) ngày 27/01/1973.",
+    "why": "Sau quá trình đàm phán chấm dứt chiến tranh, lập lại hòa bình tại Việt Nam, các bên ký Hiệp định Paris quy định ngừng bắn, rút quân Mỹ và trao trả tù binh.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam_peace_agreement_signing,_27580141,_new.jpg"
+  },
+  "carry": {
+    "eventId": "VN-1973-02-12A",
+    "date": "12/02/1973",
+    "caption": "Chiến sĩ Quân giải phóng khiêng cáng Đại úy tù binh Mỹ bị thương David Earle Baker từ lán y tế ra điểm trao trả ngày 12/02/1973.",
+    "why": "Thực hiện điều khoản trao trả tù binh của Hiệp định Paris (27/01/1973), ngày 12/02/1973 các bên trao đổi tù binh Mỹ và Việt Nam Cộng hòa lấy tù binh Việt Nam Dân chủ Cộng hòa và Mặt trận Dân tộc Giải phóng.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:VC_carrying_POW_in_litter_DD-ST-99-04295.JPG"
+  },
+  "cheer": {
+    "eventId": "VN-1973-02-12B",
+    "date": "12/02/1973",
+    "caption": "Các tù binh Mỹ vừa được thả giơ tay reo mừng trên máy bay C-141A Starlifter sau khi rời miền Bắc Việt Nam ngày 12/02/1973.",
+    "why": "Ngày mở đầu Chiến dịch Homecoming theo Hiệp định Paris: chuyến bay C-141A đầu tiên (số hiệu 66-0177) chở nhóm tù binh đầu tiên rời sân bay Gia Lâm sang Căn cứ Clark (Philippines).",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_POWs_cheer_in_C-141_1973.jpg"
+  },
+  "salute": {
+    "eventId": "VN-1973-02-14",
+    "date": "14/02/1973",
+    "caption": "Trung tá Hải quân Mỹ Raymond Arthur Vohden (chống nạng) chào điều lệnh hai tướng Không quân Mỹ khi xuống máy bay tại Căn cứ Travis (California) ngày 14/02/1973.",
+    "why": "Được trả tự do ngày 12/02/1973 trong Chiến dịch Homecoming và qua xử lý tại Căn cứ Clark (Philippines), nhóm tù binh đầu tiên về tới đất Mỹ tại Travis ngày 14/02/1973 (bản gốc DPLA ghi ngày giữ chỗ 01/02/1973).",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_POW_and_U.S._Navy_CMDR_Raymond_Arthur_Vohden_(Captured_3_Apr_65),_on_crutches,_salutes_MGEN_John_Gonge,_22nd_Air_Force_Commander_and_MGEN_Daniel_%22Chappie%22_James,_upon_his_arr_-_DPLA_-_de4633b40a9da5599a9e268bc0b2f1fa.jpeg"
+  },
+  "cross": {
+    "eventId": "VN-1973-02-24",
+    "date": "24/02/1973",
+    "caption": "Tù binh Quân đội Nhân dân Việt Nam lên thuyền rời bờ Nam vượt sông Thạch Hãn về bờ Bắc ngày 24/02/1973.",
+    "why": "Theo điều khoản trao trả tù binh của Hiệp định Paris (27/01/1973), các chiến sĩ Quân đội Nhân dân Việt Nam được trao trả qua sông Thạch Hãn để trở về vùng tự do ở bờ Bắc.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PAVN_prisoner_release,_Thach_Han_River,_24_February_1973.jpg"
   },
   "helicopter": {
     "eventId": "VN-1975-04-29",
     "date": "29/04/1975",
-    "caption": "Máy bay trực thăng CH-53 hạ cánh tại Sài Gòn ngày 29/04/1975.",
+    "caption": "Hai trực thăng Sikorsky CH-53 hạ cánh tại khu Văn phòng Tùy viên Quốc phòng (DAO), Sài Gòn ngày 29/04/1975.",
+    "why": "Khi quân giải phóng tiến sát Sài Gòn cuối tháng 04/1975, Mỹ phát động Chiến dịch Frequent Wind dùng trực thăng đổ bộ lực lượng bảo vệ mặt đất và sơ tán nhân sự.",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:CH-53_landing_at_Defense_Attach%C3%A9_Office_compound,_Operation_Frequent_Wind.jpg"
   }

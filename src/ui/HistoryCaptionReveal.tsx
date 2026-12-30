@@ -17,8 +17,15 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
 
   if (!note) return null;
   return (
-    <p className="history-caption-reveal">
-      <strong>{note.date}</strong> · {note.caption}
-    </p>
+    <div className="history-caption-reveal">
+      <p className="history-caption-line">
+        <strong>{note.date} · Sự kiện:</strong> {note.caption}
+      </p>
+      {note.why && (
+        <p className="history-caption-line history-caption-why">
+          <strong>Vì sao diễn ra:</strong> {note.why}
+        </p>
+      )}
+    </div>
   );
 }

@@ -109,7 +109,8 @@ def main() -> int:
     ap.add_argument("--date", required=True, help="Exact ISO date YYYY-MM-DD (or day-range label via --date-display)")
     ap.add_argument("--date-display", default="", help="Strict DD/MM/YYYY or DD-DD/MM/YYYY label shown on card")
     ap.add_argument("--location", required=True)
-    ap.add_argument("--caption", required=True)
+    ap.add_argument("--caption", required=True, help="Factual description of what event is shown")
+    ap.add_argument("--why", required=True, help="Verified factual reason why the event occurred (no speculation)")
     ap.add_argument("--source-url", required=True)
     ap.add_argument("--license", required=True)
     ap.add_argument("--crop", default=None, help="Optional normalized x0,y0,x1,y1")
@@ -124,7 +125,10 @@ def main() -> int:
         print(f"ERROR: missing input file {src}", file=sys.stderr)
         return 1
 
-    # Structural exact-day guard: block bare years / bare months before writing anything
+    # Structural exact-day + factual reason guards: block incomplete entries before writing anything
+    if not args.caption.strip() or not args.why.strip():
+        print("MISSING_FACT: both --caption (event) and --why (verified cause) are required", file=sys.stderr)
+        return 2
     display_date = args.date_display.strip()
     if display_date:
         if not validate_exact_day_label(display_date):
@@ -181,6 +185,7 @@ def main() -> int:
         "word_id": args.word_id,
         "location": args.location,
         "caption_vi": args.caption,
+        "why_vi": args.why,
         "source_url": args.source_url,
         "license": args.license,
         "style": "EN-ART-M4-sepia-35mm",
