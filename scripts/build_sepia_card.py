@@ -19,7 +19,7 @@ import re
 import sys
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 SHADOW_RGB = np.array([34, 25, 19], dtype=np.float32)
 MID_RGB = np.array([138, 114, 88], dtype=np.float32)
@@ -35,12 +35,34 @@ EXACT_DAY_OR_RANGE_RX = re.compile(
 )
 
 
+# Rejects Vietnamese/English honorifics for named historical figures ("đồng chí" rule).
+# Allows common non-honorific Vietnamese compounds ("bác sĩ", "bác cổ", "bác học", "bác bỏ", "bà con", "ông cha").
+HONORIFIC_BAD_RX = re.compile(
+    r"(?i)(?:^|[\s(\"'“‘])"
+    r"(?:bác(?!\s+(?:sĩ|cổ|học|bỏ)\b)"
+    r"|ông(?!\s+cha\b)"
+    r"|bà(?!\s+con\b)"
+    r"|mr\.|mrs\.|ms\.)"
+    r"(?:[\s).,;:\"'”’]|$)"
+)
+
+# Rejects exact DD/MM/YYYY duplicated inside --short (the card badge already displays the date).
+SHORT_REPEATS_DATE_RX = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
+HTTPS_URL_RX = re.compile(r"^https://\S+$")
+MIN_CROP_SIDE = 400
+
+
 def validate_exact_day_label(label: str) -> bool:
     """Return True iff label specifies an exact calendar day or exact day-to-day range."""
     return bool(EXACT_DAY_OR_RANGE_RX.match(label.strip()))
 
 
-def crop_square(im: Image.Image, crop: tuple[float, float, float, float] | None, size: int) -> Image.Image:
+def crop_square(
+    im: Image.Image,
+    crop: tuple[float, float, float, float] | None,
+    size: int,
+    oy_frac: float = 0.25,
+) -> Image.Image:
     im = im.convert("RGB")
     if crop is not None:
         w, h = im.size
@@ -49,8 +71,27 @@ def crop_square(im: Image.Image, crop: tuple[float, float, float, float] | None,
     sw, sh = im.size
     side = min(sw, sh)
     ox = (sw - side) // 2
-    oy = max(0, (sh - side) // 4)  # slight upward bias for dignified headroom
+    clamped = min(max(oy_frac, 0.0), 1.0)
+    oy = int((sh - side) * clamped)
     return im.crop((ox, oy, ox + side, oy + side)).resize((size, size), Image.Resampling.LANCZOS)
+
+
+def stamp_qs_badge(im: Image.Image, date_label: str) -> Image.Image:
+    """Stamp canonical QS-R2-M1 bottom-left dark espresso exact-date badge on 512x512 card."""
+    font_path = pathlib.Path(r"C:\Windows\Fonts\segoeuib.ttf")
+    if not font_path.is_file():
+        font_path = pathlib.Path(r"C:\Windows\Fonts\arialbd.ttf")
+    font = ImageFont.truetype(str(font_path), 25)
+    out = im.convert("RGBA")
+    overlay = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    dr = ImageDraw.Draw(overlay)
+    bbox = dr.textbbox((0, 0), date_label, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    pad_x, pad_y = 14, 8
+    x0, y1 = 14, out.height - 14
+    dr.rectangle([x0, y1 - th - pad_y * 2, x0 + tw + pad_x * 2, y1], fill=(24, 19, 15, 226))
+    dr.text((x0 + pad_x - bbox[0], y1 - th - pad_y - bbox[1]), date_label, fill=(250, 243, 225, 255), font=font)
+    return Image.alpha_composite(out, overlay).convert("RGB")
 
 
 def apply_sepia_35mm(sq: Image.Image, seed: int = 11, grain_strength: float = 4.2) -> Image.Image:
@@ -127,10 +168,17 @@ def main() -> int:
     ap.add_argument("--source-url", required=True)
     ap.add_argument("--license", required=True)
     ap.add_argument("--crop", default=None, help="Optional normalized x0,y0,x1,y1")
+    ap.add_argument("--oy-frac", type=float, default=0.25, help="Vertical square-crop anchor 0.0 (top) .. 1.0 (bottom)")
+    ap.add_argument("--stamp-badge", action="store_true", help="Bake QS-R2-M1 bottom-left exact-date badge onto output WebPs")
     ap.add_argument("--out-dir", required=True, type=pathlib.Path)
     ap.add_argument("--ledger", required=True, type=pathlib.Path)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--hamming-max", type=int, default=4, help="Reject near-duplicate dhash within Hamming distance")
+    ap.add_argument(
+        "--raw-checked",
+        action="store_true",
+        help="Confirm untouched full-resolution source image was opened and verified (single-subject dominance, no badge collision)",
+    )
     args = ap.parse_args()
 
     src = args.input.resolve()
@@ -138,13 +186,37 @@ def main() -> int:
         print(f"ERROR: missing input file {src}", file=sys.stderr)
         return 1
 
-    # Structural exact-day + compact + factual reason guards: block bloated/incomplete entries
-    if not args.short.strip() or not args.caption.strip() or not args.why.strip():
+    if not args.raw_checked:
+        print(
+            "RAW_NOT_CHECKED: open full-res source image first (rule #3 in dan_chu/quy-tac-chon-anh-lich-su.md), then pass --raw-checked",
+            file=sys.stderr,
+        )
+        return 2
+
+    # Structural exact-day + compact + factual reason + honorific guards
+    short_s = args.short.strip()
+    caption_s = args.caption.strip()
+    why_s = args.why.strip()
+    if not short_s or not caption_s or not why_s:
         print("MISSING_FACT: --short, --caption, and --why are all required", file=sys.stderr)
         return 2
-    if len(args.short.strip()) > 95:
-        print(f"SHORT_TOO_LONG: '{args.short.strip()}' ({len(args.short.strip())} > 95 chars)", file=sys.stderr)
+    if len(short_s) > 95:
+        print(f"SHORT_TOO_LONG: '{short_s}' ({len(short_s)} > 95 chars)", file=sys.stderr)
         return 2
+    if SHORT_REPEATS_DATE_RX.search(short_s):
+        print(f"SHORT_REPEATS_DATE: remove DD/MM/YYYY from --short '{short_s}' (already on card badge)", file=sys.stderr)
+        return 2
+    if not HTTPS_URL_RX.match(args.source_url.strip()):
+        print(f"INVALID_SOURCE_URL: '{args.source_url}' must start with https://", file=sys.stderr)
+        return 2
+    for field_name, field_val in (("short", short_s), ("caption", caption_s), ("why", why_s)):
+        m = HONORIFIC_BAD_RX.search(field_val)
+        if m:
+            print(
+                f"HONORIFIC_BAD: {field_name} contains '{m.group(0).strip()}' — use 'đồng chí' for named historical figures",
+                file=sys.stderr,
+            )
+            return 2
     if args.scope == "vn_event_foreign" and len(args.vn_event_reason.strip()) < 12:
         print(
             "NON_VN_UNJUSTIFIED: --scope vn_event_foreign requires --vn-event-reason naming a major Vietnamese event",
@@ -163,7 +235,14 @@ def main() -> int:
     src_sha = sha256_file(src)
     crop = parse_crop(args.crop)
     with Image.open(src) as im:
-        sq512 = crop_square(im, crop, size=512)
+        cw, ch = im.size
+        if crop is not None:
+            cw = int(cw * (crop[2] - crop[0]))
+            ch = int(ch * (crop[3] - crop[1]))
+        if min(cw, ch) < MIN_CROP_SIDE:
+            print(f"RESOLUTION_TOO_LOW: cropped min side {min(cw, ch)}px < {MIN_CROP_SIDE}px", file=sys.stderr)
+            return 2
+        sq512 = crop_square(im, crop, size=512, oy_frac=args.oy_frac)
     phash = dhash64(sq512)
 
     ledger: list[dict] = []
@@ -171,7 +250,10 @@ def main() -> int:
         ledger = json.loads(args.ledger.read_text(encoding="utf-8"))
 
     # Strict zero-duplicate guards: word_id, event_id, source sha256, near-duplicate dhash
+    same_day_hits: list[str] = []
     for row in ledger:
+        if row.get("date_iso") == args.date:
+            same_day_hits.append(f"{row.get('word_id')} ({row.get('event_id')})")
         if row.get("word_id") == args.word_id:
             print(f"DUPLICATE_WORD: '{args.word_id}' already mapped to {row.get('event_id')}", file=sys.stderr)
             return 2
@@ -194,6 +276,9 @@ def main() -> int:
     thumb_dir.mkdir(parents=True, exist_ok=True)
 
     full_img = apply_sepia_35mm(sq512, seed=args.seed)
+    if args.stamp_badge:
+        badge_text = display_date or f"{args.date[8:10]}/{args.date[5:7]}/{args.date[0:4]}"
+        full_img = stamp_qs_badge(full_img, badge_text)
     thumb_img = full_img.resize((256, 256), Image.Resampling.LANCZOS)
 
     full_path = img_dir / f"{args.word_id}.webp"
@@ -229,6 +314,11 @@ def main() -> int:
         f"OK word={args.word_id} event={args.event_id} "
         f"img={entry['img_bytes']}B thumb={entry['thumb_bytes']}B dhash={phash}"
     )
+    if same_day_hits:
+        print(
+            f"SAME_DAY_WARN: date {args.date} already used by {', '.join(same_day_hits)} — verify raw images are NOT the same scene re-cropped",
+            file=sys.stderr,
+        )
     return 0
 
 

@@ -179,16 +179,6 @@
     "license": "CC BY-SA 3.0 nl",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_Anefo.jpg"
   },
-  "push": {
-    "eventId": "VN-1975-04-29B",
-    "date": "29/04/1975",
-    "short": "Thủy thủ tàu USS Kirk đẩy trực thăng Huey xuống biển để lấy bãi đáp.",
-    "caption": "Hạm trưởng Paul Jacobs cùng thủy thủ tàu USS Kirk (DE-1087) đẩy trực thăng UH-1 xuống Biển Đông.",
-    "why": "Trong Chiến dịch Frequent Wind, nhiều trực thăng hạ cánh liên tiếp lên boong nhỏ của USS Kirk nên phải đẩy máy bay cũ xuống biển nhường chỗ.",
-    "sourceNote": "U.S. Navy / Maine Maritime Museum",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacobs-Saigon.jpg"
-  },
   "rally": {
     "eventId": "VN-1945-08-20",
     "date": "20/08/1945",
@@ -368,5 +358,465 @@
     "sourceNote": "Bundesarchiv Bild 183-1985-0716-003 (Thieme)",
     "license": "CC BY-SA 3.0 de",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1985-0716-003,_Plauen,_Auszubildende_aus_Vietnam.jpg"
+  },
+  "government": {
+    "eventId": "VN-1946-03-02B",
+    "date": "02/03/1946",
+    "short": "Chính phủ Liên hiệp Lâm thời ra mắt Quốc hội khóa I.",
+    "caption": "Các thành viên Chính phủ Liên hiệp Lâm thời VNDCCH (gồm đồng chí Hồ Chí Minh, Huỳnh Thúc Kháng, Đặng Thai Mai…) ra mắt Quốc hội tại Hà Nội.",
+    "why": "Tại kỳ họp đầu tiên Quốc hội khóa I (02/03/1946), Chính phủ Liên hiệp mở rộng được thành lập để đoàn kết các lực lượng yêu nước bảo vệ độc lập.",
+    "sourceNote": "Ảnh tư liệu kỳ họp Quốc hội khóa I",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A2m-th%E1%BB%9Di_Li%C3%AAn-hi%E1%BB%87p_Ch%C3%ADnh-ph%E1%BB%A7_Vi%E1%BB%87t-nam_D%C3%A2n-ch%E1%BB%A7_C%E1%BB%99ng-h%C3%B2a_ra_m%E1%BA%AFt_Qu%E1%BB%91c-h%E1%BB%99i_ng%C3%A0y_02_th%C3%A1ng_03_n%C4%83m_1946.jpg"
+  },
+  "study": {
+    "eventId": "VN-1953-11-13A",
+    "date": "13/11/1953",
+    "short": "Sinh viên Việt Nam học ngoại ngữ tại Đại học Leipzig.",
+    "caption": "Hai lưu học sinh Việt Nam (Mộng Minh và Ngọc Mai) tra từ điển và ghi chép tiếng Đức tại Viện Sinh viên nước ngoài ở Leipzig.",
+    "why": "Từ cuối tháng 10/1953, nhóm 4 sinh viên Việt Nam đầu tiên sang học tiếng Đức tại Leipzig để chuẩn bị theo học ngành điện và hóa chất.",
+    "sourceNote": "Bundesarchiv Bild 183-22264-0001 (Illner)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-22264-0001,_Leipzig,_vietnamesische_Gaststudenten.jpg"
+  },
+  "student": {
+    "eventId": "VN-1953-11-13B",
+    "date": "13/11/1953",
+    "short": "Nhóm lưu học sinh Việt Nam đầu tiên sinh hoạt tại Leipzig.",
+    "caption": "Các lưu học sinh Việt Nam trò chuyện cùng bạn bè quốc tế quanh bàn học tại Leipzig (CHDC Đức).",
+    "why": "Chương trình gửi sinh viên Việt Nam Dân chủ Cộng hòa sang đào tạo khoa học kỹ thuật ở nước ngoài ngay trong thời kỳ kháng chiến.",
+    "sourceNote": "Bundesarchiv Bild 183-22264-0003 (Illner)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-22264-0003,_Leipzig,_vietnamesische_Gaststudenten.jpg"
+  },
+  "guest": {
+    "eventId": "VN-1958-02-07",
+    "date": "07/02/1958",
+    "short": "Thủ tướng Nehru tiếp đồng chí Hồ Chí Minh tại New Delhi.",
+    "caption": "Thủ tướng Ấn Độ Jawaharlal Nehru đón tiếp đồng chí Hồ Chí Minh tại thủ đô New Delhi.",
+    "why": "Trong chuyến thăm chính thức Ấn Độ (05–14/02/1958), hai nhà lãnh đạo tăng cường quan hệ hữu nghị và đoàn kết Á–Phi.",
+    "sourceNote": "Indian Culture Archive (Commons ghi nhầm 01-07; xác nhận 07/02/1958)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_with_Dr._Ho_Chi-Minh.jpg"
+  },
+  "monument": {
+    "eventId": "VN-1958-04-16",
+    "date": "16/04/1958",
+    "short": "Sinh viên Việt Nam thăm tượng đài lịch sử ở Leipzig.",
+    "caption": "Nhóm sinh viên Việt Nam dạo tham quan khu tượng đài tại thành phố Leipzig (CHDC Đức).",
+    "why": "Theo hiệp định hợp tác văn hóa giữa CHDC Đức và VNDCCH, 18 con em công nhân, nông dân Việt Nam sang học tập tại Viện Du học sinh Leipzig.",
+    "sourceNote": "Bundesarchiv Bild 183-54523-0002 (Schmidt)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-54523-0002,_Leipzig,_vietnamesische_Studenten.jpg"
+  },
+  "watch": {
+    "eventId": "VN-1958-08-24",
+    "date": "24/08/1958",
+    "short": "Đồng chí Hồ Chí Minh xem bóng đá khánh thành sân Hàng Đẫy.",
+    "caption": "Đồng chí Hồ Chí Minh, đồng chí Phạm Văn Đồng và đồng chí Trường Chinh xem trận giao hữu Hải Phòng – Phnôm Pênh tại sân Hàng Đẫy.",
+    "why": "Chiều 24/08/1958 diễn ra lễ khánh thành sân vận động Hàng Đẫy (Hà Nội), sân vận động hiện đại đầu tiên ở miền Bắc lúc bấy giờ.",
+    "sourceNote": "Bảo tàng Lịch sử Quốc gia / TTXVN",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Ho_Chi_Minh_watching_soccer_1958.jpg"
+  },
+  "classroom": {
+    "eventId": "VN-1968-09-26",
+    "date": "26/09/1968",
+    "short": "Lớp học tiếng Đức của nghiên cứu sinh Việt Nam ở Leipzig.",
+    "caption": "Nhóm 20 sinh viên và nghiên cứu sinh Việt Nam ngành Địa chất–Hóa học học tại lớp tiếng Đức Viện Herder, Leipzig.",
+    "why": "Các nhà khoa học trẻ Việt Nam học dự bị ngoại ngữ mỗi ngày 5 giờ trước khi bước vào nghiên cứu chuyên ngành tại CHDC Đức.",
+    "sourceNote": "Bundesarchiv Bild 183-G0926-0017-001 (Gahlbeck)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-G0926-0017-001,_Leipzig,_Universit%C3%A4t,_Ausl%C3%A4ndische_Studenten,_Deutsch-Seminar.jpg"
+  },
+  "plant": {
+    "eventId": "VN-1972-05-03",
+    "date": "03/05/1972",
+    "short": "Sinh viên Việt Nam thực hành nghiên cứu cây mía nhiệt đới.",
+    "caption": "Hai sinh viên Việt Nam (Gia Bùi và Hoàng Hà) thực hành tìm hiểu thực vật nhiệt đới tại Vườn Thực vật Đại học Leipzig.",
+    "why": "Thực tập chuyên ngành thực vật học ứng dụng nhằm trau dồi kiến thức cây trồng phục vụ nông nghiệp Việt Nam.",
+    "sourceNote": "Bundesarchiv Bild 183-L0503-0005 (Raphael)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L0503-0005,_Leipzig,_Universit%C3%A4t,_Botanikunterricht.jpg"
+  },
+  "pen": {
+    "eventId": "VN-1972-12-11",
+    "date": "11/12/1972",
+    "short": "Sinh viên Trần Ngọc Dũng cầm bút thảo luận giờ Luật học.",
+    "caption": "Sinh viên Việt Nam Trần Ngọc Dũng (18 tuổi, cựu học sinh Hà Nội) cầm bút trao đổi sôi nổi trong lớp Luật tại Đại học Leipzig.",
+    "why": "Phản ánh đời sống học tập của thế hệ sinh viên miền Bắc được cử đi đào tạo ngành Luật năm 1972 tại CHDC Đức.",
+    "sourceNote": "Bundesarchiv Bild 183-L1211-0007 (Minh)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L1211-0007,_Leipzig,_Universit%C3%A4t,_Studenten.jpg"
+  },
+  "worker": {
+    "eventId": "VN-1973-03-02",
+    "date": "02/03/1973",
+    "short": "Thợ kỹ thuật Việt Nam học nghề ở Erfurt chuẩn bị tái thiết.",
+    "caption": "Các học viên kỹ thuật nước VNDCCH thực hành vận hành máy tại xưởng Eisenach / Erfurt (CHDC Đức).",
+    "why": "Đợt thực tập sau Hiệp định Paris giúp cán bộ kỹ thuật Việt Nam tiếp thu tay nghề về khôi phục các xưởng sản xuất bị chiến tranh tàn phá.",
+    "sourceNote": "Bundesarchiv Bild 183-M0302-0007 (Ludwig)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-M0302-0007,_Erfurt,_Ausbildung_junger_Vietnamesen.jpg"
+  },
+  "helmet": {
+    "eventId": "VN-1982-09-15",
+    "date": "15/09/1982",
+    "short": "Công nhân điện Việt Nam đội mũ bảo hộ sửa cầu trục mỏ.",
+    "caption": "Thợ điện Việt Nam đội mũ bảo hộ làm việc cùng kỹ sư Đức trong đợt đại tu cầu trục tại mỏ Jänschwalde.",
+    "why": "Theo hiệp định hợp tác lao động thập niên 1980, các kỹ thuật viên Việt Nam đã qua đào tạo tham gia vận hành và sửa chữa thiết bị công nghiệp nặng.",
+    "sourceNote": "Bundesarchiv Bild 183-1982-0915-020 (Weisflog)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1982-0915-020,_J%C3%A4nschwalde,_vietnamesische_Gastarbeiter.jpg"
+  },
+  "embassy": {
+    "eventId": "VN-1987-01-03",
+    "date": "03/01/1987",
+    "short": "Trụ sở Đại sứ quán Việt Nam tại Berlin (Dunckerstraße 125).",
+    "caption": "Tòa nhà Đại sứ quán nước Cộng hòa Xã hội Chủ nghĩa Việt Nam tại số 125 phố Dunckerstraße, Berlin.",
+    "why": "Cơ quan đại diện ngoại giao chính thức của Việt Nam tại CHDC Đức, ảnh chụp tư liệu đầu năm 1987.",
+    "sourceNote": "Bundesarchiv Bild 183-1987-0130-304 (Schneider)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-0130-304,_Berlin,_Vietnamesische_Botschaft.jpg"
+  },
+  "circuit": {
+    "eventId": "VN-1989-03-03",
+    "date": "03/03/1989",
+    "short": "Nữ công nhân Việt Nam lắp ráp bảng mạch điện tử ở Berlin.",
+    "caption": "Một trong 18 nữ công nhân Việt Nam lắp ráp cụm mạch vi điện tử tại Tổ hợp Thiết bị Tự động hóa Berlin (EAB).",
+    "why": "Thể hiện sự tham gia của lao động nữ Việt Nam vào dây chuyền công nghệ điện tử chính xác cuối thập niên 1980.",
+    "sourceNote": "Bundesarchiv Bild 183-1989-0303-020 (Zimmermann)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0303-020,_Berlin,_vietnamesische_Gastarbeiterin.jpg"
+  },
+  "talk": {
+    "eventId": "VN-1989-03-30",
+    "date": "30/03/1989",
+    "short": "Nữ công nhân Việt Nam trò chuyện cùng đồng nghiệp tại Cottbus.",
+    "caption": "Chị Huỳnh Thanh Tuyết (trái) trò chuyện thân mật cùng đồng nghiệp kiểm soát chất lượng Anneliese Schäfter tại nhà máy dệt Cottbus.",
+    "why": "Ghi lại đời sống gắn bó, hòa nhập của thanh niên lao động Việt Nam làm việc tại CHDC Đức năm 1989.",
+    "sourceNote": "Bundesarchiv Bild 183-1989-0330-301 (Weisflog)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0330-301,_Cottbus,_vietnamesische_Gastarbeiterin.jpg"
+  },
+  "chair": {
+    "eventId": "VN-1945-10-11",
+    "date": "11/10/1945",
+    "short": "Hàng ghế lễ phát động Ngày Tiễu trừ nạn đói tại Hà Nội.",
+    "caption": "Hàng ghế đại biểu dự Ngày Tiễu trừ nạn đói tại Hà Nội (cụ Nguyễn Văn Tố, đồng chí Hồ Chí Minh, cố vấn Vĩnh Thụy và tướng Mỹ Philip E. Gallagher; cụ Ngô Tử Hạ đứng phát biểu).",
+    "why": "Hưởng ứng chiến dịch chống giặc đói cuối năm 1945 sau nạn đói thảm khốc, Chính phủ lâm thời huy động toàn dân tăng gia sản xuất và nhường cơm sẻ áo.",
+    "sourceNote": "Tư liệu Thể thao & Văn hóa (2021)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ng%C3%A0y_Ti%E1%BB%85u_tr%E1%BB%AB_n%E1%BA%A1n_%C4%91%C3%B3i.jpg"
+  },
+  "table": {
+    "eventId": "VN-1955-07-05",
+    "date": "05/07/1955",
+    "short": "Bàn tiếp đón đồng chí Hồ Chí Minh cùng đồng chí Tống Khánh Linh.",
+    "caption": "Đồng chí Hồ Chí Minh ngồi trò chuyện thân mật cùng đồng chí Tống Khánh Linh bên bàn tiếp khách tại Bắc Kinh.",
+    "why": "Chuyến thăm hữu nghị chính thức Trung Quốc mùa hè 1955 của đoàn đại biểu Đảng và Chính phủ VNDCCH nhằm củng cố hợp tác sau hòa bình 1954.",
+    "sourceNote": "Ảnh tư liệu lịch sử (05/07/1955)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soong_Ching-ling_and_Ho_Chi_Minh.jpg"
+  },
+  "march": {
+    "eventId": "VN-1949-08-28",
+    "date": "28/08/1949",
+    "short": "Đoàn thanh niên Việt Nam diễu hành tại lễ hội Budapest.",
+    "caption": "Đoàn đại biểu Việt Nam giương cờ Tổ quốc và biểu ngữ 'VIET-NAM' diễu hành trên đường phố Budapest trong ngày bế mạc Đại hội Liên hoan Thanh niên Thế giới lần thứ II.",
+    "why": "Sự kiện quy tụ hơn 200.000 thanh niên quốc tế để bày tỏ tinh thần đoàn kết phản đối chiến tranh thuộc địa và ủng hộ phong trào độc lập của Việt Nam.",
+    "sourceNote": "Bundesarchiv Bild 183-R83616 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R83616,_Budapest,_II._Weltfestspiele,_Festumzug,_vietnamesische_Delegation.jpg"
+  },
+  "teach": {
+    "eventId": "VN-1958-04-16B",
+    "date": "16/04/1958",
+    "short": "Giảng viên trực tiếp hướng dẫn sinh viên Việt Nam ở Leipzig.",
+    "caption": "Giảng viên Kamprad cúi xuống giải thích bài học cho hai lưu học sinh Việt Nam (tên gốc lưu trữ: Tran Thi Vaong và Nguyen Thu Nguyet) tại Viện Đào tạo Lưu học sinh, Leipzig.",
+    "why": "Thực hiện hiệp định văn hóa giữa CHDC Đức và VNDCCH, 18 thanh niên công nông Việt Nam sang học tiếng Đức rồi chuyển tiếp chuyên ngành khoa học, sư phạm và thể thao.",
+    "sourceNote": "Bundesarchiv Bild 183-54523-0008 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-54523-0008,_Leipzig,_Unterricht_f%C3%BCr_vietnamesische_Studenten.jpg"
+  },
+  "laboratory": {
+    "eventId": "VN-1959-02-21",
+    "date": "21/02/1959",
+    "short": "Sinh viên Việt Nam làm thí nghiệm hóa học ở Leipzig.",
+    "caption": "Sinh viên hóa học Việt Nam (tên gốc lưu trữ: Le-quang-Hueh, đứng giữa) cùng hai bạn học Đức thực hành phân tích bằng bình cầu trong phòng thí nghiệm Đại học Karl-Marx, Leipzig.",
+    "why": "Chương trình đào tạo giúp sinh viên các nước xã hội chủ nghĩa tích lũy kiến thức thực hành để xây dựng ngành công nghiệp hóa chất trong nước.",
+    "sourceNote": "Bundesarchiv Bild 183-61725-0001 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-61725-0001,_Leipzig,_ausl%C3%A4ndische_Studenten_im_Labor.jpg"
+  },
+  "ship": {
+    "eventId": "VN-1960-04-26",
+    "date": "26/04/1960",
+    "short": "Hai tàu biển đóng cho Việt Nam chuẩn bị rời cảng đi Hải Phòng.",
+    "caption": "Hai tàu vận tải ven biển trọng tải 840 tấn (trong đó có tàu Algenib) do xưởng Peene-Werft ở Wolgast đóng cho VNDCCH neo tại cảng Warnemünde trước giờ nhổ neo.",
+    "why": "Hành trình chuyển giao về Hải Phòng dài khoảng 10.000 hải lý, mất gần 60 ngày và phải ghé 6 cảng nước ngoài tiếp nhiên liệu nhằm tăng năng lực vận tải biển miền Bắc.",
+    "sourceNote": "Bundesarchiv Bild 183-72607-0001 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-72607-0001,_K%C3%BCstenmotorschiffe_f%C3%BCr_Vietnam.jpg"
+  },
+  "celebrate": {
+    "eventId": "VN-1970-02-08",
+    "date": "08/02/1970",
+    "short": "Lưu học sinh Việt Nam ăn mừng Tết Canh Tuất ở Leipzig.",
+    "caption": "Hơn 180 sinh viên Việt Nam tại Viện Herder (Đại học Karl-Marx, Leipzig) sum họp cùng bạn bè Đức thưởng thức món ăn truyền thống và đón năm mới âm lịch.",
+    "why": "Hoạt động văn hóa cộng đồng thường niên giúp lưu học sinh xa quê gìn giữ bản sắc Tết cổ truyền và thắt chặt tình hữu nghị khi học tập tại nước ngoài.",
+    "sourceNote": "Bundesarchiv Bild 183-J0209-0015-001 (CC BY-SA 3.0 de; chú thích ghi tiệc diễn ra ngày 08/02, tin phát 09/02/1970)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J0209-0015-001,_Leipzig,_Gaststudenten,_Tet-Fest.jpg"
+  },
+  "hospital": {
+    "eventId": "VN-1972-11-14",
+    "date": "14/11/1972",
+    "short": "Sinh viên y khoa Việt Nam thực tập bệnh viện tại Rostock.",
+    "caption": "Bác sĩ Ekkehard Gläsel giơ phim X-quang giảng lâm sàng bên giường bệnh cho các sinh viên y khoa năm thứ tư Việt Nam (tên gốc lưu trữ: Ngo Thi Thanh, Nguyen Quang Tuyen).",
+    "why": "Khóa đào tạo thực hành tại Khoa Nội, Đại học Rostock nhằm chuẩn bị đội ngũ bác sĩ phục vụ công tác cứu chữa và y tế cho Việt Nam trong thời chiến.",
+    "sourceNote": "Bundesarchiv Bild 183-L1114-0025 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L1114-0025,_Rostock,_Universit%C3%A4t,_vietnamesische_Medizinstudenten.jpg"
+  },
+  "lecture": {
+    "eventId": "VN-1979-03-03",
+    "date": "03/03/1979",
+    "short": "Buổi bảo vệ luận án trong giảng đường Đại học Leipzig.",
+    "caption": "Nhà khoa học Việt Nam Nguyễn Hữu Trí (quê Hà Đông) đứng đối diện Giáo sư Gunter Franke trong giảng đường Viện Nông nghiệp Nhiệt đới Leipzig sau buổi bảo vệ luận án tiến sĩ.",
+    "why": "Đồng chí Nguyễn Hữu Trí bảo vệ thành công luận án Tiến sĩ Khoa học Nông nghiệp loại xuất sắc (Cum Laude) để phục vụ nghiên cứu nông nghiệp.",
+    "sourceNote": "Bundesarchiv Bild 183-U0303-0010 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-U0303-0010,_Leipzig,_Universit%C3%A4t,_H%C3%B6rsaal.jpg"
+  },
+  "port": {
+    "eventId": "VN-1983-06-15",
+    "date": "15/06/1983",
+    "short": "Cảng Rostock bốc xếp xe cần cẩu chuyển sang Việt Nam.",
+    "caption": "Hàng xe cần cẩu tự hành TAKRAF xếp dài trên cầu cảng Rostock chờ cần trục bốc lên tàu vận tải hướng về Việt Nam.",
+    "why": "Các đợt xuất khẩu thiết bị cơ giới nặng qua cảng biển Rostock hỗ trợ công tác bốc xếp, xây dựng hạ tầng và công nghiệp tại Việt Nam thập niên 1980.",
+    "sourceNote": "Bundesarchiv Bild 183-1983-0615-003 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1983-0615-003,_Rostock,_%C3%9Cberseehafen,_Frachter,_Autodrehkr%C3%A4ne.jpg"
+  },
+  "cotton": {
+    "eventId": "VN-1987-04-02",
+    "date": "02/04/1987",
+    "short": "Nữ công nhân Việt Nam xếp cuộn bông trắng ở Mittweida.",
+    "caption": "Chị Nguyễn Thị Ngọc Kim đứng bên những chồng cuộn bông lớn trong nhà máy kéo sợi Mittweida thuộc tổ hợp dệt bông VEB Kombinat Baumwolle.",
+    "why": "Chị học nghề công nhân dệt tại CHDC Đức giai đoạn 1983–1985 và tiếp tục làm việc đến trước đợt về nước cùng 36 đồng hương tháng 09/1987.",
+    "sourceNote": "Bundesarchiv Bild 183-1987-0402-002 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-0402-002,_Mittweida,_Auszubildende_aus_Vietnam.jpg"
+  },
+  "elephant": {
+    "eventId": "VN-1988-06-30",
+    "date": "30/06/1988",
+    "short": "Học viên Việt Nam học chăm sóc voi tại vườn thú Leipzig.",
+    "caption": "Trưởng khu Hartmut Dornik hướng dẫn các nhân viên vườn thú đến từ Thành phố Hồ Chí Minh (Nguyễn Văn Danh, Lê Hoàng Minh) và bác sĩ thú y Phan Việt Lâm chăm sóc chân voi.",
+    "why": "Trong khuôn khổ hợp tác kết nghĩa hai vườn thú từ năm 1984, nhóm đồng nghiệp Việt Nam sang Leipzig bồi dưỡng nghiệp vụ trong 12 tuần.",
+    "sourceNote": "Bundesarchiv Bild 183-1988-0630-005 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0630-005,_Leipzig,_Ausbildung_zum_Tierpfleger.jpg"
+  },
+  "artist": {
+    "eventId": "VN-1990-02-02",
+    "date": "02/02/1990",
+    "short": "Công nhân kiêm họa sĩ Việt Nam vẽ tranh ở Karl-Marx-Stadt.",
+    "caption": "Công nhân Việt Nam quê Hà Nội (tên gốc lưu trữ: Khuo Thanh Binh) cầm cọ vẽ hoàn thiện bức tranh 'Zirkusreiter' tại xưởng vẽ của nhà máy cơ khí dệt Karl-Marx-Stadt.",
+    "why": "Tham gia câu lạc bộ hội họa của công nhân, tác phẩm của anh từng được chọn trưng bày tại triển lãm nghệ thuật quần chúng cấp tỉnh.",
+    "sourceNote": "Bundesarchiv Bild 183-1990-0202-004 (CC BY-SA 3.0 de; tên lưu trữ gốc: Khuo Thanh Binh)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-0202-004,_Karl-Marx-Stadt,_vietnamesischer_Arbeiter_und_Maler.jpg"
+  },
+  "sew": {
+    "eventId": "VN-1990-07-02",
+    "date": "02/07/1990",
+    "short": "Nữ công nhân Việt Nam may trang phục tại nhà máy ở Rostock.",
+    "caption": "Chị Phạm Thị Thu miệt mài thao tác bên máy may trong dây chuyền sản xuất của xí nghiệp thời trang trẻ Shanty tại thành phố Rostock.",
+    "why": "Năm 1990, khi kinh tế Đông Đức tái cơ cấu, 290 nữ công nhân may Việt Nam tại đây nằm trong nhóm lao động hợp đồng đầu tiên chuẩn bị về nước.",
+    "sourceNote": "Bundesarchiv Bild 183-1990-0702-001 (CC BY-SA 3.0 de; chú thích gốc ghi 02/07/1990)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-0702-001,_Vietnamesische_N%C3%A4herinnen_in_der_DDR.jpg"
+  },
+  "violin": {
+    "eventId": "VN-1990-10-16",
+    "date": "16/10/1990",
+    "short": "Sinh viên Việt Nam kéo đàn violon trên phố Dresden.",
+    "caption": "Một sinh viên Việt Nam đứng kéo đàn violon bên hộp đàn mở sẵn trên đường phố Dresden khi người đi đường dừng lại nghe.",
+    "why": "Sau biến động năm 1990 ở Đức, sinh viên tự kiếm thêm khoảng 30 DM mỗi ngày bằng nghề diễn đường phố để có thể tiếp tục hoàn thành việc học.",
+    "sourceNote": "Bundesarchiv Bild 183-1990-1016-021 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1016-021,_Dresden,_vietnamesischer_Student_als_Stra%C3%9Fenmusiker.jpg"
+  },
+  "market": {
+    "eventId": "VN-1990-11-02",
+    "date": "02/11/1990",
+    "short": "Người bán hàng Việt Nam bắt tay khách tại chợ Berlin.",
+    "caption": "Người bán hàng Việt Nam bắt tay thân thiện với một khách mua Đức trước gian hàng ngoài trời gần ga S-Bahnhof Schönhauser Allee, Berlin.",
+    "why": "Khi các nhà máy Đông Đức thu hẹp sản xuất sau thống nhất 1990, nhiều lao động Việt Nam chuyển sang buôn bán nhỏ tại chợ trời để mưu sinh.",
+    "sourceNote": "Bundesarchiv Bild 183-1990-1102-011 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1102-011,_Berlin,_vietnamesischer_H%C3%A4ndler.jpg"
+  },
+  "dance": {
+    "eventId": "VN-1960-07-11",
+    "date": "11–12/07/1960",
+    "short": "Thực tập sinh Việt Nam múa truyền thống trên tàu biển Baltic.",
+    "caption": "Hai thực tập sinh Việt Nam biểu diễn điệu múa quê hương trong chương trình văn nghệ trên tàu MS Völkerfreundschaft xuất phát từ Rostock.",
+    "why": "Nhân dịp tuyên dương các tổ đội lao động trẻ xuất sắc, đoàn học nghề Việt Nam cùng thanh niên Đức tham gia chuyến du ngoạn giao lưu hai ngày trên biển Baltic.",
+    "sourceNote": "Bundesarchiv Bild 183-74690-0024 (CC BY-SA 3.0 de; chuyến đi 2 ngày từ 11/07, tin ghi 12/07/1960)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-74690-0024,_MS_%22V%C3%B6lkerfreundschaft%22,_Ostseerundfahrt,_Jungarbeiter.jpg"
+  },
+  "crane": {
+    "eventId": "VN-1969-06-27",
+    "date": "27/06/1969",
+    "short": "Cần cẩu cảng Rostock nhấc toa xe ray xuống tàu đi Việt Nam.",
+    "caption": "Cần trục hạng nặng tại cảng biển Rostock cẩu toa xe đặt đường ray lên tàu vận tải Berlin hướng về Việt Nam trước sự chứng kiến của đại diện phong trào hòa bình 17 nước.",
+    "why": "Đoàn tàu thi công đường ray do 18.000 công nhân ngành đường sắt Đức quyên góp kinh phí và làm thêm ca để hỗ trợ vận tải cho Việt Nam.",
+    "sourceNote": "Bundesarchiv Bild 183-H0627-0027-001 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H0627-0027-001,_Rostock,_%C3%9Cberseehafen,_Verladung_eines_Waggons.jpg"
+  },
+  "chess": {
+    "eventId": "VN-1970-01-20",
+    "date": "20/01/1970",
+    "short": "Thực tập sinh Việt Nam chơi cờ vua tại ký túc xá Berlin.",
+    "caption": "Anh Nguyễn Quang Uẩn (phải) đánh cờ vua cùng người phụ trách Willi Schmerse dưới sự theo dõi của anh Trần Yên Sơn trong khu nội trú Karlshorst, Berlin.",
+    "why": "Trong thời gian thực tập kỹ thuật tại tổ hợp công nghiệp KWO, các thực tập sinh Việt Nam giao lưu sinh hoạt cùng công nhân Đức sau giờ làm việc.",
+    "sourceNote": "Bundesarchiv Bild 183-J0120-0022-001 (CC BY-SA 3.0 de; tên gốc: Nguyen Quang Uan, Tran yen Son)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J0120-0022-001,_Berlin,_vietnamesische_Praktikanten_im_Wohnheim.jpg"
+  },
+  "gift": {
+    "eventId": "VN-1970-12-20",
+    "date": "20/12/1970",
+    "short": "Sinh viên Việt Nam nhận quà giao lưu cùng học sinh Leipzig.",
+    "caption": "Sinh viên Phạm Văn Hòa (Viện Herder) cùng em học sinh Marika mở xem những món quà trao tặng trong buổi gặp mặt cuối năm ở Leipzig.",
+    "why": "Học sinh lớp 5 trường phổ thông số 21 và đội giao bưu chính Leipzig nhận kết nghĩa ủng hộ 20 lưu học sinh Việt Nam đang học xa nhà.",
+    "sourceNote": "Bundesarchiv Bild 183-J1220-0002-001 (CC BY-SA 3.0 de; tên gốc: Pham van Hoa)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J1220-0002-001,_Leipzig,_Weihnachtsfeier_f%C3%BCr_Gaststudenten.jpg"
+  },
+  "choir": {
+    "eventId": "VN-1970-12-21",
+    "date": "21/12/1970",
+    "short": "Dàn đồng ca nữ sinh Việt Nam hát tại hội trường Leipzig.",
+    "caption": "Các nữ sinh viên Việt Nam mặc áo dài trắng đứng thành hàng trước micro biểu diễn những bài hát quê hương trong lễ tổng kết năm học của Viện Herder.",
+    "why": "Buổi lễ tại Kongreßhalle quy tụ hàng trăm sinh viên quốc tế nhằm cổ vũ tinh thần đoàn kết và giao lưu văn hóa với Việt Nam.",
+    "sourceNote": "Bundesarchiv Bild 183-J1223-0015-001 (CC BY-SA 3.0 de; chú thích ghi sự kiện diễn ra 21/12, phát tin 23/12/1970)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J1223-0015-001,_Leipzig,_Jahresfeier_des_Herder-Instituts.jpg"
+  },
+  "microscope": {
+    "eventId": "VN-1971-01-16",
+    "date": "16/01/1971",
+    "short": "Sinh viên Việt Nam thực hành kính hiển vi ở Đại học Leipzig.",
+    "caption": "Sinh viên năm thứ nhất ngành nông nghiệp nhiệt đới (tên gốc lưu trữ: Ngo V an Diem) thao tác mẫu vật bên kính hiển vi tại Đại học Karl-Marx, Leipzig.",
+    "why": "Năm học 1970–1971, Leipzig tiếp nhận 130 sinh viên Việt Nam ở Viện Herder và 14 học viên đào tạo kỹ sư nông nghiệp, tiến sĩ thú y.",
+    "sourceNote": "Bundesarchiv Bild 183-E0116-0010-001 (CC BY-SA 3.0 de; tên gốc: Ngo V an Diem)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-E0116-0010-001,_Leipzig,_Universit%C3%A4t,_Mikroskopieren.jpg"
+  },
+  "cable": {
+    "eventId": "VN-1973-04-20",
+    "date": "20/04/1973",
+    "short": "Cuộn cáp lớn chờ bốc lên tàu tại cảng Rostock đi Hải Phòng.",
+    "caption": "Hai công nhân cảng Rostock trao đổi công việc bên những cuộn cáp gỗ khổng lồ chuẩn bị đưa lên tàu MS Freundschaft gửi sang Hải Phòng.",
+    "why": "Sau Hiệp định Paris 1973, các chuyến tàu viện trợ công nghiệp và thiết bị điện lực được đẩy nhanh ngay cả dịp lễ để phục vụ khôi phục miền Bắc.",
+    "sourceNote": "Bundesarchiv Bild 183-M0420-0020 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-M0420-0020,_Rostock,_%C3%9Cberseehafen,_Verladearbeiter.jpg"
+  },
+  "crate": {
+    "eventId": "VN-1973-04-20B",
+    "date": "20/04/1973",
+    "short": "Thùng hàng gỗ xếp đầy cầu cảng trước mũi tàu đi Hải Phòng.",
+    "caption": "Hàng loạt thùng gỗ và công-ten-nơ chứa vật tư viện trợ xếp dọc bến cảng Rostock phía trước tàu vận tải MS Freundschaft chuẩn bị nhổ neo.",
+    "why": "Chuyến hàng trị giá nhiều triệu Mác hỗ trợ Việt Nam tái thiết hạ tầng sau khi hòa bình lập lại ở miền Bắc đầu năm 1973.",
+    "sourceNote": "Bundesarchiv Bild 183-M0420-0021 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-M0420-0021,_Rostock,_%C3%9Cberseehafen,_Kisten,_Container.jpg"
+  },
+  "basket": {
+    "eventId": "VN-1975-12-03",
+    "date": "03/12/1975",
+    "short": "Chồng rổ mây tre thủ công Việt Nam bày bán tại Berlin.",
+    "caption": "Gian hàng thủ công mỹ nghệ tại trung tâm thương mại Centrum-Warenhaus (Berlin) bày hàng trăm chiếc rổ, giỏ đan dưới biển hiệu 'BASTARTIKEL AUS VIETNAM'.",
+    "why": "Hàng thủ công mây tre xuất khẩu sau ngày đất nước thống nhất năm 1975 được người dân Berlin ưa chuộng làm quà tặng và góp phần tăng ngoại tệ cho Việt Nam.",
+    "sourceNote": "Bundesarchiv Bild 183-P1203-0028 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-P1203-0028,_Berlin,_Centrum_Warenhaus.jpg"
+  },
+  "food": {
+    "eventId": "VN-1980-03-15",
+    "date": "15/03/1980",
+    "short": "Sinh viên Việt Nam giới thiệu món nem truyền thống tại Berlin.",
+    "caption": "Sinh viên năm thứ tư Nguyễn Thanh tự tay làm món nem rán truyền thống và mời bạn học tại Trường Kinh tế Berlin nhân lễ hội sinh viên.",
+    "why": "Hoạt động ẩm thực giúp giới thiệu văn hóa Việt Nam tới bạn bè quốc tế trong chuỗi sự kiện giao lưu thường niên của sinh viên.",
+    "sourceNote": "Bundesarchiv Bild 183-W0315-027 (CC BY-SA 3.0 de; tên gốc: Nguyen Thanh)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-W0315-027,_Berlin,_Studententage.jpg"
+  },
+  "book": {
+    "eventId": "VN-1981-10-14",
+    "date": "14/10/1981",
+    "short": "Gian trưng bày sách Việt Nam tại Hội sách Frankfurt lần thứ 33.",
+    "caption": "Đại diện gian hàng Việt Nam bắt tay khách tham quan trước các kệ sách dày đặc mang biển hiệu 'Bücher aus Vietnam / Books from Viet Nam'.",
+    "why": "Sự hiện diện tại hội chợ sách quốc tế lớn ở Frankfurt nhằm giới thiệu văn học, học thuật và ấn phẩm đối ngoại của Việt Nam ra thế giới.",
+    "sourceNote": "Bundesarchiv B 145 Bild-F061584-0006 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F061584-0006,_Frankfurt-Main,_Buchmesse.jpg"
+  },
+  "map": {
+    "eventId": "VN-1986-01-15",
+    "date": "15/01/1986",
+    "short": "Tiến sĩ Việt Nam bảo vệ luận án dưới bản đồ Đông Nam Á.",
+    "caption": "Chị Nguyễn Thị Phương (quê Hà Nội) trao đổi cùng Giáo sư hướng dẫn Ludwig Barth bên dưới tấm bản đồ lớn khu vực Đông Nam Á và Việt Nam tại Dresden.",
+    "why": "Sau ba năm nghiên cứu sinh, chị là người nước ngoài đầu tiên bảo vệ luận án tiến sĩ sư phạm tại Trường Sư phạm Dresden để về công tác tại Nhà xuất bản Giáo dục Hà Nội.",
+    "sourceNote": "Bundesarchiv Bild 183-1986-0115-012 (CC BY-SA 3.0 de; tên gốc: Nguyen Thi Phuong)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0115-012,_Dresden,_Vietnamesin_promoviert.jpg"
+  },
+  "fight": {
+    "eventId": "VN-1988-09-08",
+    "date": "08/09/1988",
+    "short": "Cử nhân luật Hà Nội biểu diễn võ thuật đối kháng ở Halle.",
+    "caption": "Anh Chu Tấn Cường (tên gốc lưu trữ: Chu-Tan-Cuong, quê Hà Nội) cùng Bernd Kothe minh họa chậm kỹ thuật đỡ đòn Aga-Uke trong buổi biểu diễn võ thuật Budokai tại Halle.",
+    "why": "Tốt nghiệp ngành luật tại CHDC Đức, anh góp phần giao lưu văn hóa thể thao võ thuật Á Đông tới công chúng địa phương.",
+    "sourceNote": "Bundesarchiv Bild 183-1988-0908-300 (CC BY-SA 3.0 de; tên gốc: Chu-Tan-Cuong)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0908-300,_Halle-Saale,_Darbietung_von_asiatischem_Kampfsport.jpg"
+  },
+  "vote": {
+    "eventId": "VN-1989-05-07",
+    "date": "07/05/1989",
+    "short": "Nữ công nhân Việt Nam bỏ phiếu cạnh quốc kỳ tại Chemnitz.",
+    "caption": "Chị Võ Thị Kim (công nhân kiểm định chất lượng tại nhà máy Barkaswerke) bỏ lá phiếu vào hòm ngay cạnh lá cờ Việt Nam tại điểm bỏ phiếu Wolgograder Allee.",
+    "why": "Trong cuộc bầu cử địa phương năm 1989 ở CHDC Đức, lao động hợp đồng Việt Nam, Cuba và Mozambique đang cư trú dài hạn được mời thực hiện quyền bỏ phiếu.",
+    "sourceNote": "Bundesarchiv Bild 183-1989-0507-020 (CC BY-SA 3.0 de; tên gốc: Vo Thi Kim)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0507-020,_Chemnitz,_Gastarbeiter_bei_der_Kommunalwahl.jpg"
+  },
+  "doll": {
+    "eventId": "VN-1990-11-09",
+    "date": "09/11/1990",
+    "short": "Nữ công nhân Việt Nam ôm búp bê quà tặng trước giờ bay về nước.",
+    "caption": "Một phụ nữ Việt Nam ôm chặt con búp bê lưu niệm tại sân bay Berlin-Schönefeld trước chuyến bay thuê bao trở về Hà Nội.",
+    "why": "Sau khi nước Đức thống nhất cuối năm 1990, mỗi ngày đều có chuyến bay chở công nhân Việt Nam mang hành lý và quà lưu niệm trở về quê hương.",
+    "sourceNote": "Bundesarchiv Bild 183-1990-1109-033 (CC BY-SA 3.0 de)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1109-033,_Berlin,_Abflug_vietnamesischer_Arbeiter.jpg"
+  },
+  "headphone": {
+    "eventId": "VN-1989-12-15",
+    "date": "15/12/1989",
+    "short": "Tai nghe trên đầu nữ công nhân giày Việt Nam ở Erfurt.",
+    "caption": "Chị Lương Thị Hiền đeo chiếc tai nghe chụp tai lớn khi làm việc tại dây chuyền lắp ráp thân giày ở xí nghiệp Paul Schäfer (Erfurt).",
+    "why": "Trong số 337 công nhân Việt Nam làm việc tại nhà máy giày Erfurt, tai nghe giúp nghe nhạc giảm mệt mỏi khi làm công đoạn lắp ráp lặp lại.",
+    "sourceNote": "Bundesarchiv Bild 183-1989-1215-004 (CC BY-SA 3.0 de; tên gốc: Luong Thi Hien)",
+    "license": "CC BY-SA 3.0 de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-1215-004,_Erfurt,_vietnamesische_Gastarbeiterin.jpg"
   }
 }

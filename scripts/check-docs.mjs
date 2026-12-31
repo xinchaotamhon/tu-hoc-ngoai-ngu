@@ -68,6 +68,8 @@ const CHECKS = [
       "Tiến độ",
       "Học và làm",
       "check-docs.mjs",
+      "quy-tac-chon-anh-lich-su.md",
+      "check_history_deck.py",
     ],
     forbidden: [
       LEGACY_REPO,
@@ -77,9 +79,47 @@ const CHECKS = [
       /Hôm nay & Luyện câu/,
     ],
   },
+  {
+    file: "index.html",
+    required: [
+      'property="og:image"',
+      'name="twitter:image"',
+      'property="og:image:width"',
+      'property="og:image:height"',
+      "https://xinchaotamhon.github.io/tu-hoc-ngoai-ngu/brand/og-card.jpg",
+    ],
+    forbidden: [
+      LEGACY_REPO,
+      /0xlei\.tech/i,
+      /词光|一词一画|无需注册|WORD ATLAS/i,
+    ],
+  },
+  {
+    file: "scripts/render-cards.mjs",
+    required: [
+      "Tự học Ngoại ngữ",
+      "public/brand/hcm-study-1.jpg",
+      "public/favicon.svg",
+    ],
+    forbidden: [
+      LEGACY_REPO,
+      /0xlei\.tech/i,
+      /词光|一词一画|无需注册|WORD ATLAS/i,
+    ],
+  },
 ];
 
 const errors = [];
+
+const ogCardPath = path.join(root, "public", "brand", "og-card.jpg");
+if (!fs.existsSync(ogCardPath)) {
+  errors.push("MISSING: public/brand/og-card.jpg");
+} else {
+  const buf = fs.readFileSync(ogCardPath);
+  if (buf.length < 10_000 || buf[0] !== 0xff || buf[1] !== 0xd8) {
+    errors.push(`INVALID JPEG: public/brand/og-card.jpg (${buf.length} B)`);
+  }
+}
 
 for (const spec of CHECKS) {
   const full = path.join(root, spec.file);
