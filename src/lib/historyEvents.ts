@@ -1,3 +1,5 @@
+export type HistoryPhotoKind = "archival" | "relic" | "memorial";
+
 export interface HistoryEventNote {
   eventId: string;
   date: string;
@@ -5,6 +7,8 @@ export interface HistoryEventNote {
   caption: string;
   why?: string;
   sourceNote?: string;
+  photoKind?: HistoryPhotoKind;
+  photoDate?: string;
   license: string;
   sourceUrl: string;
 }

@@ -17,6 +17,12 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
 
   if (!note) return null;
   const safeUrl = note.sourceUrl.startsWith("https://") ? note.sourceUrl : null;
+  const kindLabel =
+    note.photoKind === "relic"
+      ? "Hiện vật thật"
+      : note.photoKind === "memorial"
+        ? "Di tích & tượng đài thật"
+        : null;
   return (
     <details
       className="history-caption-reveal"
@@ -31,6 +37,14 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
         </span>
       </summary>
       <div className="history-caption-detail">
+        {kindLabel && (
+          <p className="history-caption-line">
+            <span className="history-caption-kind">
+              {kindLabel}
+              {note.photoDate ? ` · ảnh chụp ${note.photoDate}` : ""}
+            </span>
+          </p>
+        )}
         <p className="history-caption-line">
           <strong>Sự kiện:</strong> {note.caption}
         </p>

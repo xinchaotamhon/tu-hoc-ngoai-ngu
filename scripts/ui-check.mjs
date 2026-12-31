@@ -1184,6 +1184,26 @@ try {
     ),
     JSON.stringify({ histMetrics, histExpanded, histErrors }),
   );
+  // Verify relic/memorial photoKind + photoDate pill renders inside Chi tiết on a real relic card (jet)
+  await histPage.goto(`${url}/#/atlas?q=jet`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await histPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await histPage.locator(".tile-typing-btn").first().click();
+  await histPage.waitForSelector("input.tile-typing-input", { timeout: 20_000 });
+  await histPage.locator("input.tile-typing-input").first().fill("jet");
+  await histPage.waitForSelector(".history-caption-reveal", { timeout: 10_000 });
+  await histPage.locator(".history-caption-reveal summary").click();
+  const relicKind = await histPage.evaluate(() => {
+    const k = document.querySelector(".history-caption-kind");
+    return {
+      text: (k?.textContent || "").trim(),
+      visible: Boolean(k && k.getBoundingClientRect().height > 0),
+    };
+  });
+  check(
+    "Relic card (jet) displays transparent photoKind + photoDate pill inside expanded Chi tiết",
+    Boolean(relicKind.visible && relicKind.text.includes("Hiện vật thật") && relicKind.text.includes("08/10/2007") && histErrors.length === 0),
+    JSON.stringify({ relicKind, histErrors }),
+  );
   await histCtx.close();
 } finally {
   await browser.close();

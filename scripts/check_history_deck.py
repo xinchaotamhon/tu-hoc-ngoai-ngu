@@ -23,6 +23,7 @@ sys.path.insert(0, str(HERE))
 from build_sepia_card import (  # noqa: E402
     HONORIFIC_BAD_RX,
     HTTPS_URL_RX,
+    PHOTO_KINDS,
     SHORT_REPEATS_DATE_RX,
     validate_exact_day_label,
 )
@@ -70,6 +71,8 @@ def run_self_test() -> list[str]:
         errs.append("SELF-TEST FAIL: length sanity")
     if len("NARA") >= 12:
         errs.append("SELF-TEST FAIL: short foreign reason sanity")
+    if set(PHOTO_KINDS) != {"archival", "relic", "memorial"}:
+        errs.append(f"SELF-TEST FAIL: unexpected PHOTO_KINDS {PHOTO_KINDS}")
     return errs
 
 
@@ -124,6 +127,12 @@ def verify_deck(hamming_max: int = 4) -> tuple[list[str], dict]:
             m = HONORIFIC_BAD_RX.search(fval)
             if m:
                 errs.append(f"PUB[{w}]: honorific '{m.group(0).strip()}' in {fname}: '{fval}'")
+        pkind = row.get("photoKind", "archival")
+        pdate = (row.get("photoDate") or "").strip()
+        if pkind not in PHOTO_KINDS:
+            errs.append(f"PUB[{w}]: invalid photoKind '{pkind}'")
+        elif pkind != "archival" and not validate_exact_day_label(pdate):
+            errs.append(f"PUB[{w}]: photoKind '{pkind}' requires exact photoDate (got '{pdate}')")
 
         for sub in ("img", "thumb"):
             wp = ROOT / "public" / "atlas" / sub / f"{w}.webp"
@@ -137,6 +146,7 @@ def verify_deck(hamming_max: int = 4) -> tuple[list[str], dict]:
         "vn_event_foreign": 0,
         "foreign_words": [],
         "licenses": {},
+        "photo_kinds": {},
         "same_day": {},
     }
     if led_path.is_file():
@@ -194,6 +204,9 @@ def verify_deck(hamming_max: int = 4) -> tuple[list[str], dict]:
                 hashes.append((w, iv))
         stats["same_day"] = {d: ws for d, ws in sorted(by_date.items()) if len(ws) > 1}
 
+    for w, row in pub.items():
+        pk = row.get("photoKind", "archival")
+        stats["photo_kinds"][pk] = stats["photo_kinds"].get(pk, 0) + 1
     # THIRD_PARTY_NOTICES.md count check
     if notices_path.is_file():
         ntext = notices_path.read_text(encoding="utf-8")
@@ -232,7 +245,7 @@ def main() -> int:
     vn_pct = (100.0 * stats["vn_primary"] / stats["total"]) if stats["total"] else 0.0
     print(
         f"HISTORY DECK OK total={stats['total']} vn_primary={stats['vn_primary']} ({vn_pct:.1f}%) "
-        f"vn_event_foreign={stats['vn_event_foreign']} licenses={stats['licenses']}"
+        f"vn_event_foreign={stats['vn_event_foreign']} photo_kinds={stats['photo_kinds']} licenses={stats['licenses']}"
     )
     if stats.get("same_day"):
         print(f"SAME_DAY_REVIEW ({len(stats['same_day'])} dates — verify visually not same photo re-cropped): {stats['same_day']}")

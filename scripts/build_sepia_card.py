@@ -50,6 +50,7 @@ HONORIFIC_BAD_RX = re.compile(
 SHORT_REPEATS_DATE_RX = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
 HTTPS_URL_RX = re.compile(r"^https://\S+$")
 MIN_CROP_SIDE = 400
+PHOTO_KINDS = ("archival", "relic", "memorial")
 
 
 def validate_exact_day_label(label: str) -> bool:
@@ -63,7 +64,7 @@ def crop_square(
     size: int,
     oy_frac: float = 0.25,
 ) -> Image.Image:
-    im = im.convert("RGB")
+    im = ImageOps.exif_transpose(im).convert("RGB")
     if crop is not None:
         w, h = im.size
         x0, y0, x1, y1 = crop
@@ -84,7 +85,7 @@ def matte_square(
     bg_rgb: tuple[int, int, int] = (232, 220, 192),
 ) -> tuple[Image.Image, tuple[int, int, int, int]]:
     """Fit full cropped region onto archival cream matte so wide multi-leader photos never clip faces."""
-    im = im.convert("RGB")
+    im = ImageOps.exif_transpose(im).convert("RGB")
     if crop is not None:
         w, h = im.size
         im = im.crop((int(w * crop[0]), int(h * crop[1]), int(w * crop[2]), int(h * crop[3])))
@@ -174,6 +175,17 @@ def main() -> int:
     ap.add_argument("--why", required=True, help="Verified factual reason why the event occurred (no speculation)")
     ap.add_argument("--source-note", default="", help="Optional archival clarification (e.g. DPLA/NARA ID)")
     ap.add_argument(
+        "--photo-kind",
+        default="archival",
+        choices=PHOTO_KINDS,
+        help="Photo provenance: archival (event-day photo), relic (real museum artifact), or memorial (real statue/grave/site)",
+    )
+    ap.add_argument(
+        "--photo-date",
+        default="",
+        help="Exact DD/MM/YYYY date photo was captured/uploaded (required when --photo-kind is relic or memorial)",
+    )
+    ap.add_argument(
         "--scope",
         required=True,
         choices=("vn_primary", "vn_event_foreign"),
@@ -237,6 +249,12 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 2
+    if args.photo_kind != "archival" and not validate_exact_day_label(args.photo_date.strip()):
+        print(
+            f"PHOTO_DATE_REQUIRED: --photo-kind {args.photo_kind} requires exact DD/MM/YYYY --photo-date",
+            file=sys.stderr,
+        )
+        return 2
     if args.scope == "vn_event_foreign" and len(args.vn_event_reason.strip()) < 12:
         print(
             "NON_VN_UNJUSTIFIED: --scope vn_event_foreign requires --vn-event-reason naming a major Vietnamese event",
@@ -255,6 +273,7 @@ def main() -> int:
     src_sha = sha256_file(src)
     crop = parse_crop(args.crop)
     with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im)
         cw, ch = im.size
         if crop is not None:
             cw = int(cw * (crop[2] - crop[0]))
@@ -327,6 +346,8 @@ def main() -> int:
         "caption_vi": args.caption,
         "why_vi": args.why,
         "source_note": args.source_note.strip(),
+        "photo_kind": args.photo_kind,
+        "photo_date": args.photo_date.strip(),
         "subject_scope": args.scope,
         "vn_event_reason": args.vn_event_reason.strip(),
         "source_url": args.source_url,

@@ -3491,6 +3491,17 @@ body::before {
   margin: 0;
 }
 
+.history-caption-kind {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(155, 34, 25, 0.35);
+  background: rgba(155, 34, 25, 0.08);
+  color: var(--cinnabar, #9b2219);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .history-caption-why {
   color: var(--ink-2);
 }
