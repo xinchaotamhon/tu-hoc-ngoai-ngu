@@ -76,6 +76,25 @@ def crop_square(
     return im.crop((ox, oy, ox + side, oy + side)).resize((size, size), Image.Resampling.LANCZOS)
 
 
+def matte_square(
+    im: Image.Image,
+    crop: tuple[float, float, float, float] | None,
+    size: int = 512,
+    oy_frac: float = 0.28,
+    bg_rgb: tuple[int, int, int] = (232, 220, 192),
+) -> tuple[Image.Image, tuple[int, int, int, int]]:
+    """Fit full cropped region onto archival cream matte so wide multi-leader photos never clip faces."""
+    im = im.convert("RGB")
+    if crop is not None:
+        w, h = im.size
+        im = im.crop((int(w * crop[0]), int(h * crop[1]), int(w * crop[2]), int(h * crop[3])))
+    bw, bh = im.size
+    scale = size / max(bw, bh)
+    nw, nh = max(1, int(bw * scale)), max(1, int(bh * scale))
+    fit = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    return fit, ((size - nw) // 2, int((size - nh) * min(max(oy_frac, 0.0), 1.0)), nw, nh)
+
+
 def stamp_qs_badge(im: Image.Image, date_label: str) -> Image.Image:
     """Stamp canonical QS-R2-M1 bottom-left dark espresso exact-date badge on 512x512 card."""
     font_path = pathlib.Path(r"C:\Windows\Fonts\segoeuib.ttf")
@@ -169,6 +188,7 @@ def main() -> int:
     ap.add_argument("--license", required=True)
     ap.add_argument("--crop", default=None, help="Optional normalized x0,y0,x1,y1")
     ap.add_argument("--oy-frac", type=float, default=0.25, help="Vertical square-crop anchor 0.0 (top) .. 1.0 (bottom)")
+    ap.add_argument("--matte", action="store_true", help="Fit full unclipped region onto 512x512 archival cream matte (for wide group photos)")
     ap.add_argument("--stamp-badge", action="store_true", help="Bake QS-R2-M1 bottom-left exact-date badge onto output WebPs")
     ap.add_argument("--out-dir", required=True, type=pathlib.Path)
     ap.add_argument("--ledger", required=True, type=pathlib.Path)
@@ -242,7 +262,13 @@ def main() -> int:
         if min(cw, ch) < MIN_CROP_SIDE:
             print(f"RESOLUTION_TOO_LOW: cropped min side {min(cw, ch)}px < {MIN_CROP_SIDE}px", file=sys.stderr)
             return 2
-        sq512 = crop_square(im, crop, size=512, oy_frac=args.oy_frac)
+        if args.matte:
+            fit_im, matte_rect = matte_square(im, crop, size=512, oy_frac=args.oy_frac)
+            sq512 = Image.new("RGB", (512, 512), (232, 220, 192))
+            sq512.paste(fit_im, (matte_rect[0], matte_rect[1]))
+        else:
+            fit_im, matte_rect = None, None
+            sq512 = crop_square(im, crop, size=512, oy_frac=args.oy_frac)
     phash = dhash64(sq512)
 
     ledger: list[dict] = []
@@ -275,7 +301,13 @@ def main() -> int:
     img_dir.mkdir(parents=True, exist_ok=True)
     thumb_dir.mkdir(parents=True, exist_ok=True)
 
-    full_img = apply_sepia_35mm(sq512, seed=args.seed)
+    if args.matte and fit_im is not None and matte_rect is not None:
+        mx, my, mw, mh = matte_rect
+        full_img = Image.new("RGB", (512, 512), (232, 220, 192))
+        full_img.paste(apply_sepia_35mm(fit_im, seed=args.seed), (mx, my))
+        ImageDraw.Draw(full_img).rectangle([mx, my, min(511, mx + mw), min(511, my + mh)], outline=(92, 74, 56), width=1)
+    else:
+        full_img = apply_sepia_35mm(sq512, seed=args.seed)
     if args.stamp_badge:
         badge_text = display_date or f"{args.date[8:10]}/{args.date[5:7]}/{args.date[0:4]}"
         full_img = stamp_qs_badge(full_img, badge_text)
@@ -317,6 +349,11 @@ def main() -> int:
     if same_day_hits:
         print(
             f"SAME_DAY_WARN: date {args.date} already used by {', '.join(same_day_hits)} — verify raw images are NOT the same scene re-cropped",
+            file=sys.stderr,
+        )
+    if args.date.strip().endswith("-01-01") and not args.source_note.strip():
+        print(
+            f"PLACEHOLDER_DATE_WARN: {args.date} ends in -01-01 (common archive year-only placeholder) — verify exact day and document in --source-note",
             file=sys.stderr,
         )
     return 0

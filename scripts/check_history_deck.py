@@ -82,6 +82,8 @@ def verify_deck(hamming_max: int = 4) -> tuple[list[str], dict]:
 
     pub: dict[str, dict] = json.loads(pub_path.read_text(encoding="utf-8"))
     pub_words = set(pub.keys())
+    idx_path = ROOT / "public" / "atlas" / "index.json"
+    idx_words = {r[0] for r in json.loads(idx_path.read_text(encoding="utf-8")).get("words", [])} if idx_path.is_file() else set()
 
     # dist parity
     if dist_path.is_file():
@@ -99,6 +101,8 @@ def verify_deck(hamming_max: int = 4) -> tuple[list[str], dict]:
         why = (row.get("why") or "").strip()
         url = (row.get("sourceUrl") or "").strip()
 
+        if idx_words and w not in idx_words:
+            errs.append(f"PUB[{w}]: word_id missing from public/atlas/index.json")
         if not ev:
             errs.append(f"PUB[{w}]: missing eventId")
         elif ev in seen_events_pub:
