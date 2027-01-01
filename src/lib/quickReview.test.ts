@@ -5,6 +5,8 @@ import type { CardMemory } from "../store/cardMemory";
 import {
   advanceOnPass,
   buildQuickReviewQueue,
+  evaluateQuickVerbInput,
+  getQuickVerbStepMeta,
   requeueCurrent,
   sanitizeThinkSeconds,
   shouldTriggerMilestone,
@@ -93,4 +95,30 @@ test("stripLeadingPos strips English POS prefixes while keeping fallback text", 
   assert.equal(stripLeadingPos("n. Thư viện"), "Thư viện");
   assert.equal(stripLeadingPos("v./n. Chạy; cuộc chạy"), "Chạy; cuộc chạy");
   assert.equal(stripLeadingPos("Bình minh"), "Bình minh");
+});
+
+test("getQuickVerbStepMeta enforces V1 -> V2 -> V3 on primary irregular verbs in word mode only", () => {
+  const become: WordRef = { ...makeWord("become", 0), word: "become", zh: "v. Trở thành", pos: ["v."] };
+  const windNoun: WordRef = { ...makeWord("wind", 1), word: "wind", zh: "n. gió", pos: ["n.", "v."] };
+  const beVerb: WordRef = { ...makeWord("be", 2), word: "be", zh: "v. thì, là", pos: ["v."] };
+
+  const s0 = getQuickVerbStepMeta("word", become, 0);
+  const s1 = getQuickVerbStepMeta("word", become, 1);
+  const s2 = getQuickVerbStepMeta("word", become, 2);
+  assert.equal(s0?.displayTarget, "become");
+  assert.equal(s1?.displayTarget, "became");
+  assert.equal(s2?.displayTarget, "become");
+
+  assert.equal(getQuickVerbStepMeta("daily", become, 0), null);
+  assert.equal(getQuickVerbStepMeta("ielts", become, 1), null);
+  assert.equal(getQuickVerbStepMeta("word", windNoun, 0), null);
+
+  const beV2 = getQuickVerbStepMeta("word", beVerb, 1);
+  assert.ok(beV2);
+  assert.deepEqual(beV2.candidates, ["was", "were"]);
+  assert.deepEqual(evaluateQuickVerbInput("wa", beV2), { matched: false, mismatch: null });
+  assert.deepEqual(evaluateQuickVerbInput("were", beV2), { matched: true, mismatch: null });
+  assert.deepEqual(evaluateQuickVerbInput("was", beV2), { matched: true, mismatch: null });
+  assert.deepEqual(evaluateQuickVerbInput("wx", beV2), { matched: false, mismatch: "x" });
+  assert.deepEqual(evaluateQuickVerbInput(" ", beV2), { matched: false, mismatch: "khoảng trắng" });
 });

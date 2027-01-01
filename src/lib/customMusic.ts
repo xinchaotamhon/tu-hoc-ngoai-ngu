@@ -107,7 +107,12 @@ export function validateMusicUrl(raw: string): { ok: true; url: string; suggeste
   if (!trimmed) {
     return { ok: false, error: "Vui lòng nhập liên kết nhạc trực tiếp." };
   }
-  if (/[\s\u0000-\u001f]/.test(trimmed)) {
+  for (let i = 0; i < trimmed.length; i += 1) {
+    if (trimmed.charCodeAt(i) <= 31) {
+      return { ok: false, error: "Liên kết không hợp lệ (chứa khoảng trắng hoặc ký tự điều khiển)." };
+    }
+  }
+  if (/\s/.test(trimmed)) {
     return { ok: false, error: "Liên kết không hợp lệ (chứa khoảng trắng hoặc ký tự điều khiển)." };
   }
   let parsed: URL;

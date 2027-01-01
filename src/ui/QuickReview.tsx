@@ -2,22 +2,46 @@ import { Pause, Play, RotateCcw, SkipForward, Volume2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Atlas, WordRef } from "../atlas/types";
-import { play } from "../lib/audio";
+import { play, stopAudio } from "../lib/audio";
 import {
   advanceOnPass,
+  evaluateQuickVerbInput,
+  getQuickVerbStepMeta,
   requeueCurrent,
   stripLeadingPos,
   THINK_SECONDS_OPTIONS,
   type ThinkSeconds,
 } from "../lib/quickReview";
 import { cue } from "../lib/sound";
-import { resolveStudyAudio, type StudyMode } from "../lib/studyAudio";
+import {
+  resolveStudyAudio,
+  resolveVerbFormAudio,
+  type StudyAudioTarget,
+  type StudyMode,
+  type VerbStage,
+} from "../lib/studyAudio";
 import { clean, firstMismatchChar, promptCells, same } from "../lib/typing";
 import { CARD_STAGE_LABELS, type CardMemory } from "../store/cardMemory";
 import { dayKey } from "../store/progressSync";
 import { Illustration } from "./Illustration";
 import { HistoryCaptionReveal } from "./HistoryCaptionReveal";
-import { MilestoneBanner } from "./MilestoneBanner";
+
+const MIN_PASS_DWELL_MS = 650;
+const POST_AUDIO_GAP_MS = 220;
+const SINGLE_AUDIO_CAP_MS = 2500;
+const SENTENCE_AUDIO_CAP_MS = 4500;
+const VERB_FORM_AUDIO_CAP_MS = 1800;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function playWithCap(target: StudyAudioTarget, capMs: number): Promise<void> {
+  return Promise.race([
+    play(target.url, target.text, target.accent).then(() => undefined),
+    sleep(capMs),
+  ]);
+}
 
 function formatTimerLabel(
   cardDone: boolean,
@@ -25,8 +49,10 @@ function formatTimerLabel(
   paused: boolean,
   revealed: boolean,
   remainingMs: number,
+  verbStageLabel: string | null,
 ): string {
   if (cardDone) return "✓ Chuyển thẻ...";
+  if (verbStageLabel && hasTyped) return verbStageLabel;
   if (hasTyped) return "Đang gõ...";
   if (paused) return "Tạm dừng";
   if (revealed) return "Đã xem đáp án";
@@ -47,8 +73,6 @@ export function QuickReview({
   onPassCard,
   onMissCard,
   onClose,
-  milestone,
-  onDismissMilestone,
 }: {
   atlas: Atlas;
   initialQueue: readonly WordRef[];
@@ -63,13 +87,12 @@ export function QuickReview({
   onPassCard: (id: string) => CardMemory;
   onMissCard: (id: string) => { memory: CardMemory; demoted: boolean };
   onClose: () => void;
-  milestone: number | null;
-  onDismissMilestone: () => void;
 }) {
   const [queue, setQueue] = useState<WordRef[]>(() => [...initialQueue]);
   const [passedCount, setPassedCount] = useState(0);
   const [requeuedCount, setRequeuedCount] = useState(0);
   const [typed, setTyped] = useState("");
+  const [irregStage, setIrregStage] = useState<VerbStage>(0);
   const [hasTyped, setHasTyped] = useState(false);
   const [paused, setPaused] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -79,13 +102,34 @@ export function QuickReview({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const advanceTimerRef = useRef<number | null>(null);
+  const playbackGenRef = useRef(0);
+  const historyExpandedRef = useRef(false);
+  const pendingAdvanceRef = useRef(false);
   const current = queue[0] ?? null;
 
   const isSentence = studyMode !== "word";
   const sentencePair = current ? sentences?.[current.id] : undefined;
   const sentenceEn = sentencePair?.[0] || "";
   const sentenceZh = sentencePair?.[1] || "";
-  const target = current ? (isSentence ? sentenceEn || current.word : current.word) : "";
+  const stepMeta = current ? getQuickVerbStepMeta(studyMode, current, irregStage) : null;
+  const wIrreg = stepMeta?.irreg ?? null;
+  const target = current
+    ? stepMeta
+      ? stepMeta.displayTarget
+      : isSentence
+        ? sentenceEn || current.word
+        : current.word
+    : "";
+  const promptTarget = useMemo(() => {
+    if (!stepMeta) return target;
+    const lowered = clean(typed).trim().toLowerCase();
+    if (lowered) {
+      const hit = stepMeta.candidates.find((c) => c.startsWith(lowered));
+      if (hit) return hit;
+    }
+    return stepMeta.displayTarget;
+  }, [stepMeta, target, typed]);
+
   const cueMeaning = useMemo(() => {
     if (!current) return "";
     if (isSentence) return sentenceZh || stripLeadingPos(current.zh);
@@ -97,18 +141,59 @@ export function QuickReview({
     return resolveStudyAudio(atlas, studyMode, current, sentenceEn, accent);
   }, [atlas, studyMode, current, sentenceEn, accent]);
 
+  const cancelPendingPlaybackAndAdvance = () => {
+    playbackGenRef.current += 1;
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    pendingAdvanceRef.current = false;
+  };
+
   const resetCardFields = (sec: ThinkSeconds = thinkSeconds) => {
     setTyped("");
+    setIrregStage(0);
     setHasTyped(false);
     setRevealed(false);
     setCardDone(false);
     setErrorText(null);
     setRemainingMs(sec * 1000);
+    historyExpandedRef.current = false;
+    pendingAdvanceRef.current = false;
+  };
+
+  const playCompletedAudio = async (
+    word: WordRef,
+    irreg: NonNullable<typeof wIrreg> | null,
+    fallback: StudyAudioTarget | null,
+    gen: number,
+  ): Promise<void> => {
+    if (irreg) {
+      const stages: readonly VerbStage[] = [0, 1, 2];
+      for (const stage of stages) {
+        if (playbackGenRef.current !== gen) return;
+        const formAudio = resolveVerbFormAudio(atlas, word, irreg, stage, accent);
+        await playWithCap(formAudio, VERB_FORM_AUDIO_CAP_MS);
+      }
+      return;
+    }
+    if (!fallback) return;
+    await playWithCap(fallback, isSentence ? SENTENCE_AUDIO_CAP_MS : SINGLE_AUDIO_CAP_MS);
+  };
+
+  const advancePassedCardNow = () => {
+    cancelPendingPlaybackAndAdvance();
+    stopAudio();
+    setQueue((q) => advanceOnPass(q));
+    resetCardFields();
+    inputRef.current?.focus({ preventScroll: true });
   };
 
   useEffect(() => {
     return () => {
+      playbackGenRef.current += 1;
       if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
+      stopAudio();
     };
   }, []);
 
@@ -127,7 +212,7 @@ export function QuickReview({
     };
   }, [onClose]);
 
-  // External audio + focus side effects only when front card changes
+  // External audio + focus side effects strictly when front card changes (never on V1->V2->V3 step change)
   useEffect(() => {
     if (!current) return;
     if (!hideAudio && currentAudio) {
@@ -138,14 +223,20 @@ export function QuickReview({
   }, [current?.id, hideAudio, currentAudio]);
 
   const handleRequeue = () => {
-    if (!current || cardDone) return;
+    if (!current) return;
+    if (cardDone) {
+      advancePassedCardNow();
+      return;
+    }
+    cancelPendingPlaybackAndAdvance();
+    stopAudio();
     setRequeuedCount((c) => c + 1);
     setQueue((q) => requeueCurrent(q));
     resetCardFields();
     inputRef.current?.focus({ preventScroll: true });
   };
 
-  // Think-time countdown runs strictly BEFORE the first keystroke so long words are never cut off mid-typing.
+  // Think-time countdown runs strictly BEFORE the first keystroke so long words/verbs are never cut off mid-typing.
   useEffect(() => {
     if (!current || paused || hasTyped || cardDone || revealed) return;
     const id = window.setInterval(() => {
@@ -158,14 +249,10 @@ export function QuickReview({
   useEffect(() => {
     if (!current || paused || hasTyped || cardDone || revealed || remainingMs > 0) return;
     const t = window.setTimeout(() => {
+      cancelPendingPlaybackAndAdvance();
       setRequeuedCount((c) => c + 1);
       setQueue((q) => requeueCurrent(q));
-      setTyped("");
-      setHasTyped(false);
-      setRevealed(false);
-      setCardDone(false);
-      setErrorText(null);
-      setRemainingMs(thinkSeconds * 1000);
+      resetCardFields();
     }, 0);
     return () => window.clearTimeout(t);
   }, [current, paused, hasTyped, cardDone, revealed, remainingMs, thinkSeconds]);
@@ -181,41 +268,110 @@ export function QuickReview({
     onMissCard(current.id);
     setRevealed(true);
     setErrorText(null);
-    if (currentAudio) void play(currentAudio.url, currentAudio.text, currentAudio.accent);
+    cancelPendingPlaybackAndAdvance();
+    const gen = playbackGenRef.current;
+    void playCompletedAudio(current, wIrreg, currentAudio, gen);
   };
 
   const handleReplay = () => {
-    if (!currentAudio) return;
-    void play(currentAudio.url, currentAudio.text, currentAudio.accent);
+    if (!current) return;
+    cancelPendingPlaybackAndAdvance();
+    const gen = playbackGenRef.current;
+    if ((cardDone || revealed) && wIrreg) {
+      void playCompletedAudio(current, wIrreg, currentAudio, gen);
+    } else if (stepMeta) {
+      const stageAudio = resolveVerbFormAudio(atlas, current, stepMeta.irreg, irregStage, accent);
+      void play(stageAudio.url, stageAudio.text, stageAudio.accent);
+    } else if (currentAudio) {
+      void play(currentAudio.url, currentAudio.text, currentAudio.accent);
+    }
     inputRef.current?.focus({ preventScroll: true });
+  };
+
+  const replayIrregChip = (stage: VerbStage) => {
+    if (!current || !wIrreg) return;
+    cancelPendingPlaybackAndAdvance();
+    const formAudio = resolveVerbFormAudio(atlas, current, wIrreg, stage, accent);
+    void play(formAudio.url, formAudio.text, formAudio.accent);
+    inputRef.current?.focus({ preventScroll: true });
+  };
+
+  const handleHistoryToggle = (open: boolean) => {
+    historyExpandedRef.current = open;
+    if (!open && pendingAdvanceRef.current && cardDone) {
+      pendingAdvanceRef.current = false;
+      if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = window.setTimeout(() => {
+        advancePassedCardNow();
+      }, POST_AUDIO_GAP_MS);
+    }
   };
 
   const handleInputChange = (next: string) => {
     if (!current || cardDone || revealed) return;
     if (!hasTyped && next.length > 0) setHasTyped(true);
 
-    const normNext = clean(next);
-    const normTarget = clean(target);
-    if (normNext.length >= normTarget.length && same(next.trimEnd(), target)) {
+    let matched = false;
+    let mismatch: string | null = null;
+    if (stepMeta) {
+      const verdict = evaluateQuickVerbInput(next, stepMeta);
+      matched = verdict.matched;
+      mismatch = verdict.mismatch;
+    } else {
+      const normNext = clean(next);
+      const normTarget = clean(target);
+      matched = normNext.length >= normTarget.length && same(next.trimEnd(), target);
+      if (!matched) mismatch = firstMismatchChar(next, target);
+    }
+
+    if (matched) {
+      if (stepMeta && stepMeta.stage < 2) {
+        const nextStage = (stepMeta.stage + 1) as 1 | 2;
+        if (!hideAudio) {
+          void cue("correct");
+          const nextAudio = resolveVerbFormAudio(atlas, current, stepMeta.irreg, nextStage, accent);
+          void play(nextAudio.url, nextAudio.text, nextAudio.accent);
+        }
+        setTyped("");
+        setErrorText(null);
+        setIrregStage(nextStage);
+        requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+        return;
+      }
+
       setTyped(next);
       setCardDone(true);
       setErrorText(null);
       setPassedCount((c) => c + 1);
       onPassCard(current.id);
-      if (!hideAudio) {
-        void cue("correct");
-        if (currentAudio) void play(currentAudio.url, currentAudio.text, currentAudio.accent);
-      }
-      if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = window.setTimeout(() => {
-        setQueue((q) => advanceOnPass(q));
-        resetCardFields();
-        advanceTimerRef.current = null;
-      }, 650);
+      if (!hideAudio) void cue("correct");
+
+      // Always pronounce the finished word/triad (even in visual/meaning hideAudio modes) and wait for playback before advancing.
+      cancelPendingPlaybackAndAdvance();
+      const gen = playbackGenRef.current;
+      const startedAt = Date.now();
+      void playCompletedAudio(current, wIrreg, currentAudio, gen).then(() => {
+        if (playbackGenRef.current !== gen) return;
+        const elapsed = Date.now() - startedAt;
+        const waitMs = Math.max(POST_AUDIO_GAP_MS, MIN_PASS_DWELL_MS - elapsed);
+        if (historyExpandedRef.current) {
+          pendingAdvanceRef.current = true;
+          return;
+        }
+        advanceTimerRef.current = window.setTimeout(() => {
+          if (playbackGenRef.current !== gen) return;
+          if (historyExpandedRef.current) {
+            pendingAdvanceRef.current = true;
+            return;
+          }
+          setQueue((q) => advanceOnPass(q));
+          resetCardFields();
+          advanceTimerRef.current = null;
+        }, waitMs);
+      });
       return;
     }
 
-    const mismatch = firstMismatchChar(next, target);
     if (mismatch) {
       const res = onMissCard(current.id);
       if (!hideAudio) void cue("wrong");
@@ -233,6 +389,8 @@ export function QuickReview({
   };
 
   const handleRestart = () => {
+    cancelPendingPlaybackAndAdvance();
+    stopAudio();
     setQueue([...initialQueue]);
     setPassedCount(0);
     setRequeuedCount(0);
@@ -244,7 +402,17 @@ export function QuickReview({
   const totalCount = initialQueue.length;
   const donePct = totalCount > 0 ? Math.round((passedCount / totalCount) * 100) : 0;
   const todayLabel = dayKey();
-  const timerLabel = formatTimerLabel(cardDone, hasTyped, paused, revealed, remainingMs);
+  const verbStageLabel = wIrreg ? `V${irregStage + 1} (${irregStage + 1}/3)` : null;
+  const timerLabel = formatTimerLabel(cardDone, hasTyped, paused, revealed, remainingMs, verbStageLabel);
+  const inputPlaceholder = wIrreg
+    ? irregStage === 0
+      ? "Gõ V1 (nguyên mẫu)..."
+      : irregStage === 1
+        ? "Gõ V2 (quá khứ đơn)..."
+        : "Gõ V3 (phân từ II)..."
+    : isSentence
+      ? "Nghe và gõ câu..."
+      : "Gõ từ tiếng Anh...";
 
   return createPortal(
     <div
@@ -254,6 +422,7 @@ export function QuickReview({
       aria-label="Ôn tập nhanh dạng dây chuyền"
       data-day={todayLabel}
       data-current-word={current?.word ?? ""}
+      data-irreg-stage={wIrreg ? irregStage + 1 : 0}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -295,10 +464,6 @@ export function QuickReview({
         <div className="quick-progress-track" aria-hidden="true">
           <div className="quick-progress-fill" style={{ width: `${donePct}%` }} />
         </div>
-
-        {milestone !== null && (
-          <MilestoneBanner milestone={milestone} onDismiss={onDismissMilestone} />
-        )}
 
         {!current ? (
           <div className="quick-review-done">
@@ -345,15 +510,81 @@ export function QuickReview({
                   <p className="quick-ipa ipa">{current.ipa}</p>
                 )}
 
+                {wIrreg && !cardDone && !revealed && (
+                  <div className="tile-irreg-steps" aria-label="Tiến độ gõ động từ bất quy tắc V1 V2 V3">
+                    {irregStage > 0 ? (
+                      <button
+                        type="button"
+                        className="tile-irreg-step is-done is-clickable"
+                        data-audio-kind="word"
+                        aria-label={`Nghe lại V1 ${wIrreg.v1}`}
+                        onClick={() => replayIrregChip(0)}
+                      >
+                        <Volume2 size={10} aria-hidden="true" /> V1 ✓ {wIrreg.v1}
+                      </button>
+                    ) : (
+                      <span className="tile-irreg-step is-active">V1 · 1/3</span>
+                    )}
+                    {irregStage > 1 ? (
+                      <button
+                        type="button"
+                        className="tile-irreg-step is-done is-clickable"
+                        data-audio-kind="irreg-v2"
+                        aria-label={`Nghe lại V2 ${wIrreg.v2}`}
+                        onClick={() => replayIrregChip(1)}
+                      >
+                        <Volume2 size={10} aria-hidden="true" /> V2 ✓ {wIrreg.v2}
+                      </button>
+                    ) : (
+                      <span className={`tile-irreg-step ${irregStage === 1 ? "is-active" : ""}`}>V2 · 2/3</span>
+                    )}
+                    <span className={`tile-irreg-step ${irregStage === 2 ? "is-active" : ""}`}>V3 · 3/3</span>
+                  </div>
+                )}
+
+                {wIrreg && (cardDone || revealed) && (
+                  <div className="tile-irreg-steps" aria-label="Phát âm động từ bất quy tắc V1 V2 V3">
+                    <button
+                      type="button"
+                      className="tile-irreg-step is-done is-clickable"
+                      data-audio-kind="word"
+                      aria-label={`Nghe lại V1 ${wIrreg.v1}`}
+                      onClick={() => replayIrregChip(0)}
+                    >
+                      <Volume2 size={10} aria-hidden="true" /> V1 {wIrreg.v1}
+                    </button>
+                    <button
+                      type="button"
+                      className="tile-irreg-step is-done is-clickable"
+                      data-audio-kind="irreg-v2"
+                      aria-label={`Nghe lại V2 ${wIrreg.v2}`}
+                      onClick={() => replayIrregChip(1)}
+                    >
+                      <Volume2 size={10} aria-hidden="true" /> V2 {wIrreg.v2}
+                    </button>
+                    <button
+                      type="button"
+                      className="tile-irreg-step is-done is-clickable"
+                      data-audio-kind="irreg-v3"
+                      aria-label={`Nghe lại V3 ${wIrreg.v3}`}
+                      onClick={() => replayIrregChip(2)}
+                    >
+                      <Volume2 size={10} aria-hidden="true" /> V3 {wIrreg.v3}
+                    </button>
+                  </div>
+                )}
+
                 <div
                   className={`quick-prompt ${revealed ? "is-answer" : ""}`}
                   lang="en"
                   onClick={() => inputRef.current?.focus({ preventScroll: true })}
                 >
-                  {cardDone ? (
-                    <span className="quick-done-word">{target}</span>
+                  {cardDone || (revealed && wIrreg) ? (
+                    <span className="quick-done-word">
+                      {wIrreg ? `${wIrreg.v1} — ${wIrreg.v2} — ${wIrreg.v3}` : target}
+                    </span>
                   ) : (
-                    promptCells(target, typed, revealed).map((cell, idx) => (
+                    promptCells(promptTarget, typed, revealed).map((cell, idx) => (
                       <span key={idx} className={cell.cls}>
                         {cell.ch}
                       </span>
@@ -367,7 +598,9 @@ export function QuickReview({
                   </div>
                 )}
 
-                {cardDone && <HistoryCaptionReveal wordId={current.id} />}
+                {cardDone && (
+                  <HistoryCaptionReveal wordId={current.id} onToggleOpen={handleHistoryToggle} />
+                )}
 
                 <input
                   ref={inputRef}
@@ -377,12 +610,12 @@ export function QuickReview({
                   readOnly={cardDone || revealed}
                   onChange={(e) => handleInputChange(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && revealed) {
+                    if (e.key === "Enter" && (revealed || cardDone)) {
                       e.preventDefault();
                       handleRequeue();
                     }
                   }}
-                  placeholder={isSentence ? "Nghe và gõ câu..." : "Gõ từ tiếng Anh..."}
+                  placeholder={inputPlaceholder}
                   autoFocus
                   autoCapitalize="off"
                   autoCorrect="off"
@@ -409,8 +642,8 @@ export function QuickReview({
               <button type="button" className="btn btn-ghost" onClick={handleReveal} disabled={cardDone || revealed}>
                 Đáp án
               </button>
-              <button type="button" className="btn btn-primary" onClick={handleRequeue} disabled={cardDone}>
-                <SkipForward size={16} /> {revealed ? "Thẻ tiếp theo" : "Đẩy xuống cuối"}
+              <button type="button" className="btn btn-primary" onClick={handleRequeue}>
+                <SkipForward size={16} /> {revealed || cardDone ? "Thẻ tiếp theo" : "Đẩy xuống cuối"}
               </button>
             </div>
           </div>

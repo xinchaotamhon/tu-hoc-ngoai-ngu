@@ -43,7 +43,7 @@ import { Illustration } from "../ui/Illustration";
 import { IrregularVerbsView } from "../ui/IrregularVerbs";
 import { searchAtlas } from "../ui/Palette";
 import { HistoryCaptionReveal } from "../ui/HistoryCaptionReveal";
-import { MilestoneBanner, playMilestoneAudio } from "../ui/MilestoneBanner";
+import { playMilestoneAudio } from "../ui/MilestoneBanner";
 import { QuickReview } from "../ui/QuickReview";
 import { Speak } from "../ui/Speak";
 import { toast } from "../ui/Toast";
@@ -242,14 +242,14 @@ export function AtlasPage({
   const hideArt = useStore((s) => s.settings.hideArt);
   const hideAudio = useStore((s) => s.settings.hideAudio);
 
-  // Auto-play Uncle Ho's archival 10-word milestone clip after the 10th word finishes pronouncing.
+  // Auto-play Uncle Ho's archival 10-word milestone clip after the 10th word finishes pronouncing (zero popup banner).
   useEffect(() => {
-    if (milestone === null || hideAudio) return;
+    if (milestone === null) return;
     const t = window.setTimeout(() => {
       void playMilestoneAudio();
     }, 700);
     return () => window.clearTimeout(t);
-  }, [milestone, hideAudio]);
+  }, [milestone]);
 
   const activeStudyWay: StudyWay | null =
     hideWords && !hideArt && !hideAudio && !meaningCue
@@ -881,12 +881,6 @@ export function AtlasPage({
         </div>
       )}
 
-      {!quickOpen && milestone !== null && (
-        <div className="atlas-milestone-wrap">
-          <MilestoneBanner milestone={milestone} onDismiss={() => setMilestone(null)} />
-        </div>
-      )}
-
       <div className="wb-shell">
         <div className="wb-main" data-tour="atlas-grid">{contentBody}</div>
       </div>
@@ -918,8 +912,6 @@ export function AtlasPage({
           onPassCard={handlePassCard}
           onMissCard={handleMissCard}
           onClose={() => setQuickOpen(false)}
-          milestone={milestone}
-          onDismissMilestone={() => setMilestone(null)}
         />
       )}
     </div>
@@ -1731,20 +1723,18 @@ function useInlineTyping({
       setTypingError(null);
       setAnswerShown(false);
       void cue("correct");
-      if (!hideAudio) {
-        if (stepMeta) {
-          const triad = `${verbSpokenText(w.word, 0)}, ${verbSpokenText(stepMeta.irreg.v2, 1)}, ${verbSpokenText(stepMeta.irreg.v3, 2)}`;
-          void play(null, triad, accent);
-        } else {
-          const audio = resolveStudyAudio(
-            atlas,
-            studyMode,
-            w,
-            sentences?.[w.id]?.[0] || "",
-            accent,
-          );
-          void play(audio.url, audio.text, audio.accent);
-        }
+      if (stepMeta) {
+        const triad = `${verbSpokenText(w.word, 0)}, ${verbSpokenText(stepMeta.irreg.v2, 1)}, ${verbSpokenText(stepMeta.irreg.v3, 2)}`;
+        void play(null, triad, accent);
+      } else {
+        const audio = resolveStudyAudio(
+          atlas,
+          studyMode,
+          w,
+          sentences?.[w.id]?.[0] || "",
+          accent,
+        );
+        void play(audio.url, audio.text, audio.accent);
       }
       if (requiresGrammarOnReview(studyMode, atlasMemory[w.id])) {
         setAwaitingGrammarReview(true);

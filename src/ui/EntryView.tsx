@@ -18,6 +18,7 @@ import {
 } from "../store/cardMemory";
 import { formatInterval, isMastered } from "../store/srs";
 import { passAtlasCard, resetAtlasCard, setAtlasCardStage, toggleBookmark, tuneAtlasCard, useStore } from "../store/store";
+import { HistoryCaptionReveal } from "./HistoryCaptionReveal";
 import { Illustration } from "./Illustration";
 import { Speak } from "./Speak";
 import { shareWord } from "./share";
@@ -93,6 +94,7 @@ export function EntryView({ entry, mode = "detail" }: { entry: Entry; mode?: "de
     <article className={`entry entry-${mode}`}>
       <div className="entry-art">
         <Illustration src={atlas.img(entry)} word={entry.w} topic={topicIdx} eager alt={`Hình minh họa cho ${entry.w}`} />
+        <HistoryCaptionReveal wordId={entry.id} defaultOpen className="entry-history-caption" />
       </div>
       <div className="entry-body">
         <header className="entry-head">
@@ -159,11 +161,6 @@ export function EntryView({ entry, mode = "detail" }: { entry: Entry; mode?: "de
             <li key={i}>
               <span className="pos">{s.pos}</span>
               <span className="en" lang="en">{s.en || s.zh}</span>
-              {false && (
-                <span className="en" lang="en">
-                  {s.en}
-                </span>
-              )}
             </li>
           ))}
         </ol>

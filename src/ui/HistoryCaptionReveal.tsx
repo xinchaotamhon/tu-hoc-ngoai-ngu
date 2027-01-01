@@ -1,9 +1,24 @@
 import { useEffect, useState } from "react";
 import { loadHistoryEvents, type HistoryEventNote } from "../lib/historyEvents";
 
-/** Shown strictly AFTER a word is learned/completed so date-only recall stays unspoiled. */
-export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
+/** Shown after a word is learned/completed, or inside word detail/intro cards where the word is already visible. */
+export function HistoryCaptionReveal({
+  wordId,
+  defaultOpen = false,
+  className,
+  onToggleOpen,
+}: {
+  wordId: string;
+  defaultOpen?: boolean;
+  className?: string;
+  onToggleOpen?: (open: boolean) => void;
+}) {
   const [note, setNote] = useState<HistoryEventNote | null>(null);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  useEffect(() => {
+    setIsOpen(defaultOpen);
+  }, [wordId, defaultOpen]);
 
   useEffect(() => {
     let alive = true;
@@ -23,9 +38,16 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
       : note.photoKind === "memorial"
         ? "Di tích & tượng đài thật"
         : null;
+  const cls = className ? `history-caption-reveal ${className}` : "history-caption-reveal";
   return (
     <details
-      className="history-caption-reveal"
+      className={cls}
+      open={isOpen}
+      onToggle={(e) => {
+        const next = e.currentTarget.open;
+        setIsOpen(next);
+        onToggleOpen?.(next);
+      }}
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => e.stopPropagation()}
     >
@@ -54,6 +76,7 @@ export function HistoryCaptionReveal({ wordId }: { wordId: string }) {
           </p>
         )}
         <p className="history-caption-line history-caption-meta">
+          <strong>Truy nguồn:</strong>{" "}
           {note.sourceNote ? `${note.sourceNote} · ` : ""}
           {note.license}
           {safeUrl && (

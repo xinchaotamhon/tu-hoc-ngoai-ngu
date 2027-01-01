@@ -1015,7 +1015,8 @@ try {
     JSON.stringify({ fabMeta, tour1, tour2Step, tourClosed }),
   );
 
-  // Verify "Ôn tập nhanh" conveyor (3s/5s/7s): timeout requeues without penalty, first keystroke pauses timer, exact typing advances, Esc closes
+  // Verify "Ôn tập nhanh" conveyor (3s/5s/7s): timeout requeues without penalty, first keystroke pauses timer,
+  // exact typing advances AND always plays word audio even in visual hideAudio mode, Esc closes.
   await navPage.locator('.quick-speed-inline button', { hasText: "3s" }).click();
   await navPage.locator(".btn-quick-review").click();
   await navPage.waitForSelector(".quick-review-root", { timeout: 10_000 });
@@ -1047,6 +1048,119 @@ try {
       qrClosed,
     ),
     JSON.stringify({ qrWord1, qrWordAfterTimeout, qrCountsText, qrTimerWhileTyping, qrCountsAfterPass, qrClosed }),
+  );
+
+  // Verify Ôn tập nhanh enforces V1 -> V2 -> V3 on irregular verbs (become -> became -> become)
+  // and plays word audio on completion even when hideAudio ("Nhìn hình") is active.
+  await navPage.goto(`${url}/#/atlas?q=become`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await navPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await navPage.evaluate(() => {
+    const w = window;
+    w.__playedUrls = [];
+    w.__spokenTexts = [];
+    const origPlay = HTMLMediaElement.prototype.play;
+    if (!w.__origMediaPlayWrapped) {
+      w.__origMediaPlayWrapped = true;
+      HTMLMediaElement.prototype.play = function () {
+        w.__playedUrls.push(this.src || "");
+        setTimeout(() => {
+          if (typeof this.onended === "function") this.onended(new Event("ended"));
+        }, 40);
+        return Promise.resolve();
+      };
+    }
+    if (w.speechSynthesis && !w.__origSpeakWrapped) {
+      w.__origSpeakWrapped = true;
+      w.speechSynthesis.speak = (u) => {
+        if (u && typeof u.text === "string") w.__spokenTexts.push(u.text);
+        if (u && typeof u.onend === "function") setTimeout(() => u.onend(new Event("end")), 40);
+      };
+    }
+    void origPlay;
+  });
+  await navPage.locator(".atlas-study-way button", { hasText: "Nhìn hình" }).first().click();
+  await navPage.locator(".btn-quick-review").click();
+  await navPage.waitForSelector(".quick-review-root", { timeout: 10_000 });
+  const qrIrregStage1 = await navPage.locator(".quick-review-root").getAttribute("data-irreg-stage");
+  await navPage.locator(".quick-input").fill("become");
+  await navPage.waitForTimeout(200);
+  const qrIrregStage2 = await navPage.locator(".quick-review-root").getAttribute("data-irreg-stage");
+  const qrIrregCountsAfterV1 = ((await navPage.locator(".quick-review-counts").textContent()) || "").trim();
+  await navPage.locator(".quick-input").fill("became");
+  await navPage.waitForTimeout(200);
+  const qrIrregStage3 = await navPage.locator(".quick-review-root").getAttribute("data-irreg-stage");
+  await navPage.evaluate(() => { window.__playedUrls = []; window.__spokenTexts = []; });
+  await navPage.locator(".quick-input").fill("become");
+  await navPage.waitForTimeout(950);
+  const qrIrregAudio = await navPage.evaluate(() => ({
+    played: [...(window.__playedUrls || [])],
+    spoken: [...(window.__spokenTexts || [])],
+  }));
+  const qrIrregDoneHeading = ((await navPage.locator(".quick-review-done h2").textContent()) || "").trim();
+  await navPage.keyboard.press("Escape");
+  await navPage.waitForTimeout(150);
+  check(
+    "Ôn tập nhanh enforces V1 -> V2 -> V3 on irregular verb 'become' and pronounces V1-V2-V3 on pass even with hideAudio",
+    Boolean(
+      qrIrregStage1 === "1" &&
+      qrIrregStage2 === "2" &&
+      qrIrregCountsAfterV1.includes("Xong 0/") &&
+      qrIrregStage3 === "3" &&
+      qrIrregAudio.played.some((u) => u.includes("/become.mp3")) &&
+      qrIrregAudio.spoken.includes("became") &&
+      qrIrregAudio.spoken.includes("become") &&
+      qrIrregDoneHeading.includes("Hoàn thành"),
+    ),
+    JSON.stringify({ qrIrregStage1, qrIrregStage2, qrIrregCountsAfterV1, qrIrregStage3, qrIrregAudio, qrIrregDoneHeading }),
+  );
+
+  // Verify crossing 10 new words today plays bac-ho-10-chu.mp3 automatically WITHOUT rendering any popup banner.
+  await navPage.goto(`${url}/#/atlas?q=apple`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await navPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await navPage.evaluate(() => {
+    const now = Date.now();
+    const d = new Date(now);
+    const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const saved = localStorage.getItem("word-atlas:v2:word-atlas-open");
+    window.__savedProgressBeforeMs = saved;
+    const progress = saved ? JSON.parse(saved) : { deckId: "word-atlas-open", cards: {}, days: {}, atlasMemory: {}, bookmarks: [], typing: [], session: null, streak: 0, longestStreak: 0, total: 0 };
+    progress.days = progress.days || {};
+    progress.days[dk] = { n: 9, r: 0, c: 0, t: 0 };
+    if (progress.atlasMemory) delete progress.atlasMemory.apple;
+    localStorage.setItem("word-atlas:v2:word-atlas-open", JSON.stringify(progress));
+  });
+  await navPage.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await navPage.waitForSelector('.tile[data-sentences-ready="1"]', { timeout: 60_000 });
+  await navPage.evaluate(() => {
+    const w = window;
+    w.__playedUrls = [];
+    if (!w.__origMediaPlayWrapped) {
+      w.__origMediaPlayWrapped = true;
+      HTMLMediaElement.prototype.play = function () {
+        w.__playedUrls.push(this.src || "");
+        setTimeout(() => {
+          if (typeof this.onended === "function") this.onended(new Event("ended"));
+        }, 40);
+        return Promise.resolve();
+      };
+    }
+  });
+  await navPage.locator(".tile-typing-btn").first().click();
+  await navPage.waitForSelector("input.tile-typing-input", { timeout: 15_000 });
+  await navPage.locator("input.tile-typing-input").first().fill("apple");
+  await navPage.waitForTimeout(1100);
+  const msState = await navPage.evaluate(() => ({
+    played: [...(window.__playedUrls || [])],
+    bannerCount: document.querySelectorAll(".quick-milestone, .atlas-milestone-wrap").length,
+  }));
+  await navPage.evaluate(() => {
+    const prev = window.__savedProgressBeforeMs;
+    if (prev !== null && prev !== undefined) localStorage.setItem("word-atlas:v2:word-atlas-open", prev);
+  });
+  check(
+    "Completing the 10th new word plays bac-ho-10-chu.mp3 automatically with zero milestone popup banner",
+    Boolean(msState.played.some((u) => u.includes("bac-ho-10-chu.mp3")) && msState.bannerCount === 0),
+    JSON.stringify(msState),
   );
 
   // Verify legacy #/arena and #/about hashes fall back cleanly to Today instead of crashing
@@ -1203,6 +1317,39 @@ try {
     "Relic card (jet) displays transparent photoKind + photoDate pill inside expanded Chi tiết",
     Boolean(relicKind.visible && relicKind.text.includes("Hiện vật thật") && relicKind.text.includes("08/10/2007") && histErrors.length === 0),
     JSON.stringify({ relicKind, histErrors }),
+  );
+
+  // Verify word detail sheet (#/atlas?w=airplane) renders expanded history explanation + provenance source link
+  await histPage.goto(`${url}/#/atlas?w=airplane`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await histPage.waitForSelector(".entry-detail .entry-history-caption", { timeout: 15_000 });
+  const detailHist = await histPage.evaluate(() => {
+    const det = document.querySelector(".entry-detail .entry-history-caption");
+    const art = document.querySelector(".entry-detail .entry-art");
+    const a = det?.querySelector("a");
+    if (!det || !art) return null;
+    const dr = det.getBoundingClientRect();
+    const ar = art.getBoundingClientRect();
+    return {
+      open: det.hasAttribute("open"),
+      text: (det.textContent || "").replace(/\s+/g, " ").trim(),
+      href: a?.getAttribute("href") || "",
+      overflowRight: Math.round(dr.right - ar.right),
+    };
+  });
+  check(
+    "Word detail sheet (airplane) renders open historical explanation, cause, and HTTPS source link",
+    Boolean(
+      detailHist &&
+      detailHist.open &&
+      detailHist.text.includes("Sự kiện:") &&
+      detailHist.text.includes("Vì sao diễn ra:") &&
+      detailHist.text.includes("Truy nguồn:") &&
+      detailHist.text.includes("Mường Thanh") &&
+      detailHist.href.startsWith("https://") &&
+      detailHist.overflowRight <= 1 &&
+      histErrors.length === 0,
+    ),
+    JSON.stringify({ detailHist, histErrors }),
   );
   await histCtx.close();
 } finally {

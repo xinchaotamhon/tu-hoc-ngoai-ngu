@@ -3399,55 +3399,6 @@ body::before {
   transition: width 180ms ease;
 }
 
-.atlas-milestone-wrap {
-  max-width: 1120px;
-  margin: 0 auto 12px;
-  padding: 0 16px;
-}
-
-.quick-milestone {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-left: 3px solid var(--cinnabar, #9b2219);
-  background: var(--paper-2, rgba(155, 34, 25, 0.06));
-}
-
-.quick-milestone-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-}
-
-.quick-milestone-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.quick-link-btn {
-  border: 0;
-  background: transparent;
-  color: var(--cinnabar, #9b2219);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.quick-milestone-quote {
-  margin: 6px 0 4px;
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.quick-milestone-src {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--ink-2);
-}
-
 .history-caption-reveal {
   margin: 6px 0 8px;
   padding: 5px 8px;
@@ -3514,6 +3465,36 @@ body::before {
 .history-caption-meta a {
   color: var(--cinnabar, #9b2219);
   text-decoration: underline;
+}
+
+.entry-history-caption {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left-width: 3px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sheet .entry-detail .entry-history-caption {
+  margin: 12px 16px 0;
+}
+
+@media (min-width: 860px) {
+  .sheet .entry-detail .entry-history-caption {
+    margin: 12px 0 0;
+  }
+}
+
+.entry-history-caption .history-caption-detail {
+  gap: 5px;
+  margin-top: 7px;
+  padding-top: 7px;
+}
+
+.entry-history-caption .history-caption-meta {
+  font-size: 12px;
 }
 
 .quick-review-body {

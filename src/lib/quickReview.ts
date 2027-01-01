@@ -1,8 +1,64 @@
 import type { WordRef } from "../atlas/types";
 import type { CardMemory } from "../store/cardMemory";
+import { matchesVerbForm, primaryVerbForm, verbFormCandidates } from "./irregularVerbs";
+import { lookupCardIrregularVerb } from "./pos";
+import type { StudyMode, VerbStage } from "./studyAudio";
+import { clean, same } from "./typing";
 
 export const THINK_SECONDS_OPTIONS = [3, 5, 7] as const;
 export type ThinkSeconds = (typeof THINK_SECONDS_OPTIONS)[number];
+
+export interface QuickVerbStepMeta {
+  irreg: NonNullable<ReturnType<typeof lookupCardIrregularVerb>>;
+  stage: VerbStage;
+  expected: string;
+  displayTarget: string;
+  candidates: string[];
+}
+
+/**
+ * Return V1 -> V2 -> V3 metadata for primary-verb irregular cards in word mode.
+ * Returns null in sentence modes and for noun/adjective homographs (e.g. `wind` = gió).
+ */
+export function getQuickVerbStepMeta(
+  studyMode: StudyMode,
+  word: WordRef,
+  stage: VerbStage,
+): QuickVerbStepMeta | null {
+  if (studyMode !== "word") return null;
+  const irreg = lookupCardIrregularVerb(word);
+  if (!irreg) return null;
+  const expected = stage === 0 ? word.word : stage === 1 ? irreg.v2 : irreg.v3;
+  return {
+    irreg,
+    stage,
+    expected,
+    displayTarget: primaryVerbForm(expected),
+    candidates: verbFormCandidates(expected),
+  };
+}
+
+/** Evaluate learner input against an active irregular-verb stage (accepting slash variants like `was / were`). */
+export function evaluateQuickVerbInput(
+  next: string,
+  stepMeta: QuickVerbStepMeta,
+): { matched: boolean; mismatch: string | null } {
+  const normNext = clean(next);
+  const normDisplay = clean(stepMeta.displayTarget);
+  const matched =
+    matchesVerbForm(next, stepMeta.expected) ||
+    (normNext.length >= normDisplay.length && same(next.trimEnd(), stepMeta.displayTarget));
+  if (matched) return { matched: true, mismatch: null };
+  if (next.length === 0) return { matched: false, mismatch: null };
+  const lowered = normNext.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!lowered) {
+    return { matched: false, mismatch: "khoảng trắng" };
+  }
+  const validPrefix = stepMeta.candidates.some((c) => c.startsWith(lowered));
+  if (validPrefix) return { matched: false, mismatch: null };
+  const last = Array.from(next).at(-1) ?? "";
+  return { matched: false, mismatch: last === " " ? "khoảng trắng" : last };
+}
 
 export function sanitizeThinkSeconds(raw: unknown): ThinkSeconds {
   const n = Number(raw);
