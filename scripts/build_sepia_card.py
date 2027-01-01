@@ -36,12 +36,12 @@ EXACT_DAY_OR_RANGE_RX = re.compile(
 
 
 # Rejects Vietnamese/English honorifics for named historical figures ("đồng chí" rule).
-# Allows common non-honorific Vietnamese compounds ("bác sĩ", "bác cổ", "bác học", "bác bỏ", "bà con", "ông cha").
+# Allows common non-honorific Vietnamese compounds ("bác sĩ", "bác cổ", "bác học", "bác bỏ", "bà con", "ông cha", "Đức Bà").
 HONORIFIC_BAD_RX = re.compile(
     r"(?i)(?:^|[\s(\"'“‘])"
     r"(?:bác(?!\s+(?:sĩ|cổ|học|bỏ)\b)"
     r"|ông(?!\s+cha\b)"
-    r"|bà(?!\s+con\b)"
+    r"|(?<!đức\s)bà(?!\s+con\b)"
     r"|mr\.|mrs\.|ms\.)"
     r"(?:[\s).,;:\"'”’]|$)"
 )

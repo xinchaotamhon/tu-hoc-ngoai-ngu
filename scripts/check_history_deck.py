@@ -50,6 +50,7 @@ def run_self_test() -> list[str]:
         "Cuộc bác bỏ luận điệu.",
         "Bà con nông dân thu hoạch.",
         "Truyền thống ông cha.",
+        "Nhà thờ Đức Bà Sài Gòn.",
     ):
         if HONORIFIC_BAD_RX.search(good):
             errs.append(f"SELF-TEST FAIL: false positive honorific in '{good}'")
