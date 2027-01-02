@@ -38,6 +38,10 @@ export function HistoryCaptionReveal({
       : note.photoKind === "memorial"
         ? "Di tích & tượng đài thật"
         : null;
+  const modernYear =
+    note.photoKind !== "archival" && note.photoDate && /\d{4}$/.test(note.photoDate.trim())
+      ? note.photoDate.trim().slice(-4)
+      : null;
   const cls = className ? `history-caption-reveal ${className}` : "history-caption-reveal";
   return (
     <details
@@ -52,7 +56,9 @@ export function HistoryCaptionReveal({
       onKeyDown={(e) => e.stopPropagation()}
     >
       <summary className="history-caption-summary">
-        <strong>{note.date}</strong> · {note.short || note.caption}{" "}
+        <strong>{note.date}</strong>
+        {modernYear && <span className="history-caption-modern-yr"> (ảnh {modernYear})</span>} ·{" "}
+        {note.short || note.caption}{" "}
         <span className="history-caption-toggle">
           <span className="when-closed">Chi tiết ▾</span>
           <span className="when-open">Thu gọn ▴</span>
